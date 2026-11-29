@@ -72,7 +72,9 @@ function normalize(f) {
     lat: num(f.latitud), lng: num(f.altitud),
     data: f.fechaact || f.fecha || '',
     titol: f.titulo1 || '',
+    // Inmovilla guarda la descripció en castellà (descrip1) i en català (descrip12)
     desc: (f.descrip1 || '').replace(/~/g, '\n'),
+    descCa: (f.descrip12 || '').replace(/~/g, '\n'),
     fotos,
     features: [...feats],
     estadoficha: f.estadoficha,

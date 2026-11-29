@@ -1,0 +1,20 @@
+    <!-- MAPA: on som -->
+    <section class="section mapsec" id="mapa" aria-labelledby="map-title">
+      <div class="container container--wide">
+        <div class="mapbox" data-map data-lat="{{site.lat}}" data-lng="{{site.lng}}" data-base="{{base}}" data-logo="{{base}}assets/img/logo/inllobsa-logo.png" data-logo-alt="{{map.logoAlt}}">
+          <div class="map-canvas" data-map-canvas role="region" aria-label="{{map.title}}"></div>
+          <div class="map-card">
+            <p class="eyebrow">{{map.eyebrow}}</p>
+            <h2 class="serif map-title" id="map-title">{{map.title}}</h2>
+            <p class="map-text">{{map.text}}</p>
+            <address>{{site.street}}<br>{{site.postalCode}} {{site.city}}</address>
+            <p class="map-hours">{{contact.hoursDays}} · {{contact.hours}}</p>
+            <div class="map-actions">
+              <a class="btn btn-primary btn-sm" href="https://www.google.com/maps/dir/?api=1&destination={{site.lat}},{{site.lng}}" target="_blank" rel="noopener">{{map.directions}}</a>
+              <a class="btn btn-outline btn-sm" href="{{site.mapsUrl}}" target="_blank" rel="noopener">{{map.open}}</a>
+            </div>
+          </div>
+          <p class="map-hint" aria-hidden="true">{{map.hint}}</p>
+        </div>
+      </div>
+    </section>

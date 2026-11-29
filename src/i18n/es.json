@@ -552,6 +552,17 @@
       "map": "Ver en el mapa",
       "salePrice": "Precio de venta",
       "rentPrice": "Precio de alquiler"
+    },
+    "states": {
+      "Buen estado": "Buen estado",
+      "Entrar a vivir": "Para entrar a vivir",
+      "Reformado": "Reformado",
+      "Obra Nueva": "Obra nueva",
+      "Seminuevo": "Seminuevo",
+      "Para reformar": "Para reformar",
+      "De origen": "De origen",
+      "Nuevo": "Nuevo",
+      "En construcción": "En construcción"
     }
   },
   "pages": {
@@ -606,5 +617,14 @@
       "s5t": "Contacto",
       "s5p": "Si tienes cualquier duda sobre esta política, escríbenos a"
     }
+  },
+  "map": {
+    "eyebrow": "Dónde estamos",
+    "title": "Ven a vernos al centro de Manresa",
+    "text": "Estamos en el Passeig de Pere III, a dos pasos de todo. Pasa a tomar un café y hablamos de tu inmueble.",
+    "directions": "Cómo llegar",
+    "open": "Abrir en Google Maps",
+    "hint": "Haz clic en el mapa para moverlo y ampliarlo",
+    "logoAlt": "Inllobsa Inmobiliaria"
   }
 }

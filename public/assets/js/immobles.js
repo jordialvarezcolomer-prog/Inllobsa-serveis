@@ -25,6 +25,27 @@
     if (p.consultar || !v) return T.onRequest;
     return `${nf.format(v)} €${rent ? ` <small>${esc(T.perMonth)}</small>` : ''}`;
   };
+  const priceNum = (p, op) => {
+    const rent = isRentMode(op) || (!p.sell && p.rent);
+    return p.consultar ? 0 : (rent ? p.preuA : p.preuV) || 0;
+  };
+  // El preu «compta» fins al seu valor quan entra la targeta
+  const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const countUp = (el, delay) => {
+    const target = Number(el.dataset.n);
+    if (!target || reduceMotion) return;
+    const suffix = el.querySelector('small');
+    const tail = suffix ? ` <small>${suffix.innerHTML}</small>` : '';
+    const t0 = performance.now() + delay;
+    const step = (now) => {
+      const k = Math.min(1, Math.max(0, (now - t0) / 1100));
+      const e = 1 - Math.pow(1 - k, 4);
+      el.innerHTML = `${nf.format(Math.round(target * e))} €${tail}`;
+      if (k < 1) requestAnimationFrame(step);
+    };
+    el.innerHTML = `0 €${tail}`;
+    requestAnimationFrame(step);
+  };
   const typeName = (p) => T.typeNames[p.tipo] || p.tipo;
   const title = (p) => `${typeName(p)} – ${p.ciutat}`;
   const detailHref = (p) => `${urls.detail}?ref=${encodeURIComponent(p.ref)}${p._op ? '' : ''}`;
@@ -50,7 +71,7 @@
           <span class="prop-more">${esc(T.moreInfo)}</span>
         </span>
         <span class="prop-title serif">${esc(title(p))}</span>
-        <span class="prop-price serif">${price(p, op)}</span>
+        <span class="prop-price serif" data-n="${priceNum(p, op)}">${price(p, op)}</span>
       </a>
       ${specs(p)}
     </${tag}>`;
@@ -193,7 +214,17 @@
 
     let lastKey = '';
     let lastShown = 0;
+    let pending;
     const render = () => {
+      clearTimeout(pending);
+      // Si ja hi ha immobles i canvien els filtres, els vells se'n van amb un fos abans que entrin els nous
+      if (grid.children.length && JSON.stringify(state) !== lastKey) {
+        grid.classList.add('is-leaving');
+        pending = setTimeout(paint, 230);
+      } else paint();
+    };
+    const paint = () => {
+      grid.classList.remove('is-leaving');
       const result = items.filter(matches)
         .sort((a, b) => (b.destacat - a.destacat) || String(b.data).localeCompare(String(a.data)));
       const key = JSON.stringify(state);
@@ -204,8 +235,11 @@
       grid.innerHTML = result.slice(0, shown).map((p) => card(p, state.op)).join('');
       [...grid.children].forEach((el, i) => {
         if (i < start) return;
-        el.style.setProperty('--i', Math.min(i - start, 11));
+        const n = Math.min(i - start, 11);
+        el.style.setProperty('--i', n);
         el.classList.add('is-new');
+        const pr = el.querySelector('.prop-price');
+        if (pr) countUp(pr, n * 90 + 620);
       });
       lastKey = key;
       lastShown = Math.min(shown, result.length);
@@ -258,7 +292,7 @@
       const facts = [
         [T.detail.usable, p.m2u && p.m2u !== p.m2 && `${num(p.m2u)} m²`],
         [T.detail.plot, p.parcela && `${num(p.parcela)} m²`],
-        [T.detail.floor, p.planta], [T.detail.year, p.any], [T.detail.state, p.estat],
+        [T.detail.floor, p.planta], [T.detail.year, p.any], [T.detail.state, T.states[p.estat] || ''],
         [T.detail.energy, p.energia && p.energia !== '0' && p.energia],
       ].filter(([, v]) => v);
       const prices = [];
@@ -267,7 +301,8 @@
       const wa = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(fill(T.detail.waMsg, { ref: p.ref, title: title(p) }))}`;
       const mail = `mailto:${site.email}?subject=${encodeURIComponent(fill(T.detail.mailSubject, { ref: p.ref }))}`;
       const map = p.lat && p.lng ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : '';
-      const desc = (p.desc || '').split(/\n+/).filter(Boolean).map((l) => `<p>${esc(l)}</p>`).join('');
+      // La descripció s'ensenya en català quan la web és en català (si Inmovilla no la té, en castellà)
+      const desc = ((lang === 'ca' && p.descCa) || p.desc || '').split(/\n+/).filter(Boolean).map((l) => `<p>${esc(l)}</p>`).join('');
       body.innerHTML = `
         <div class="detail-grid">
           <div class="gallery" data-gallery>

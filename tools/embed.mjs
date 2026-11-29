@@ -130,6 +130,7 @@ const files = { ca: 'inllobsa-ca-inmovilla.html', es: 'inllobsa-es-inmovilla.htm
 // Dins d'Inmovilla les URL de la resta de pàgines no existeixen: el selector d'idioma apunta a l'altre fitxer
 for (const [lang, src] of [['ca', 'index.html'], ['es', 'es/index.html']]) {
   const other = lang === 'ca' ? 'es' : 'ca';
+  const maskIcons = new Set();
   let html = readFileSync(join(pub, src), 'utf8');
 
   const sprite = html.match(/<svg[^>]*hidden[\s\S]*?<\/svg>|<svg[^>]*width="0"[\s\S]*?<\/svg>/)?.[0] || '';
@@ -152,10 +153,19 @@ for (const [lang, src] of [['ca', 'index.html'], ['es', 'es/index.html']]) {
     // sense selector d'idioma: cada versió és independent
     .replace(/\s*<div class="lang-switch"[\s\S]*?<\/a>\s*<\/div>/, '')
     .replace(/\s*<a href="[^"]*" hreflang="[^"]*" lang="[^"]*" data-lang-switch>[^<]*<\/a>/, '')
-    // icones del catàleg (màscares PNG) dins dels estils en línia
+    // icones del catàleg (màscares PNG): es passen de l'estil en línia al <style>, perquè alguns gestors de continguts
+    // (com el d'Inmovilla) eliminen o retallen els atributs style amb imatges incrustades
+    .replace(/ style="-webkit-mask-image:url\((?:\.\.\/)?assets\/img\/icons\/([\w-]+)\.png\);mask-image:url\([^)]*\)"/g, (_, name) => {
+      maskIcons.add(name);
+      return ` data-mi="${name}"`;
+    })
     .replace(/url\((?:\.\.\/)?(assets\/img\/[^)]+)\)/g, (_, rel) => `url(${dataUri(rel)})`);
 
-  const cssFinal = css.replace(/url\((?:\.\.\/)?(assets\/img\/[^)]+)\)/g, (_, rel) => `url(${dataUri(rel)})`);
+  const maskCss = [...maskIcons].map((n) => {
+    const u = `url(${dataUri(`assets/img/icons/${n}.png`)})`;
+    return `#inllobsa [data-mi="${n}"]{-webkit-mask-image:${u};mask-image:${u}}`;
+  }).join('\n');
+  const cssFinal = css.replace(/url\((?:\.\.\/)?(assets\/img\/[^)]+)\)/g, (_, rel) => `url(${dataUri(rel)})`) + '\n' + maskCss;
   const fragment = `<!-- Inllobsa · versió per integrar a Inmovilla (${lang.toUpperCase()}) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&display=swap">
 <style>

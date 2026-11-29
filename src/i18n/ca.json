@@ -552,6 +552,17 @@
       "map": "Veure al mapa",
       "salePrice": "Preu de venda",
       "rentPrice": "Preu de lloguer"
+    },
+    "states": {
+      "Buen estado": "Bon estat",
+      "Entrar a vivir": "Per entrar a viure",
+      "Reformado": "Reformat",
+      "Obra Nueva": "Obra nova",
+      "Seminuevo": "Seminou",
+      "Para reformar": "Per reformar",
+      "De origen": "D'origen",
+      "Nuevo": "Nou",
+      "En construcción": "En construcció"
     }
   },
   "pages": {
@@ -606,5 +617,14 @@
       "s5t": "Contacte",
       "s5p": "Si tens qualsevol dubte sobre aquesta política, escriu-nos a"
     }
+  },
+  "map": {
+    "eyebrow": "On som",
+    "title": "Vine a veure'ns al centre de Manresa",
+    "text": "Som al Passeig de Pere III, a dos passos de tot. Passa a prendre un cafè i parlem del teu immoble.",
+    "directions": "Com arribar-hi",
+    "open": "Obre a Google Maps",
+    "hint": "Fes clic al mapa per moure'l i ampliar-lo",
+    "logoAlt": "Inllobsa Immobiliària"
   }
 }

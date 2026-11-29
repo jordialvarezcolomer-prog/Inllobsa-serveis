@@ -28,6 +28,7 @@
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/immobles.js" defer></script>
   <script src="../assets/js/cookies.js" defer></script>
+  <script src="../assets/js/map.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -142,6 +143,114 @@
   </header>
 
   <main id="main">
+    <!-- VALORACIÓ PER A PROPIETARIS (obre la pàgina de Serveis) -->
+    <section class="section valuation" aria-label="Serveis al propietari">
+      <div class="container">
+        <article class="owner" id="valoracio" aria-labelledby="owner-title" data-animate>
+          <span class="owner-glow owner-glow--1" aria-hidden="true"></span>
+          <span class="owner-glow owner-glow--2" aria-hidden="true"></span>
+          <div class="owner-media">
+            <picture>
+              <source type="image/webp" srcset="../assets/img/photos/equip-banda-900.webp 900w, ../assets/img/photos/equip-banda-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw">
+              <img src="../assets/img/photos/equip-banda-1600.jpg" srcset="../assets/img/photos/equip-banda-900.jpg 900w, ../assets/img/photos/equip-banda-1600.jpg 1600w" sizes="(min-width: 1200px) 1120px, 94vw"
+                   alt="L&#39;equip d&#39;Inllobsa" width="1600" height="696" loading="lazy">
+            </picture>
+            <div class="owner-stamp" aria-hidden="true">
+              <svg class="owner-stamp-ring" viewBox="0 0 120 120">
+                <defs><path id="stamp-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+                <text><textPath href="#stamp-circle" textLength="286">Valoració gratuïta · Sense compromís · </textPath></text>
+              </svg>
+              <span class="owner-stamp-core"><svg class="icon"><use href="#i-key"/></svg></span>
+            </div>
+          </div>
+
+          <div class="owner-ticker">
+            <div class="owner-ticker-track">
+              <ul aria-label="Què inclou el servei al propietari">
+                
+                <li>Valoració gratuïta</li>
+                
+                <li>Reportatge fotogràfic</li>
+                
+                <li>Home staging</li>
+                
+                <li>Difusió als principals portals</li>
+                
+                <li>Campanyes a xarxes socials</li>
+                
+                <li>Filtre de llogaters</li>
+                
+                <li>Assessorament fiscal</li>
+                
+                <li>Tràmits notarials</li>
+                
+              </ul>
+              <ul aria-hidden="true">
+                
+                <li>Valoració gratuïta</li>
+                
+                <li>Reportatge fotogràfic</li>
+                
+                <li>Home staging</li>
+                
+                <li>Difusió als principals portals</li>
+                
+                <li>Campanyes a xarxes socials</li>
+                
+                <li>Filtre de llogaters</li>
+                
+                <li>Assessorament fiscal</li>
+                
+                <li>Tràmits notarials</li>
+                
+              </ul>
+            </div>
+          </div>
+
+          <div class="owner-body">
+            <div class="owner-main">
+              <p class="eyebrow eyebrow--light">Serveis al propietari</p>
+              <h2 class="owner-title" id="owner-title" data-split>Vols <em>vendre</em> o <em>llogar</em> el teu immoble a Manresa?</h2>
+              <p class="owner-text">T'oferim una <strong>valoració gratuïta</strong> i professional ajustada a la realitat del mercat, un <strong>reportatge fotogràfic</strong>, <strong>assessorament fiscal</strong> i una gestió transparent de totes les visites i els <strong>tràmits notarials</strong>.</p>
+              <ul class="checks checks--light checks--2col">
+                
+                <li style="--i: 0"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Estudi comparatiu de mercat real</li>
+                
+                <li style="--i: 1"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Filtre de llogaters i solvència bancària</li>
+                
+                <li style="--i: 2"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Gestió jurídica i contractual inclosa</li>
+                
+                <li style="--i: 3"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tracte humà, directe i transparent</li>
+                
+              </ul>
+            </div>
+            <div class="owner-side">
+              <div class="owner-steps">
+                <p class="owner-steps-label">Així t&#39;acompanyem</p>
+                <ol>
+                  
+                  <li style="--i: 0"><span class="owner-step-dot" aria-hidden="true">01</span>Valoració gratuïta</li>
+                  
+                  <li style="--i: 1"><span class="owner-step-dot" aria-hidden="true">02</span>Reportatge fotogràfic</li>
+                  
+                  <li style="--i: 2"><span class="owner-step-dot" aria-hidden="true">03</span>Visites i difusió</li>
+                  
+                  <li style="--i: 3"><span class="owner-step-dot" aria-hidden="true">04</span>Signatura a notaria</li>
+                  
+                </ol>
+              </div>
+              <div class="owner-actions">
+                <a class="btn btn-wa btn-shine btn-block" href="https://wa.me/34630508702?text=Hola%2C%20vull%20sol%C2%B7licitar%20una%20valoraci%C3%B3%20gratu%C3%AFta%20del%20meu%20immoble." target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Demana la valoració per WhatsApp</a>
+                <a class="btn btn-light btn-block" href="tel:+34938362030">
+                  <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Truca al 938 36 20 30</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- SERVEIS -->
     <section class="section section--tint rounded-top" id="serveis" aria-labelledby="services-title">
       <div class="container">
@@ -293,110 +402,6 @@
           </li>
           
         </ul>
-
-        <!-- Valoració / propietaris -->
-        <article class="owner" id="valoracio" aria-labelledby="owner-title" data-animate>
-          <span class="owner-glow owner-glow--1" aria-hidden="true"></span>
-          <span class="owner-glow owner-glow--2" aria-hidden="true"></span>
-          <div class="owner-media">
-            <picture>
-              <source type="image/webp" srcset="../assets/img/photos/equip-banda-900.webp 900w, ../assets/img/photos/equip-banda-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw">
-              <img src="../assets/img/photos/equip-banda-1600.jpg" srcset="../assets/img/photos/equip-banda-900.jpg 900w, ../assets/img/photos/equip-banda-1600.jpg 1600w" sizes="(min-width: 1200px) 1120px, 94vw"
-                   alt="L&#39;equip d&#39;Inllobsa" width="1600" height="696" loading="lazy">
-            </picture>
-            <div class="owner-stamp" aria-hidden="true">
-              <svg class="owner-stamp-ring" viewBox="0 0 120 120">
-                <defs><path id="stamp-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
-                <text><textPath href="#stamp-circle" textLength="286">Valoració gratuïta · Sense compromís · </textPath></text>
-              </svg>
-              <span class="owner-stamp-core"><svg class="icon"><use href="#i-key"/></svg></span>
-            </div>
-          </div>
-
-          <div class="owner-ticker">
-            <div class="owner-ticker-track">
-              <ul aria-label="Què inclou el servei al propietari">
-                
-                <li>Valoració gratuïta</li>
-                
-                <li>Reportatge fotogràfic</li>
-                
-                <li>Home staging</li>
-                
-                <li>Difusió als principals portals</li>
-                
-                <li>Campanyes a xarxes socials</li>
-                
-                <li>Filtre de llogaters</li>
-                
-                <li>Assessorament fiscal</li>
-                
-                <li>Tràmits notarials</li>
-                
-              </ul>
-              <ul aria-hidden="true">
-                
-                <li>Valoració gratuïta</li>
-                
-                <li>Reportatge fotogràfic</li>
-                
-                <li>Home staging</li>
-                
-                <li>Difusió als principals portals</li>
-                
-                <li>Campanyes a xarxes socials</li>
-                
-                <li>Filtre de llogaters</li>
-                
-                <li>Assessorament fiscal</li>
-                
-                <li>Tràmits notarials</li>
-                
-              </ul>
-            </div>
-          </div>
-
-          <div class="owner-body">
-            <div class="owner-main">
-              <p class="eyebrow eyebrow--light">Serveis al propietari</p>
-              <h2 class="owner-title" id="owner-title" data-split>Vols <em>vendre</em> o <em>llogar</em> el teu immoble a Manresa?</h2>
-              <p class="owner-text">T'oferim una <strong>valoració gratuïta</strong> i professional ajustada a la realitat del mercat, un <strong>reportatge fotogràfic</strong>, <strong>assessorament fiscal</strong> i una gestió transparent de totes les visites i els <strong>tràmits notarials</strong>.</p>
-              <ul class="checks checks--light checks--2col">
-                
-                <li style="--i: 0"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Estudi comparatiu de mercat real</li>
-                
-                <li style="--i: 1"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Filtre de llogaters i solvència bancària</li>
-                
-                <li style="--i: 2"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Gestió jurídica i contractual inclosa</li>
-                
-                <li style="--i: 3"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Tracte humà, directe i transparent</li>
-                
-              </ul>
-            </div>
-            <div class="owner-side">
-              <div class="owner-steps">
-                <p class="owner-steps-label">Així t&#39;acompanyem</p>
-                <ol>
-                  
-                  <li style="--i: 0"><span class="owner-step-dot" aria-hidden="true">01</span>Valoració gratuïta</li>
-                  
-                  <li style="--i: 1"><span class="owner-step-dot" aria-hidden="true">02</span>Reportatge fotogràfic</li>
-                  
-                  <li style="--i: 2"><span class="owner-step-dot" aria-hidden="true">03</span>Visites i difusió</li>
-                  
-                  <li style="--i: 3"><span class="owner-step-dot" aria-hidden="true">04</span>Signatura a notaria</li>
-                  
-                </ol>
-              </div>
-              <div class="owner-actions">
-                <a class="btn btn-wa btn-shine btn-block" href="https://wa.me/34630508702?text=Hola%2C%20vull%20sol%C2%B7licitar%20una%20valoraci%C3%B3%20gratu%C3%AFta%20del%20meu%20immoble." target="_blank" rel="noopener">
-                  <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Demana la valoració per WhatsApp</a>
-                <a class="btn btn-light btn-block" href="tel:+34938362030">
-                  <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Truca al 938 36 20 30</a>
-              </div>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -557,6 +562,6 @@
     </div>
   </div>
 
-  <script type="application/json" id="il-data">{"lang":"ca","p":{"buy":"Comprar","rent":"Llogar","looking":"Estic buscant","inCity":"A la població de","reference":"Referència","refPlaceholder":"Núm. #","search":"Cercar","apply":"Aplica els filtres","all":"Tots","allCities":"Totes","surface":"Superfície m²","min":"Mín","rooms":"Habitacions","baths":"Banys","features":"Característiques","resultsN":"{n} resultats","results1":"1 resultat","none":"No hem trobat cap immoble amb aquests filtres.","clear":"Esborra els filtres","more":"Veure'n més","moreInfo":"Més informació","featured":"Destacats","scroll":"Desplaça","seeAll":"Veure tots els immobles","loading":"Carregant immobles…","error":"Ara mateix no podem carregar els immobles. Torna-ho a provar d'aquí a uns minuts o truca'ns.","ref":"Ref.","m2":"M²","hab":"Hab.","wc":"WC","perMonth":"/mes","onRequest":"A consultar","prev":"Anterior","next":"Següent","pageTitle":"Immobles","pageLead":"Habitatges, locals, naus i terrenys a Manresa i al Bages.","metaTitle":"Immobles en venda i lloguer a Manresa | Inllobsa","metaDescription":"Tots els immobles d'Inllobsa: pisos, cases, locals, naus i terrenys en venda i lloguer a Manresa i el Bages.","groups":{"habitatge":"Habitatges","local-nau":"Locals i naus"},"types":{"pis":"Pisos","casa":"Cases","local":"Locals comercials","nau":"Naus industrials","oficina":"Oficines","terreny":"Terrenys","parking":"Pàrquings","edifici":"Edificis","altres":"Altres"},"typeNames":{"Piso":"Pis","Apartamento":"Apartament","Planta baja":"Planta baixa","Dúplex":"Dúplex","Ático Dúplex":"Àtic dúplex","Adosado":"Casa adossada","Casa":"Casa","Casa con terreno":"Casa amb terreny","Chalet":"Xalet","Local comercial":"Local comercial","Nave industrial":"Nau industrial","Oficina":"Oficina","Parcela":"Parcel·la","Terreno urbano":"Terreny urbà","Parking":"Pàrquing","Edificio":"Edifici"},"featureNames":{"ascensor":"Ascensor","balco":"Balcó","terrassa":"Terrassa","jardi":"Jardí","aire":"Aire condicionat","calefaccio":"Calefacció","garatge":"Garatge o pàrquing","traster":"Traster","moblat":"Moblat","piscina":"Piscina","xemeneia":"Xemeneia","solarium":"Solàrium","lluminos":"Lluminós","cuina":"Cuina independent","alarma":"Alarma","gas":"Gas ciutat","tancat":"Tancat"},"detail":{"back":"Tornar als immobles","description":"Descripció","data":"Dades de l'immoble","location":"Ubicació","contactTitle":"T'interessa aquest immoble?","contactText":"Escriu-nos i et responem de seguida, o passa per l'oficina.","whatsapp":"Escriu-nos per WhatsApp","call":"Truca'ns","email":"Envia'ns un correu","waMsg":"Hola! M'interessa l'immoble amb referència {ref} ({title}).","mailSubject":"Consulta de l'immoble {ref}","notFound":"No hem trobat aquest immoble. Potser ja s'ha venut o llogat.","other":"Veure altres immobles","built":"Superfície construïda","usable":"Superfície útil","plot":"Parcel·la","year":"Any de construcció","floor":"Planta","state":"Estat","energy":"Certificat energètic","photos":"fotos","openPhoto":"Veure la foto","map":"Veure al mapa","salePrice":"Preu de venda","rentPrice":"Preu de lloguer"}},"site":{"whatsapp":"34630508702","phone":"938 36 20 30","phoneHref":"+34938362030","email":"inllobsa@inllobsa.com"},"urls":{"list":"/immobles/","detail":"/immoble/"}}</script>
+  <script type="application/json" id="il-data">{"lang":"ca","p":{"buy":"Comprar","rent":"Llogar","looking":"Estic buscant","inCity":"A la població de","reference":"Referència","refPlaceholder":"Núm. #","search":"Cercar","apply":"Aplica els filtres","all":"Tots","allCities":"Totes","surface":"Superfície m²","min":"Mín","rooms":"Habitacions","baths":"Banys","features":"Característiques","resultsN":"{n} resultats","results1":"1 resultat","none":"No hem trobat cap immoble amb aquests filtres.","clear":"Esborra els filtres","more":"Veure'n més","moreInfo":"Més informació","featured":"Destacats","scroll":"Desplaça","seeAll":"Veure tots els immobles","loading":"Carregant immobles…","error":"Ara mateix no podem carregar els immobles. Torna-ho a provar d'aquí a uns minuts o truca'ns.","ref":"Ref.","m2":"M²","hab":"Hab.","wc":"WC","perMonth":"/mes","onRequest":"A consultar","prev":"Anterior","next":"Següent","pageTitle":"Immobles","pageLead":"Habitatges, locals, naus i terrenys a Manresa i al Bages.","metaTitle":"Immobles en venda i lloguer a Manresa | Inllobsa","metaDescription":"Tots els immobles d'Inllobsa: pisos, cases, locals, naus i terrenys en venda i lloguer a Manresa i el Bages.","groups":{"habitatge":"Habitatges","local-nau":"Locals i naus"},"types":{"pis":"Pisos","casa":"Cases","local":"Locals comercials","nau":"Naus industrials","oficina":"Oficines","terreny":"Terrenys","parking":"Pàrquings","edifici":"Edificis","altres":"Altres"},"typeNames":{"Piso":"Pis","Apartamento":"Apartament","Planta baja":"Planta baixa","Dúplex":"Dúplex","Ático Dúplex":"Àtic dúplex","Adosado":"Casa adossada","Casa":"Casa","Casa con terreno":"Casa amb terreny","Chalet":"Xalet","Local comercial":"Local comercial","Nave industrial":"Nau industrial","Oficina":"Oficina","Parcela":"Parcel·la","Terreno urbano":"Terreny urbà","Parking":"Pàrquing","Edificio":"Edifici"},"featureNames":{"ascensor":"Ascensor","balco":"Balcó","terrassa":"Terrassa","jardi":"Jardí","aire":"Aire condicionat","calefaccio":"Calefacció","garatge":"Garatge o pàrquing","traster":"Traster","moblat":"Moblat","piscina":"Piscina","xemeneia":"Xemeneia","solarium":"Solàrium","lluminos":"Lluminós","cuina":"Cuina independent","alarma":"Alarma","gas":"Gas ciutat","tancat":"Tancat"},"detail":{"back":"Tornar als immobles","description":"Descripció","data":"Dades de l'immoble","location":"Ubicació","contactTitle":"T'interessa aquest immoble?","contactText":"Escriu-nos i et responem de seguida, o passa per l'oficina.","whatsapp":"Escriu-nos per WhatsApp","call":"Truca'ns","email":"Envia'ns un correu","waMsg":"Hola! M'interessa l'immoble amb referència {ref} ({title}).","mailSubject":"Consulta de l'immoble {ref}","notFound":"No hem trobat aquest immoble. Potser ja s'ha venut o llogat.","other":"Veure altres immobles","built":"Superfície construïda","usable":"Superfície útil","plot":"Parcel·la","year":"Any de construcció","floor":"Planta","state":"Estat","energy":"Certificat energètic","photos":"fotos","openPhoto":"Veure la foto","map":"Veure al mapa","salePrice":"Preu de venda","rentPrice":"Preu de lloguer"},"states":{"Buen estado":"Bon estat","Entrar a vivir":"Per entrar a viure","Reformado":"Reformat","Obra Nueva":"Obra nova","Seminuevo":"Seminou","Para reformar":"Per reformar","De origen":"D'origen","Nuevo":"Nou","En construcción":"En construcció"}},"site":{"whatsapp":"34630508702","phone":"938 36 20 30","phoneHref":"+34938362030","email":"inllobsa@inllobsa.com"},"urls":{"list":"/immobles/","detail":"/immoble/"}}</script>
 </body>
 </html>

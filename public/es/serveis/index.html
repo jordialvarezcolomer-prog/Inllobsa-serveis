@@ -28,6 +28,7 @@
   <script src="../../assets/js/main.js" defer></script>
   <script src="../../assets/js/immobles.js" defer></script>
   <script src="../../assets/js/cookies.js" defer></script>
+  <script src="../../assets/js/map.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -142,6 +143,114 @@
   </header>
 
   <main id="main">
+    <!-- VALORACIÓ PER A PROPIETARIS (obre la pàgina de Serveis) -->
+    <section class="section valuation" aria-label="Servicios al propietario">
+      <div class="container">
+        <article class="owner" id="valoracio" aria-labelledby="owner-title" data-animate>
+          <span class="owner-glow owner-glow--1" aria-hidden="true"></span>
+          <span class="owner-glow owner-glow--2" aria-hidden="true"></span>
+          <div class="owner-media">
+            <picture>
+              <source type="image/webp" srcset="../../assets/img/photos/equip-banda-900.webp 900w, ../../assets/img/photos/equip-banda-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw">
+              <img src="../../assets/img/photos/equip-banda-1600.jpg" srcset="../../assets/img/photos/equip-banda-900.jpg 900w, ../../assets/img/photos/equip-banda-1600.jpg 1600w" sizes="(min-width: 1200px) 1120px, 94vw"
+                   alt="El equipo de Inllobsa" width="1600" height="696" loading="lazy">
+            </picture>
+            <div class="owner-stamp" aria-hidden="true">
+              <svg class="owner-stamp-ring" viewBox="0 0 120 120">
+                <defs><path id="stamp-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
+                <text><textPath href="#stamp-circle" textLength="286">Valoración gratuita · Sin compromiso · </textPath></text>
+              </svg>
+              <span class="owner-stamp-core"><svg class="icon"><use href="#i-key"/></svg></span>
+            </div>
+          </div>
+
+          <div class="owner-ticker">
+            <div class="owner-ticker-track">
+              <ul aria-label="Qué incluye el servicio al propietario">
+                
+                <li>Valoración gratuita</li>
+                
+                <li>Reportaje fotográfico</li>
+                
+                <li>Home staging</li>
+                
+                <li>Difusión en los principales portales</li>
+                
+                <li>Campañas en redes sociales</li>
+                
+                <li>Filtro de inquilinos</li>
+                
+                <li>Asesoramiento fiscal</li>
+                
+                <li>Trámites notariales</li>
+                
+              </ul>
+              <ul aria-hidden="true">
+                
+                <li>Valoración gratuita</li>
+                
+                <li>Reportaje fotográfico</li>
+                
+                <li>Home staging</li>
+                
+                <li>Difusión en los principales portales</li>
+                
+                <li>Campañas en redes sociales</li>
+                
+                <li>Filtro de inquilinos</li>
+                
+                <li>Asesoramiento fiscal</li>
+                
+                <li>Trámites notariales</li>
+                
+              </ul>
+            </div>
+          </div>
+
+          <div class="owner-body">
+            <div class="owner-main">
+              <p class="eyebrow eyebrow--light">Servicios al propietario</p>
+              <h2 class="owner-title" id="owner-title" data-split>¿Quieres <em>vender</em> o <em>alquilar</em> tu inmueble en Manresa?</h2>
+              <p class="owner-text">Te ofrecemos una <strong>valoración gratuita</strong> y profesional ajustada a la realidad del mercado, un <strong>reportaje fotográfico</strong>, <strong>asesoramiento fiscal</strong> y una gestión transparente de todas las visitas y los <strong>trámites notariales</strong>.</p>
+              <ul class="checks checks--light checks--2col">
+                
+                <li style="--i: 0"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Estudio comparativo de mercado real</li>
+                
+                <li style="--i: 1"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Filtro de inquilinos y solvencia bancaria</li>
+                
+                <li style="--i: 2"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Gestión jurídica y contractual incluida</li>
+                
+                <li style="--i: 3"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Trato humano, directo y transparente</li>
+                
+              </ul>
+            </div>
+            <div class="owner-side">
+              <div class="owner-steps">
+                <p class="owner-steps-label">Así te acompañamos</p>
+                <ol>
+                  
+                  <li style="--i: 0"><span class="owner-step-dot" aria-hidden="true">01</span>Valoración gratuita</li>
+                  
+                  <li style="--i: 1"><span class="owner-step-dot" aria-hidden="true">02</span>Reportaje fotográfico</li>
+                  
+                  <li style="--i: 2"><span class="owner-step-dot" aria-hidden="true">03</span>Visitas y difusión</li>
+                  
+                  <li style="--i: 3"><span class="owner-step-dot" aria-hidden="true">04</span>Firma en notaría</li>
+                  
+                </ol>
+              </div>
+              <div class="owner-actions">
+                <a class="btn btn-wa btn-shine btn-block" href="https://wa.me/34630508702?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20gratuita%20de%20mi%20inmueble." target="_blank" rel="noopener">
+                  <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pide la valoración por WhatsApp</a>
+                <a class="btn btn-light btn-block" href="tel:+34938362030">
+                  <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Llama al 938 36 20 30</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
     <!-- SERVEIS -->
     <section class="section section--tint rounded-top" id="serveis" aria-labelledby="services-title">
       <div class="container">
@@ -293,110 +402,6 @@
           </li>
           
         </ul>
-
-        <!-- Valoració / propietaris -->
-        <article class="owner" id="valoracio" aria-labelledby="owner-title" data-animate>
-          <span class="owner-glow owner-glow--1" aria-hidden="true"></span>
-          <span class="owner-glow owner-glow--2" aria-hidden="true"></span>
-          <div class="owner-media">
-            <picture>
-              <source type="image/webp" srcset="../../assets/img/photos/equip-banda-900.webp 900w, ../../assets/img/photos/equip-banda-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw">
-              <img src="../../assets/img/photos/equip-banda-1600.jpg" srcset="../../assets/img/photos/equip-banda-900.jpg 900w, ../../assets/img/photos/equip-banda-1600.jpg 1600w" sizes="(min-width: 1200px) 1120px, 94vw"
-                   alt="El equipo de Inllobsa" width="1600" height="696" loading="lazy">
-            </picture>
-            <div class="owner-stamp" aria-hidden="true">
-              <svg class="owner-stamp-ring" viewBox="0 0 120 120">
-                <defs><path id="stamp-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
-                <text><textPath href="#stamp-circle" textLength="286">Valoración gratuita · Sin compromiso · </textPath></text>
-              </svg>
-              <span class="owner-stamp-core"><svg class="icon"><use href="#i-key"/></svg></span>
-            </div>
-          </div>
-
-          <div class="owner-ticker">
-            <div class="owner-ticker-track">
-              <ul aria-label="Qué incluye el servicio al propietario">
-                
-                <li>Valoración gratuita</li>
-                
-                <li>Reportaje fotográfico</li>
-                
-                <li>Home staging</li>
-                
-                <li>Difusión en los principales portales</li>
-                
-                <li>Campañas en redes sociales</li>
-                
-                <li>Filtro de inquilinos</li>
-                
-                <li>Asesoramiento fiscal</li>
-                
-                <li>Trámites notariales</li>
-                
-              </ul>
-              <ul aria-hidden="true">
-                
-                <li>Valoración gratuita</li>
-                
-                <li>Reportaje fotográfico</li>
-                
-                <li>Home staging</li>
-                
-                <li>Difusión en los principales portales</li>
-                
-                <li>Campañas en redes sociales</li>
-                
-                <li>Filtro de inquilinos</li>
-                
-                <li>Asesoramiento fiscal</li>
-                
-                <li>Trámites notariales</li>
-                
-              </ul>
-            </div>
-          </div>
-
-          <div class="owner-body">
-            <div class="owner-main">
-              <p class="eyebrow eyebrow--light">Servicios al propietario</p>
-              <h2 class="owner-title" id="owner-title" data-split>¿Quieres <em>vender</em> o <em>alquilar</em> tu inmueble en Manresa?</h2>
-              <p class="owner-text">Te ofrecemos una <strong>valoración gratuita</strong> y profesional ajustada a la realidad del mercado, un <strong>reportaje fotográfico</strong>, <strong>asesoramiento fiscal</strong> y una gestión transparente de todas las visitas y los <strong>trámites notariales</strong>.</p>
-              <ul class="checks checks--light checks--2col">
-                
-                <li style="--i: 0"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Estudio comparativo de mercado real</li>
-                
-                <li style="--i: 1"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Filtro de inquilinos y solvencia bancaria</li>
-                
-                <li style="--i: 2"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Gestión jurídica y contractual incluida</li>
-                
-                <li style="--i: 3"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Trato humano, directo y transparente</li>
-                
-              </ul>
-            </div>
-            <div class="owner-side">
-              <div class="owner-steps">
-                <p class="owner-steps-label">Así te acompañamos</p>
-                <ol>
-                  
-                  <li style="--i: 0"><span class="owner-step-dot" aria-hidden="true">01</span>Valoración gratuita</li>
-                  
-                  <li style="--i: 1"><span class="owner-step-dot" aria-hidden="true">02</span>Reportaje fotográfico</li>
-                  
-                  <li style="--i: 2"><span class="owner-step-dot" aria-hidden="true">03</span>Visitas y difusión</li>
-                  
-                  <li style="--i: 3"><span class="owner-step-dot" aria-hidden="true">04</span>Firma en notaría</li>
-                  
-                </ol>
-              </div>
-              <div class="owner-actions">
-                <a class="btn btn-wa btn-shine btn-block" href="https://wa.me/34630508702?text=Hola%2C%20quiero%20solicitar%20una%20valoraci%C3%B3n%20gratuita%20de%20mi%20inmueble." target="_blank" rel="noopener">
-                  <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>Pide la valoración por WhatsApp</a>
-                <a class="btn btn-light btn-block" href="tel:+34938362030">
-                  <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>Llama al 938 36 20 30</a>
-              </div>
-            </div>
-          </div>
-        </article>
       </div>
     </section>
 
@@ -557,6 +562,6 @@
     </div>
   </div>
 
-  <script type="application/json" id="il-data">{"lang":"es","p":{"buy":"Comprar","rent":"Alquilar","looking":"Estoy buscando","inCity":"En la población de","reference":"Referencia","refPlaceholder":"Núm. #","search":"Buscar","apply":"Aplicar filtros","all":"Todos","allCities":"Todas","surface":"Superficie m²","min":"Mín","rooms":"Habitaciones","baths":"Baños","features":"Características","resultsN":"{n} resultados","results1":"1 resultado","none":"No hemos encontrado ningún inmueble con estos filtros.","clear":"Borrar filtros","more":"Ver más","moreInfo":"Más información","featured":"Destacados","scroll":"Desplaza","seeAll":"Ver todos los inmuebles","loading":"Cargando inmuebles…","error":"Ahora mismo no podemos cargar los inmuebles. Vuelve a intentarlo en unos minutos o llámanos.","ref":"Ref.","m2":"M²","hab":"Hab.","wc":"WC","perMonth":"/mes","onRequest":"A consultar","prev":"Anterior","next":"Siguiente","pageTitle":"Inmuebles","pageLead":"Viviendas, locales, naves y terrenos en Manresa y el Bages.","metaTitle":"Inmuebles en venta y alquiler en Manresa | Inllobsa","metaDescription":"Todos los inmuebles de Inllobsa: pisos, casas, locales, naves y terrenos en venta y alquiler en Manresa y el Bages.","groups":{"habitatge":"Viviendas","local-nau":"Locales y naves"},"types":{"pis":"Pisos","casa":"Casas","local":"Locales comerciales","nau":"Naves industriales","oficina":"Oficinas","terreny":"Terrenos","parking":"Parkings","edifici":"Edificios","altres":"Otros"},"typeNames":{"Piso":"Piso","Apartamento":"Apartamento","Planta baja":"Planta baja","Dúplex":"Dúplex","Ático Dúplex":"Ático dúplex","Adosado":"Casa adosada","Casa":"Casa","Casa con terreno":"Casa con terreno","Chalet":"Chalet","Local comercial":"Local comercial","Nave industrial":"Nave industrial","Oficina":"Oficina","Parcela":"Parcela","Terreno urbano":"Terreno urbano","Parking":"Parking","Edificio":"Edificio"},"featureNames":{"ascensor":"Ascensor","balco":"Balcón","terrassa":"Terraza","jardi":"Jardín","aire":"Aire acondicionado","calefaccio":"Calefacción","garatge":"Garaje o parking","traster":"Trastero","moblat":"Amueblado","piscina":"Piscina","xemeneia":"Chimenea","solarium":"Solárium","lluminos":"Luminoso","cuina":"Cocina independiente","alarma":"Alarma","gas":"Gas ciudad","tancat":"Vallado"},"detail":{"back":"Volver a los inmuebles","description":"Descripción","data":"Datos del inmueble","location":"Ubicación","contactTitle":"¿Te interesa este inmueble?","contactText":"Escríbenos y te respondemos enseguida, o pásate por la oficina.","whatsapp":"Escríbenos por WhatsApp","call":"Llámanos","email":"Envíanos un correo","waMsg":"¡Hola! Me interesa el inmueble con referencia {ref} ({title}).","mailSubject":"Consulta del inmueble {ref}","notFound":"No hemos encontrado este inmueble. Quizá ya se ha vendido o alquilado.","other":"Ver otros inmuebles","built":"Superficie construida","usable":"Superficie útil","plot":"Parcela","year":"Año de construcción","floor":"Planta","state":"Estado","energy":"Certificado energético","photos":"fotos","openPhoto":"Ver la foto","map":"Ver en el mapa","salePrice":"Precio de venta","rentPrice":"Precio de alquiler"}},"site":{"whatsapp":"34630508702","phone":"938 36 20 30","phoneHref":"+34938362030","email":"inllobsa@inllobsa.com"},"urls":{"list":"/es/immobles/","detail":"/es/immoble/"}}</script>
+  <script type="application/json" id="il-data">{"lang":"es","p":{"buy":"Comprar","rent":"Alquilar","looking":"Estoy buscando","inCity":"En la población de","reference":"Referencia","refPlaceholder":"Núm. #","search":"Buscar","apply":"Aplicar filtros","all":"Todos","allCities":"Todas","surface":"Superficie m²","min":"Mín","rooms":"Habitaciones","baths":"Baños","features":"Características","resultsN":"{n} resultados","results1":"1 resultado","none":"No hemos encontrado ningún inmueble con estos filtros.","clear":"Borrar filtros","more":"Ver más","moreInfo":"Más información","featured":"Destacados","scroll":"Desplaza","seeAll":"Ver todos los inmuebles","loading":"Cargando inmuebles…","error":"Ahora mismo no podemos cargar los inmuebles. Vuelve a intentarlo en unos minutos o llámanos.","ref":"Ref.","m2":"M²","hab":"Hab.","wc":"WC","perMonth":"/mes","onRequest":"A consultar","prev":"Anterior","next":"Siguiente","pageTitle":"Inmuebles","pageLead":"Viviendas, locales, naves y terrenos en Manresa y el Bages.","metaTitle":"Inmuebles en venta y alquiler en Manresa | Inllobsa","metaDescription":"Todos los inmuebles de Inllobsa: pisos, casas, locales, naves y terrenos en venta y alquiler en Manresa y el Bages.","groups":{"habitatge":"Viviendas","local-nau":"Locales y naves"},"types":{"pis":"Pisos","casa":"Casas","local":"Locales comerciales","nau":"Naves industriales","oficina":"Oficinas","terreny":"Terrenos","parking":"Parkings","edifici":"Edificios","altres":"Otros"},"typeNames":{"Piso":"Piso","Apartamento":"Apartamento","Planta baja":"Planta baja","Dúplex":"Dúplex","Ático Dúplex":"Ático dúplex","Adosado":"Casa adosada","Casa":"Casa","Casa con terreno":"Casa con terreno","Chalet":"Chalet","Local comercial":"Local comercial","Nave industrial":"Nave industrial","Oficina":"Oficina","Parcela":"Parcela","Terreno urbano":"Terreno urbano","Parking":"Parking","Edificio":"Edificio"},"featureNames":{"ascensor":"Ascensor","balco":"Balcón","terrassa":"Terraza","jardi":"Jardín","aire":"Aire acondicionado","calefaccio":"Calefacción","garatge":"Garaje o parking","traster":"Trastero","moblat":"Amueblado","piscina":"Piscina","xemeneia":"Chimenea","solarium":"Solárium","lluminos":"Luminoso","cuina":"Cocina independiente","alarma":"Alarma","gas":"Gas ciudad","tancat":"Vallado"},"detail":{"back":"Volver a los inmuebles","description":"Descripción","data":"Datos del inmueble","location":"Ubicación","contactTitle":"¿Te interesa este inmueble?","contactText":"Escríbenos y te respondemos enseguida, o pásate por la oficina.","whatsapp":"Escríbenos por WhatsApp","call":"Llámanos","email":"Envíanos un correo","waMsg":"¡Hola! Me interesa el inmueble con referencia {ref} ({title}).","mailSubject":"Consulta del inmueble {ref}","notFound":"No hemos encontrado este inmueble. Quizá ya se ha vendido o alquilado.","other":"Ver otros inmuebles","built":"Superficie construida","usable":"Superficie útil","plot":"Parcela","year":"Año de construcción","floor":"Planta","state":"Estado","energy":"Certificado energético","photos":"fotos","openPhoto":"Ver la foto","map":"Ver en el mapa","salePrice":"Precio de venta","rentPrice":"Precio de alquiler"},"states":{"Buen estado":"Buen estado","Entrar a vivir":"Para entrar a vivir","Reformado":"Reformado","Obra Nueva":"Obra nueva","Seminuevo":"Seminuevo","Para reformar":"Para reformar","De origen":"De origen","Nuevo":"Nuevo","En construcción":"En construcción"}},"site":{"whatsapp":"34630508702","phone":"938 36 20 30","phoneHref":"+34938362030","email":"inllobsa@inllobsa.com"},"urls":{"list":"/es/immobles/","detail":"/es/immoble/"}}</script>
 </body>
 </html>
