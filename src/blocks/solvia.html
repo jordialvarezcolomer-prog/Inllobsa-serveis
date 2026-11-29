@@ -1,0 +1,43 @@
+    <!-- SOLVIA STORE VIC -->
+    <section class="section" id="solvia-vic" aria-labelledby="solvia-title">
+      <div class="container solvia">
+        <div class="solvia-body">
+          <p class="eyebrow">{{solvia.eyebrow}}</p>
+          <h2 class="section-title" id="solvia-title">{{solvia.title}}</h2>
+          <p class="lead">{{solvia.lead}}</p>
+          <p>{{solvia.p1}}</p>
+          <p>{{solvia.p2}}</p>
+          <div class="solvia-cta">
+            <a class="btn btn-primary" href="tel:{{site.solviaPhoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{solvia.cta}}</a>
+            <span class="solvia-phone">{{solvia.phoneLabel}}: <a href="tel:{{site.solviaPhoneHref}}">{{site.solviaPhone}}</a></span>
+          </div>
+          <div class="solvia-route" data-reveal>
+            <p class="solvia-route-title"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{solvia.routeTitle}}</p>
+            {{{routeSvg}}}
+            <div class="solvia-route-legend">
+              <span><i class="dot"></i>Inllobsa · Manresa</span>
+              <span><i class="dot dot--to"></i>Solvia Store · Vic</span>
+            </div>
+          </div>
+        </div>
+        <div class="solvia-side">
+          <figure class="solvia-photo" data-animate>
+            <picture>
+              <source type="image/webp" srcset="{{base}}assets/img/photos/solvia-store-vic-640.webp 640w, {{base}}assets/img/photos/solvia-store-vic-800.webp 800w" sizes="(min-width: 960px) 460px, 92vw">
+              <img src="{{base}}assets/img/photos/solvia-store-vic-800.jpg" srcset="{{base}}assets/img/photos/solvia-store-vic-640.jpg 640w, {{base}}assets/img/photos/solvia-store-vic-800.jpg 800w" sizes="(min-width: 960px) 460px, 92vw"
+                   alt="{{solvia.imgAlt}}" width="800" height="712">
+            </picture>
+            <span class="solvia-reveal" aria-hidden="true"><span class="solvia-o"></span></span>
+            <figcaption><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Solvia Store Vic</figcaption>
+          </figure>
+        <ul class="solvia-cards">
+          {{#each solvia.cards}}
+          <li data-reveal>
+            <span class="solvia-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-{{this.icon}}"/></svg></span>
+            <div><h3>{{this.title}}</h3><p>{{this.text}}</p></div>
+          </li>
+          {{/each}}
+        </ul>
+        </div>
+      </div>
+    </section>

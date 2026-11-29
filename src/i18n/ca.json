@@ -553,5 +553,58 @@
       "salePrice": "Preu de venda",
       "rentPrice": "Preu de lloguer"
     }
+  },
+  "pages": {
+    "serveis": {
+      "title": "Serveis immobiliaris a Manresa | Inllobsa",
+      "description": "Compravenda, lloguer, assessorament hipotecari, administració de finques i màrqueting immobiliari. Valoració gratuïta del teu immoble a Manresa."
+    },
+    "nosaltres": {
+      "title": "Som Inllobsa: immobiliària a Manresa des de 1977",
+      "description": "50 anys d'experiència, un equip proper i uns valors clars. Coneix Inllobsa, la teva immobiliària al Bages."
+    },
+    "contacte": {
+      "title": "Contacte | Inllobsa Immobiliària Manresa",
+      "description": "Truca'ns, escriu-nos per WhatsApp o passa per l'oficina de Manresa. Atenció amb cita prèvia."
+    },
+    "cookies": {
+      "title": "Política de cookies | Inllobsa",
+      "description": "Informació sobre les cookies i la configuració de privacitat d'aquesta web."
+    }
+  },
+  "home": {
+    "teaserTitle": "Som Inllobsa",
+    "teaserText": "A Inllobsa sabem que comprar, vendre o llogar un habitatge és una de les decisions més importants de la vida. Per això posem en cada pas el nostre esforç i coneixement, amb una atenció propera i transparent des de 1977."
+  },
+  "cookies": {
+    "title": "Cookies",
+    "label": "Avís de cookies",
+    "text": "Fem servir cookies pròpies necessàries perquè la web funcioni i, si ho acceptes, d'altres per millorar-la.",
+    "policyLink": "Política de cookies",
+    "all": "Totes",
+    "necessary": "Necessàries",
+    "prefs": "Preferències",
+    "save": "Desar la selecció",
+    "settings": "Configuració de cookies",
+    "catNecessary": "Necessàries",
+    "catNecessaryText": "Imprescindibles per al funcionament de la web i per recordar les teves preferències. Sempre actives.",
+    "catAnalytics": "Estadístiques",
+    "catAnalyticsText": "Ens ajuden a entendre com s'utilitza la web. Ara mateix no n'utilitzem cap.",
+    "catMarketing": "Màrqueting",
+    "catMarketingText": "Serveixen per mostrar publicitat personalitzada. Ara mateix no n'utilitzem cap.",
+    "policy": {
+      "h1": "Política de cookies",
+      "updated": "Última actualització: novembre de 2026",
+      "s1t": "Què són les cookies",
+      "s1p": "Les cookies són petits fitxers que una pàgina web desa al teu navegador per recordar informació sobre la teva visita. També es poden fer servir tecnologies similars, com l'emmagatzematge local del navegador.",
+      "s2t": "Quines fem servir",
+      "s2p": "Aquesta web només fa servir elements necessaris: desa al teu navegador la teva elecció sobre les cookies perquè no t'ho haguem de tornar a preguntar. Ara mateix no fem servir cookies d'estadística ni de màrqueting.",
+      "s3t": "Serveis de tercers",
+      "s3p": "Per mostrar la web carreguem la tipografia des de Google Fonts i les fotografies dels immobles des dels servidors d'Inmovilla. Els enllaços a WhatsApp i Google Maps obren aquests serveis en una altra pestanya, i les seves condicions són les de cada empresa.",
+      "s4t": "Com gestionar-les",
+      "s4p": "Pots canviar la teva elecció en qualsevol moment amb el botó «Configuració de cookies» del peu de pàgina. També pots esborrar-les o bloquejar-les des de la configuració del teu navegador.",
+      "s5t": "Contacte",
+      "s5p": "Si tens qualsevol dubte sobre aquesta política, escriu-nos a"
+    }
   }
 }

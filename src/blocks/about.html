@@ -1,0 +1,21 @@
+    <!-- SOM INLLOBSA -->
+    <section class="section about" id="nosaltres" aria-labelledby="about-title">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">{{about.eyebrow}}</p>
+          <h2 class="section-title" id="about-title">{{about.title}}</h2>
+        </div>
+        <div class="about-body">
+          <p class="lead">{{about.p1}}</p>
+          <p>{{about.p2}}</p>
+          <ol class="timeline">
+            {{#each about.timeline}}
+            <li class="timeline-item" data-reveal>
+              <span class="timeline-year">{{this.year}}</span>
+              <p>{{this.text}}</p>
+            </li>
+            {{/each}}
+          </ol>
+        </div>
+      </div>
+    </section>

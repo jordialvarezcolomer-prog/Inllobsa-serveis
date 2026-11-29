@@ -1,0 +1,22 @@
+    <!-- VALORS -->
+    <section class="section section--dark rounded-top" id="valors" aria-labelledby="values-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow--light">{{values.eyebrow}}</p>
+            <h2 class="section-title" id="values-title">{{values.title}}</h2>
+          </div>
+          <p class="section-lead">{{values.lead}}</p>
+        </div>
+        <ol class="values-grid">
+          {{#each values.items}}
+          <li class="value value--{{this.art}}" data-reveal>
+            <span class="value-bignum" aria-hidden="true">{{@num}}</span>
+            <div class="value-art">{{{this.artHtml}}}</div>
+            <h3 class="value-title">{{this.title}}</h3>
+            <p>{{this.text}}</p>
+          </li>
+          {{/each}}
+        </ol>
+      </div>
+    </section>

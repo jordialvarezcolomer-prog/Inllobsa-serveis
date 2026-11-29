@@ -1,0 +1,33 @@
+    <!-- CERCADOR -->
+    <section class="finder" aria-label="{{props.search}}">
+      <div class="container container--wide">
+        <form class="finder-form" action="{{immoblesUrl}}" method="get" data-finder>
+          <div class="finder-top">
+            <div class="op-toggle" data-op-toggle>
+              <span class="op-label op-buy">{{props.buy}}</span>
+              <button class="op-switch" type="button" role="switch" aria-checked="false" aria-label="{{props.buy}} / {{props.rent}}"></button>
+              <span class="op-label op-rent">{{props.rent}}</span>
+              <input type="hidden" name="op" value="comprar">
+            </div>
+            <button class="btn btn-primary btn-sm finder-submit" type="submit">{{props.search}}</button>
+          </div>
+          <div class="finder-fields">
+            <label class="field">
+              <span class="field-label">{{props.looking}}</span>
+              <select name="tipus">
+                <option value="">{{props.all}}</option>
+                {{#each typeOptions}}<option value="{{this.value}}">{{this.label}}</option>{{/each}}
+              </select>
+            </label>
+            <label class="field">
+              <span class="field-label">{{props.inCity}}</span>
+              <select name="poblacio" data-city-select><option value="">{{props.allCities}}</option></select>
+            </label>
+            <label class="field field--ref">
+              <span class="field-label">{{props.reference}}</span>
+              <input type="text" name="ref" placeholder="{{props.refPlaceholder}}" autocomplete="off">
+            </label>
+          </div>
+        </form>
+      </div>
+    </section>

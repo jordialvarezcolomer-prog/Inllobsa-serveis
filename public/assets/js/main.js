@@ -21,6 +21,7 @@
   const toggleLabel = $('[data-menu-label]');
   const setMenu = (open) => {
     nav.classList.toggle('is-open', open);
+    header.classList.toggle('menu-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggleLabel.textContent = open ? toggle.dataset.labelClose : toggle.dataset.labelOpen;
   };
@@ -29,7 +30,12 @@
   addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && nav.classList.contains('is-open')) { setMenu(false); toggle.focus(); }
   });
-  matchMedia('(min-width: 1181px)').addEventListener('change', (e) => e.matches && setMenu(false));
+
+  /* Pàgina activa al menú */
+  $$('a', nav).forEach((a) => {
+    const here = location.pathname.split('index.html').join('');
+    if (a.pathname === here) { a.classList.add('is-active'); a.setAttribute('aria-current', 'page'); }
+  });
 
   /* Secció activa al menú */
   const sections = $$('main section[id]');

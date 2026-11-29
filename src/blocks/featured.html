@@ -1,0 +1,13 @@
+    <!-- DESTACATS -->
+    <section class="section featured" id="destacats" aria-labelledby="featured-title">
+      <div class="container container--wide">
+        <h2 class="serif featured-title" id="featured-title">{{props.featured}}</h2>
+        <p class="scroll-hint" aria-hidden="true"><span>←</span> {{props.scroll}} <span>→</span></p>
+        <div class="carousel" data-featured>
+          <button class="carousel-arrow carousel-prev" type="button" aria-label="{{props.prev}}" data-prev></button>
+          <ul class="carousel-track" data-track><li class="carousel-msg">{{props.loading}}</li></ul>
+          <button class="carousel-arrow carousel-next" type="button" aria-label="{{props.next}}" data-next></button>
+        </div>
+        <p class="featured-more"><a class="btn btn-light" href="{{immoblesUrl}}">{{props.seeAll}}</a></p>
+      </div>
+    </section>

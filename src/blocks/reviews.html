@@ -1,0 +1,65 @@
+    <!-- RESSENYES -->
+    <section class="section" id="ressenyes" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="section-head section-head--center">
+          <p class="eyebrow">{{reviews.eyebrow}}</p>
+          <h2 class="section-title" id="reviews-title">{{reviews.title}}</h2>
+          <p class="section-lead">{{reviews.lead}}</p>
+        </div>
+
+        <div class="rating" data-reveal>
+          <div class="rating-score">
+            <span class="rating-num">+<span data-count="250">250</span></span>
+            <div class="rating-stars" aria-hidden="true">
+              <div class="stars stars--base"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></div>
+              <div class="stars stars--fill"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></div>
+            </div>
+            <p class="rating-label">{{reviews.countLabel}}</p>
+          </div>
+          <div class="rating-verified">
+            <span class="verified-badge" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
+            <div>
+              <p class="verified-title">{{reviews.verifiedTitle}} <svg class="icon verified-tick" aria-hidden="true"><use href="#i-check"/></svg></p>
+              <p class="rating-label">{{reviews.verifiedText}}</p>
+            </div>
+          </div>
+          <div class="rating-cta">
+            <h3>{{reviews.cardTitle}}</h3>
+            <p>{{reviews.cardText}}</p>
+            <a class="btn btn-primary" href="{{site.reviewsUrl}}" target="_blank" rel="noopener">{{reviews.ctaSee}}
+              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">{{a11y.newTab}}</span></a>
+          </div>
+        </div>
+      </div>
+
+      {{#if reviewRows}}
+      <div class="marquee" data-marquee data-label-pause="{{reviews.pause}}" data-label-play="{{reviews.play}}">
+        {{#each reviewRows}}
+        <div class="marquee-row marquee-row--{{@num}}">
+          <ul class="marquee-track" data-marquee-track>
+            {{#each this.items}}
+            <li class="review">
+              <div class="review-head">
+                <span class="review-avatar" aria-hidden="true">{{this.initials}}</span>
+                <div>
+                  <p class="review-name">{{this.name}}</p>
+                  <p class="review-stars" aria-label="5 / 5"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
+                </div>
+              </div>
+              <blockquote lang="{{this.lang}}" data-review-text><p>{{this.text}}</p></blockquote>
+              <button class="review-more" type="button" data-review-more data-less="{{reviews.readLess}}" hidden>{{reviews.readMore}}</button>
+              <a class="review-source" href="{{site.reviewsUrl}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>{{reviews.source}}<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> {{a11y.newTab}}</span></a>
+            </li>
+            {{/each}}
+          </ul>
+        </div>
+        {{/each}}
+        <div class="container marquee-controls">
+          <button class="marquee-toggle" type="button" data-marquee-toggle aria-label="{{reviews.pause}}">
+            <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
+            <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
+          </button>
+        </div>
+      </div>
+      {{/if}}
+    </section>

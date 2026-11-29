@@ -1,0 +1,39 @@
+    <!-- TERRITORI -->
+    <section class="section section--tint rounded-top" id="territori" aria-labelledby="territory-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">{{territory.eyebrow}}</p>
+            <h2 class="section-title" id="territory-title">{{territory.title}}</h2>
+          </div>
+          <p class="section-lead">{{territory.lead}}</p>
+        </div>
+        <div class="territory-grid">
+          {{#each territory.columns}}
+          <article class="territory-col territory-col--{{this.theme}}" data-reveal>
+            <div class="territory-band" aria-hidden="true">
+              <div class="band-eq">
+                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span class="band-note band-note--1"><svg class="icon"><use href="#i-music"/></svg></span>
+              <span class="band-note band-note--2"><svg class="icon"><use href="#i-music"/></svg></span>
+{{{hoopSvg}}}
+            </div>
+            <div class="territory-body">
+              <p class="kicker">{{this.kicker}}</p>
+              <h3 class="territory-title">{{this.title}}</h3>
+              <ul class="territory-list">
+                {{#each this.items}}
+                <li style="--i: {{@i}}">
+                  <span class="territory-icon"><svg class="icon" aria-hidden="true"><use href="#i-{{this.icon}}"/></svg></span>
+                  <div><strong>{{this.name}}</strong><span>{{this.text}}</span></div>
+                </li>
+                {{/each}}
+              </ul>
+              <p class="territory-foot">{{this.footer}}</p>
+            </div>
+          </article>
+          {{/each}}
+        </div>
+      </div>
+    </section>

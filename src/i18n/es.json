@@ -553,5 +553,58 @@
       "salePrice": "Precio de venta",
       "rentPrice": "Precio de alquiler"
     }
+  },
+  "pages": {
+    "serveis": {
+      "title": "Servicios inmobiliarios en Manresa | Inllobsa",
+      "description": "Compraventa, alquiler, asesoramiento hipotecario, administración de fincas y marketing inmobiliario. Valoración gratuita de tu inmueble en Manresa."
+    },
+    "nosaltres": {
+      "title": "Somos Inllobsa: inmobiliaria en Manresa desde 1977",
+      "description": "50 años de experiencia, un equipo cercano y unos valores claros. Conoce Inllobsa, tu inmobiliaria en el Bages."
+    },
+    "contacte": {
+      "title": "Contacto | Inllobsa Inmobiliaria Manresa",
+      "description": "Llámanos, escríbenos por WhatsApp o pasa por la oficina de Manresa. Atención con cita previa."
+    },
+    "cookies": {
+      "title": "Política de cookies | Inllobsa",
+      "description": "Información sobre las cookies y la configuración de privacidad de esta web."
+    }
+  },
+  "home": {
+    "teaserTitle": "Somos Inllobsa",
+    "teaserText": "En Inllobsa sabemos que comprar, vender o alquilar una vivienda es una de las decisiones más importantes de la vida. Por eso ponemos en cada paso nuestro esfuerzo y conocimiento, con una atención cercana y transparente desde 1977."
+  },
+  "cookies": {
+    "title": "Cookies",
+    "label": "Aviso de cookies",
+    "text": "Usamos cookies propias necesarias para que la web funcione y, si lo aceptas, otras para mejorarla.",
+    "policyLink": "Política de cookies",
+    "all": "Todas",
+    "necessary": "Necesarias",
+    "prefs": "Preferencias",
+    "save": "Guardar la selección",
+    "settings": "Configuración de cookies",
+    "catNecessary": "Necesarias",
+    "catNecessaryText": "Imprescindibles para el funcionamiento de la web y para recordar tus preferencias. Siempre activas.",
+    "catAnalytics": "Estadísticas",
+    "catAnalyticsText": "Nos ayudan a entender cómo se usa la web. Ahora mismo no utilizamos ninguna.",
+    "catMarketing": "Marketing",
+    "catMarketingText": "Sirven para mostrar publicidad personalizada. Ahora mismo no utilizamos ninguna.",
+    "policy": {
+      "h1": "Política de cookies",
+      "updated": "Última actualización: noviembre de 2026",
+      "s1t": "Qué son las cookies",
+      "s1p": "Las cookies son pequeños archivos que una página web guarda en tu navegador para recordar información sobre tu visita. También se pueden usar tecnologías similares, como el almacenamiento local del navegador.",
+      "s2t": "Cuáles usamos",
+      "s2p": "Esta web solo usa elementos necesarios: guarda en tu navegador tu elección sobre las cookies para no tener que preguntártelo de nuevo. Ahora mismo no usamos cookies de estadística ni de marketing.",
+      "s3t": "Servicios de terceros",
+      "s3p": "Para mostrar la web cargamos la tipografía desde Google Fonts y las fotografías de los inmuebles desde los servidores de Inmovilla. Los enlaces a WhatsApp y Google Maps abren esos servicios en otra pestaña, y sus condiciones son las de cada empresa.",
+      "s4t": "Cómo gestionarlas",
+      "s4p": "Puedes cambiar tu elección en cualquier momento con el botón «Configuración de cookies» del pie de página. También puedes borrarlas o bloquearlas desde la configuración de tu navegador.",
+      "s5t": "Contacto",
+      "s5p": "Si tienes cualquier duda sobre esta política, escríbenos a"
+    }
   }
 }

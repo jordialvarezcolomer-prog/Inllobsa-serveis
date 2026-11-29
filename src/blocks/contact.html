@@ -1,0 +1,47 @@
+    <!-- CONTACTE -->
+    <section class="section section--dark rounded-top" id="contacte" aria-labelledby="contact-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow eyebrow--light">{{contact.eyebrow}}</p>
+            <h2 class="section-title" id="contact-title">{{contact.title}}</h2>
+          </div>
+          <p class="section-lead">{{contact.lead}}</p>
+        </div>
+        <ul class="channels">
+          <li class="channel" data-reveal>
+            <span class="channel-icon channel-icon--wa"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
+            <h3>{{contact.channels.whatsapp.title}}</h3>
+            <p class="channel-value">{{site.whatsappDisplay}}</p>
+            <p>{{contact.channels.whatsapp.text}}</p>
+            <a class="btn btn-wa btn-block" href="{{links.waGeneral}}" target="_blank" rel="noopener">{{contact.channels.whatsapp.cta}}</a>
+          </li>
+          <li class="channel" data-reveal>
+            <span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
+            <h3>{{contact.channels.phone.title}}</h3>
+            <p class="channel-value">{{site.phone}}</p>
+            <p>{{contact.channels.phone.text}}</p>
+            <a class="btn btn-light btn-block" href="tel:{{site.phoneHref}}">{{contact.channels.phone.cta}}</a>
+          </li>
+          <li class="channel" data-reveal>
+            <span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
+            <h3>{{contact.channels.email.title}}</h3>
+            <p class="channel-value">{{site.email}}</p>
+            <p>{{contact.channels.email.text}}</p>
+            <a class="btn btn-light btn-block" href="mailto:{{site.email}}">{{contact.channels.email.cta}}</a>
+          </li>
+          <li class="channel" data-reveal>
+            <span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
+            <h3>{{contact.channels.visit.title}}</h3>
+            <p class="channel-value">{{site.street}}</p>
+            <p>{{contact.channels.visit.text}}</p>
+            <a class="btn btn-light btn-block" href="{{site.mapsUrl}}" target="_blank" rel="noopener">{{contact.channels.visit.cta}}</a>
+          </li>
+        </ul>
+        <dl class="office-info">
+          <div><dt><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>{{contact.officeLabel}}</dt><dd>{{contact.officeName}}<br>{{site.street}}, {{site.postalCode}} {{site.city}}</dd></div>
+          <div><dt><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>{{contact.hoursLabel}}</dt><dd>{{contact.hoursDays}}<br>{{contact.hours}}</dd></div>
+          <div><dt><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>{{contact.apptLabel}}</dt><dd>{{contact.appt}}</dd></div>
+        </dl>
+      </div>
+    </section>

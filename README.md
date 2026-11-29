@@ -136,3 +136,15 @@ La web mostra els immobles reals del CRM i, quan un immoble es ven o es retira a
 
 Les versions d'un sol fitxer (`tools/standalone.mjs`) i per a Inmovilla (`tools/embed.mjs`) corresponen a la landing
 anterior i no inclouen la part d'immobles.
+
+## Pàgines i estructura (nova)
+
+La web ja no és una sola pàgina llarga. Cada pàgina combina blocs de `src/blocks/` dins la mateixa capçalera i peu (vegeu `pages` a `build.mjs`):
+
+- **Inici** (`/`): cercador, banner de promoció, Destacats i resum «Som Inllobsa».
+- **Immobles** (`/immobles/`) i fitxa (`/immoble/?ref=…`).
+- **Serveis** (`/serveis/`): serveis, valoració per a propietaris i màrqueting.
+- **Nosaltres** (`/nosaltres/`): equip, valors, ressenyes, territori i Solvia Store Vic.
+- **Contacte** (`/contacte/`) i **Cookies** (`/cookies/`).
+
+El bàner de cookies és a `public/assets/js/cookies.js` (l'elecció es guarda al navegador). Els textos de la política són orientatius: convé que els revisi un assessor legal.

@@ -1,0 +1,53 @@
+    <!-- HERO -->
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="container container--wide">
+        <div class="hero-stage" data-carousel>
+          <div class="hero-slides" aria-roledescription="carousel" aria-label="{{a11y.slides}}">
+            {{#each hero.slideAlts}}
+            <div class="hero-slide" data-slide role="group" aria-roledescription="slide" aria-label="{{a11y.slide}} {{@num}}">
+              <picture>
+                <source type="image/webp" srcset="{{base}}assets/img/photos/hero-{{@num}}-1100.webp 1100w, {{base}}assets/img/photos/hero-{{@num}}-1920.webp 1920w" sizes="100vw">
+                <img src="{{base}}assets/img/photos/hero-{{@num}}-1920.jpg" srcset="{{base}}assets/img/photos/hero-{{@num}}-1100.jpg 1100w, {{base}}assets/img/photos/hero-{{@num}}-1920.jpg 1920w" sizes="100vw"
+                     alt="{{this}}" width="1920" height="1280">
+              </picture>
+            </div>
+            {{/each}}
+          </div>
+          <div class="hero-overlay" aria-hidden="true"></div>
+          <div class="hero-content">
+            <p class="eyebrow eyebrow--light">{{hero.eyebrow}}</p>
+            <h1 class="hero-title" id="hero-title">{{hero.title}}</h1>
+            <p class="hero-subtitle">{{hero.subtitle}}</p>
+            <p class="hero-text">{{hero.text}}</p>
+            <div class="hero-actions">
+              <a class="btn btn-light" href="{{u.serveis}}#valoracio">{{hero.ctaPrimary}}</a>
+              <a class="btn btn-outline-light" href="{{u.serveis}}">{{hero.ctaSecondary}}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <ul class="stats">
+          {{#each stats}}
+          <li class="stat" data-reveal>
+            <span class="stat-num">{{this.prefix}}<span data-count="{{this.value}}">{{this.value}}</span>{{this.suffix}}</span>
+            <span class="stat-label">{{this.label}}</span>
+          </li>
+          {{/each}}
+        </ul>
+
+        <ul class="advantages">
+          {{#each advantages}}
+          <li class="advantage" data-reveal>
+            <span class="card-num" aria-hidden="true">{{@num}}</span>
+            <svg class="icon advantage-icon" aria-hidden="true"><use href="#i-{{this.icon}}"/></svg>
+            <div>
+              <h2 class="advantage-title">{{this.title}}</h2>
+              <p>{{this.text}}</p>
+            </div>
+          </li>
+          {{/each}}
+        </ul>
+      </div>
+    </section>

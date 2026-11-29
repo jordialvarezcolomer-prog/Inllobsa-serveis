@@ -42,7 +42,11 @@
     <${tag} class="prop">
       <a class="prop-link" href="${detailHref(p)}" aria-label="${esc(title(p))} · ${esc(T.ref)} ${esc(p.ref)}">
         <span class="prop-media">
-          <img src="${esc(p.fotos[0])}" alt="" loading="lazy" decoding="async" width="640" height="480">
+          <span class="prop-photo">
+            <img class="ph1" src="${esc(p.fotos[0])}" alt="" loading="lazy" decoding="async" width="640" height="480">
+            ${p.fotos[1] ? `<img class="ph2" data-src="${esc(p.fotos[1])}" alt="" decoding="async" width="640" height="480">` : ''}
+            <span class="prop-arrow" aria-hidden="true">↗</span>
+          </span>
           <span class="prop-more">${esc(T.moreInfo)}</span>
         </span>
         <span class="prop-title serif">${esc(title(p))}</span>
@@ -50,6 +54,16 @@
       </a>
       ${specs(p)}
     </${tag}>`;
+
+  // La segona foto de cada targeta només es descarrega la primera vegada que s'hi passa el cursor
+  document.addEventListener('pointerover', (e) => {
+    const card = e.target.closest && e.target.closest('.prop');
+    const img = card && card.querySelector('.ph2[data-src]');
+    if (img) { img.src = img.dataset.src; img.removeAttribute('data-src'); }
+  });
+
+  // Canvi d'idioma: es conserven els filtres de l'URL (llistat) o la referència (fitxa)
+  $$('[data-lang-switch]').forEach((a) => a.addEventListener('click', () => { if (location.search) a.search = location.search; }));
 
   /* ---- Interruptor Comprar / Llogar ----------------------------------------- */
   const setupToggle = (root, onChange) => {
@@ -177,11 +191,24 @@
       return state.car.every((f) => p.features.includes(f));
     };
 
+    let lastKey = '';
+    let lastShown = 0;
     const render = () => {
       const result = items.filter(matches)
         .sort((a, b) => (b.destacat - a.destacat) || String(b.data).localeCompare(String(a.data)));
+      const key = JSON.stringify(state);
+      // En canviar els filtres entren tots els immobles; en «Veure'n més», només els nous
+      const start = key === lastKey ? lastShown : 0;
       countEl.textContent = result.length === 1 ? T.results1 : fill(T.resultsN, { n: nf.format(result.length) });
+      if (key !== lastKey) { countEl.classList.remove('is-pop'); void countEl.offsetWidth; countEl.classList.add('is-pop'); }
       grid.innerHTML = result.slice(0, shown).map((p) => card(p, state.op)).join('');
+      [...grid.children].forEach((el, i) => {
+        if (i < start) return;
+        el.style.setProperty('--i', Math.min(i - start, 11));
+        el.classList.add('is-new');
+      });
+      lastKey = key;
+      lastShown = Math.min(shown, result.length);
       none.hidden = result.length > 0;
       moreBtn.hidden = result.length <= shown;
     };
@@ -227,12 +254,10 @@
       if (!p) return notFound();
       const op = p.sell ? 'comprar' : 'llogar';
       document.title = `${title(p)} · ${T.ref} ${p.ref} | Inllobsa`;
-      const rows = [
-        [T.ref, p.ref],
-        [T.detail.built, p.m2 && `${num(p.m2)} m²`],
+      // Sota el preu: fila destacada (Ref. / M² / Hab. / WC) i, a sota, la resta de dades de l'immoble
+      const facts = [
         [T.detail.usable, p.m2u && p.m2u !== p.m2 && `${num(p.m2u)} m²`],
         [T.detail.plot, p.parcela && `${num(p.parcela)} m²`],
-        [T.hab, p.hab || ''], [T.wc, p.banys || ''],
         [T.detail.floor, p.planta], [T.detail.year, p.any], [T.detail.state, p.estat],
         [T.detail.energy, p.energia && p.energia !== '0' && p.energia],
       ].filter(([, v]) => v);
@@ -258,6 +283,8 @@
             <p class="kicker">${esc(p.zona)}${p.zona ? ' · ' : ''}${esc(p.ciutat)}</p>
             <h1 class="detail-title serif">${esc(title(p))}</h1>
             ${prices.join('')}
+            ${specs(p)}
+            ${facts.length ? `<dl class="detail-facts">${facts.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : ''}
             <div class="detail-contact">
               <h2 class="serif">${esc(T.detail.contactTitle)}</h2>
               <p>${esc(T.detail.contactText)}</p>
@@ -268,11 +295,7 @@
           </aside>
         </div>
         <div class="detail-info">
-          <section>
-            <h2 class="serif">${esc(T.detail.data)}</h2>
-            <dl class="data-list">${rows.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>
-            ${p.features.length ? `<ul class="tags">${p.features.map((f) => `<li class="tag">${esc(T.featureNames[f] || f)}</li>`).join('')}</ul>` : ''}
-          </section>
+          ${p.features.length ? `<section><h2 class="serif">${esc(T.features)}</h2><ul class="tags">${p.features.map((f) => `<li class="tag">${esc(T.featureNames[f] || f)}</li>`).join('')}</ul></section>` : ''}
           ${desc ? `<section><h2 class="serif">${esc(T.detail.description)}</h2><div class="detail-desc">${desc}</div></section>` : ''}
           ${map ? `<p><a class="text-link" href="${map}" target="_blank" rel="noopener">${esc(T.detail.map)}</a></p>` : ''}
         </div>`;

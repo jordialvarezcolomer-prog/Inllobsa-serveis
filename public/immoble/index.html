@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="../assets/css/immobles.css">
   <script src="../assets/js/main.js" defer></script>
   <script src="../assets/js/immobles.js" defer></script>
+  <script src="../assets/js/cookies.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -110,12 +111,26 @@
         <a class="pill" href="/immobles/?tipus=local-nau">Locals i naus</a>
       </div>
 
-      <a class="brand" href="/#top" aria-label="Inllobsa, inici">
+      <a class="brand" href="/" aria-label="Inllobsa, inici">
         <img class="brand-logo" src="../assets/img/logo/inllobsa-logo.png" alt="Inllobsa Immobiliària" width="518" height="234">
       </a>
 
       <div class="header-right">
-        <a class="btn btn-accent btn-sm header-cta" href="/#valoracio">Vull vendre</a>
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <span class="lang-current" aria-current="true">CA</span>
+          <a class="lang-other" href="/es/immoble/" hreflang="es" lang="es" data-lang-switch title="Versión en castellano">
+            <span aria-hidden="true">ES</span><span class="sr-only">Versión en castellano</span>
+          </a>
+        </div>
+        <a class="btn btn-accent btn-sm header-cta" href="/serveis/#valoracio">Vull vendre</a>
+        <nav class="main-nav" id="main-nav" aria-label="Navegació principal" data-nav>
+          <ul class="nav-list">
+            <li><a href="/immobles/">Immobles</a></li>
+            <li><a href="/serveis/">Serveis</a></li>
+            <li><a href="/nosaltres/">Nosaltres</a></li>
+            <li><a href="/contacte/">Contacte</a></li>
+          </ul>
+        </nav>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"
                 data-menu-toggle data-label-open="Obre el menú" data-label-close="Tanca el menú">
           <span class="menu-text" aria-hidden="true">Menú</span>
@@ -124,30 +139,6 @@
         </button>
       </div>
     </div>
-
-    <nav class="main-nav" id="main-nav" aria-label="Navegació principal" data-nav>
-      <ul class="nav-list">
-        <li><a href="/immobles/">Immobles</a></li>
-        <li><a href="/#serveis" data-nav-link>Serveis</a></li>
-        <li><a href="/#nosaltres" data-nav-link>Nosaltres</a></li>
-        <li><a href="/#marketing" data-nav-link>Màrqueting</a></li>
-        <li><a href="/#valors" data-nav-link>Valors</a></li>
-        <li><a href="/#equip" data-nav-link>Equip</a></li>
-        <li><a href="/#ressenyes" data-nav-link>Ressenyes</a></li>
-        <li><a href="/#contacte" data-nav-link>Contacte</a></li>
-      </ul>
-      <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="Idioma">
-          <span class="lang-current" aria-current="true">CA</span>
-          <a class="lang-other" href="/es/immoble/" hreflang="es" lang="es" data-lang-switch title="Versión en castellano">
-            <span aria-hidden="true">ES</span><span class="sr-only">Versión en castellano</span>
-          </a>
-        </div>
-        <a class="btn btn-wa btn-sm" href="https://wa.me/34630508702?text=Hola%2C%20voldria%20fer%20una%20consulta%20a%20Inllobsa." target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>WhatsApp</a>
-        <a class="btn btn-primary btn-sm" href="/#valoracio">Valoració gratuïta</a>
-      </div>
-    </nav>
   </header>
 
   <main id="main">
@@ -163,7 +154,7 @@
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="/#top" aria-label="Inllobsa, inici">
+        <a class="brand" href="/" aria-label="Inllobsa, inici">
           <img class="brand-logo" src="../assets/img/logo/inllobsa-logo.png" alt="Inllobsa Immobiliària" width="518" height="234" loading="lazy">
         </a>
         <p>Gestió immobiliària professional, transparent i eficient a Manresa i voltants. El teu soci de confiança per comprar, vendre i llogar.</p>
@@ -173,30 +164,30 @@
         <h2 class="footer-title" id="f-services">Serveis</h2>
         <ul class="footer-list">
           
-          <li><a href="/#serveis">Compravenda d&#39;immobles</a></li>
+          <li><a href="/serveis/">Compravenda d&#39;immobles</a></li>
           
-          <li><a href="/#serveis">Lloguer d&#39;immobles</a></li>
+          <li><a href="/serveis/">Lloguer d&#39;immobles</a></li>
           
-          <li><a href="/#serveis">Assessorament hipotecari</a></li>
+          <li><a href="/serveis/">Assessorament hipotecari</a></li>
           
-          <li><a href="/#serveis">Orientació legal i jurídica</a></li>
+          <li><a href="/serveis/">Orientació legal i jurídica</a></li>
           
-          <li><a href="/#serveis">Administració de finques</a></li>
+          <li><a href="/serveis/">Administració de finques</a></li>
           
-          <li><a href="/#serveis">Personal shopper immobiliari</a></li>
+          <li><a href="/serveis/">Personal shopper immobiliari</a></li>
           
         </ul>
       </nav>
       <nav aria-labelledby="f-company">
         <h2 class="footer-title" id="f-company">Inllobsa</h2>
         <ul class="footer-list">
-          <li><a href="/#marketing">La força del màrqueting</a></li>
-          <li><a href="/#valors">Valors que transmetem</a></li>
-          <li><a href="/#equip">El nostre equip</a></li>
-          <li><a href="/#ressenyes">Ressenyes</a></li>
-          <li><a href="/#territori">Ens impliquem amb el territori</a></li>
-          <li><a href="/#solvia-vic">Solvia Store Vic</a></li>
-          <li><a href="/#valoracio">Valoració gratuïta</a></li>
+          <li><a href="/serveis/#marketing">La força del màrqueting</a></li>
+          <li><a href="/nosaltres/#valors">Valors que transmetem</a></li>
+          <li><a href="/nosaltres/#equip">El nostre equip</a></li>
+          <li><a href="/nosaltres/#ressenyes">Ressenyes</a></li>
+          <li><a href="/nosaltres/#territori">Ens impliquem amb el territori</a></li>
+          <li><a href="/nosaltres/#solvia-vic">Solvia Store Vic</a></li>
+          <li><a href="/serveis/#valoracio">Valoració gratuïta</a></li>
         </ul>
       </nav>
       <div>
@@ -214,6 +205,8 @@
       <p>© <span data-year>2026</span> Inllobsa (Inmobiliaria Llobsa, SA) · NIF A08469967 · Tots els drets reservats.</p>
       <div class="footer-bottom-links">
         <a href="/es/immoble/" hreflang="es" lang="es" data-lang-switch>Versión en castellano</a>
+        <a href="/cookies/">Política de cookies</a>
+        <button class="link-btn" type="button" data-cookie-open>Configuració de cookies</button>
         <a href="#top">Torna a dalt ↑</a>
       </div>
     </div>
@@ -222,6 +215,24 @@
   <a class="wa-float" href="https://wa.me/34630508702?text=Hola%2C%20voldria%20fer%20una%20consulta%20a%20Inllobsa." target="_blank" rel="noopener" aria-label="Escriu-nos per WhatsApp (s&#39;obre en una pestanya nova)">
     <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </a>
+  <div class="cookie-banner" role="dialog" aria-label="Avís de cookies" data-cookie hidden>
+    <div class="cookie-main">
+      <p class="cookie-title serif">Cookies</p>
+      <p class="cookie-text">Fem servir cookies pròpies necessàries perquè la web funcioni i, si ho acceptes, d&#39;altres per millorar-la. <a href="/cookies/">Política de cookies</a></p>
+      <div class="cookie-actions">
+        <button type="button" class="cookie-btn" data-cookie-all><span aria-hidden="true">✓</span> Totes</button>
+        <button type="button" class="cookie-btn" data-cookie-necessary><span aria-hidden="true">✓</span> Necessàries</button>
+        <button type="button" class="cookie-btn cookie-btn--ghost" data-cookie-prefs aria-expanded="false">Preferències</button>
+      </div>
+    </div>
+    <div class="cookie-prefs" data-cookie-panel hidden>
+      <label class="cookie-cat"><span><strong>Necessàries</strong><small>Imprescindibles per al funcionament de la web i per recordar les teves preferències. Sempre actives.</small></span><input type="checkbox" checked disabled></label>
+      <label class="cookie-cat"><span><strong>Estadístiques</strong><small>Ens ajuden a entendre com s&#39;utilitza la web. Ara mateix no n&#39;utilitzem cap.</small></span><input type="checkbox" data-cookie-cat="analytics"></label>
+      <label class="cookie-cat"><span><strong>Màrqueting</strong><small>Serveixen per mostrar publicitat personalitzada. Ara mateix no n&#39;utilitzem cap.</small></span><input type="checkbox" data-cookie-cat="marketing"></label>
+      <button type="button" class="cookie-btn" data-cookie-save>Desar la selecció</button>
+    </div>
+  </div>
+
   <script type="application/json" id="il-data">{"lang":"ca","p":{"buy":"Comprar","rent":"Llogar","looking":"Estic buscant","inCity":"A la població de","reference":"Referència","refPlaceholder":"Núm. #","search":"Cercar","apply":"Aplica els filtres","all":"Tots","allCities":"Totes","surface":"Superfície m²","min":"Mín","rooms":"Habitacions","baths":"Banys","features":"Característiques","resultsN":"{n} resultats","results1":"1 resultat","none":"No hem trobat cap immoble amb aquests filtres.","clear":"Esborra els filtres","more":"Veure'n més","moreInfo":"Més informació","featured":"Destacats","scroll":"Desplaça","seeAll":"Veure tots els immobles","loading":"Carregant immobles…","error":"Ara mateix no podem carregar els immobles. Torna-ho a provar d'aquí a uns minuts o truca'ns.","ref":"Ref.","m2":"M²","hab":"Hab.","wc":"WC","perMonth":"/mes","onRequest":"A consultar","prev":"Anterior","next":"Següent","pageTitle":"Immobles","pageLead":"Habitatges, locals, naus i terrenys a Manresa i al Bages.","metaTitle":"Immobles en venda i lloguer a Manresa | Inllobsa","metaDescription":"Tots els immobles d'Inllobsa: pisos, cases, locals, naus i terrenys en venda i lloguer a Manresa i el Bages.","groups":{"habitatge":"Habitatges","local-nau":"Locals i naus"},"types":{"pis":"Pisos","casa":"Cases","local":"Locals comercials","nau":"Naus industrials","oficina":"Oficines","terreny":"Terrenys","parking":"Pàrquings","edifici":"Edificis","altres":"Altres"},"typeNames":{"Piso":"Pis","Apartamento":"Apartament","Planta baja":"Planta baixa","Dúplex":"Dúplex","Ático Dúplex":"Àtic dúplex","Adosado":"Casa adossada","Casa":"Casa","Casa con terreno":"Casa amb terreny","Chalet":"Xalet","Local comercial":"Local comercial","Nave industrial":"Nau industrial","Oficina":"Oficina","Parcela":"Parcel·la","Terreno urbano":"Terreny urbà","Parking":"Pàrquing","Edificio":"Edifici"},"featureNames":{"ascensor":"Ascensor","balco":"Balcó","terrassa":"Terrassa","jardi":"Jardí","aire":"Aire condicionat","calefaccio":"Calefacció","garatge":"Garatge o pàrquing","traster":"Traster","moblat":"Moblat","piscina":"Piscina","xemeneia":"Xemeneia","solarium":"Solàrium","lluminos":"Lluminós","cuina":"Cuina independent","alarma":"Alarma","gas":"Gas ciutat","tancat":"Tancat"},"detail":{"back":"Tornar als immobles","description":"Descripció","data":"Dades de l'immoble","location":"Ubicació","contactTitle":"T'interessa aquest immoble?","contactText":"Escriu-nos i et responem de seguida, o passa per l'oficina.","whatsapp":"Escriu-nos per WhatsApp","call":"Truca'ns","email":"Envia'ns un correu","waMsg":"Hola! M'interessa l'immoble amb referència {ref} ({title}).","mailSubject":"Consulta de l'immoble {ref}","notFound":"No hem trobat aquest immoble. Potser ja s'ha venut o llogat.","other":"Veure altres immobles","built":"Superfície construïda","usable":"Superfície útil","plot":"Parcel·la","year":"Any de construcció","floor":"Planta","state":"Estat","energy":"Certificat energètic","photos":"fotos","openPhoto":"Veure la foto","map":"Veure al mapa","salePrice":"Preu de venda","rentPrice":"Preu de lloguer"}},"site":{"whatsapp":"34630508702","phone":"938 36 20 30","phoneHref":"+34938362030","email":"inllobsa@inllobsa.com"},"urls":{"list":"/immobles/","detail":"/immoble/"}}</script>
 </body>
 </html>

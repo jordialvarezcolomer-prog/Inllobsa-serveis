@@ -1,0 +1,42 @@
+    <!-- EQUIP -->
+    <section class="section section--tint rounded-top" id="equip" aria-labelledby="team-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">{{team.eyebrow}}</p>
+            <h2 class="section-title" id="team-title">{{team.title}}</h2>
+          </div>
+          <p class="section-lead">{{team.lead}}</p>
+        </div>
+
+        <p class="team-hint"><svg class="icon" aria-hidden="true"><use href="#i-pointer"/></svg><span class="hint-hover">{{team.hoverHint}}</span><span class="hint-touch">{{team.touchHint}}</span></p>
+        <ol class="team-zigzag">
+          {{#each members}}
+          <li class="person" data-reveal>
+            <div class="person-photo" tabindex="0" role="button" aria-pressed="false" aria-controls="person-quote-{{@num}}" aria-label="{{this.name}}" data-person-photo>
+              <picture>
+                <source type="image/webp" srcset="{{base}}assets/img/team/{{this.photo}}-480.webp">
+                <img src="{{base}}assets/img/team/{{this.photo}}-480.jpg" alt="{{this.alt}}" width="480" height="640" loading="lazy">
+              </picture>
+            </div>
+            <div class="person-body">
+              <div class="person-info">
+                <h3 class="person-name">{{this.name}}</h3>
+                <p class="person-role">{{this.role}}</p>
+                <div class="person-actions">
+                  {{#if this.email}}<a class="person-link" href="mailto:{{this.email}}" aria-label="{{team.email}} {{this.name}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>{{this.email}}</span></a>{{/if}}
+                  {{#if this.waHref}}<a class="person-link person-link--wa" href="{{this.waHref}}" target="_blank" rel="noopener" aria-label="{{team.whatsapp}} {{this.name}} {{a11y.newTab}}"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>{{this.phone}}</span></a>{{/if}}
+                </div>
+              </div>
+              {{#if this.quote}}
+              <blockquote class="person-quote" id="person-quote-{{@num}}">
+                <p>«{{this.quote}}»</p>
+                <footer><strong>{{this.name}}</strong> · {{this.role}}</footer>
+              </blockquote>
+              {{/if}}
+            </div>
+          </li>
+          {{/each}}
+        </ol>
+      </div>
+    </section>

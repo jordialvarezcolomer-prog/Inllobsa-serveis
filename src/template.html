@@ -28,6 +28,7 @@
   <link rel="stylesheet" href="{{base}}assets/css/immobles.css">
   <script src="{{base}}assets/js/main.js" defer></script>
   <script src="{{base}}assets/js/immobles.js" defer></script>
+  <script src="{{base}}assets/js/cookies.js" defer></script>
 
   <script type="application/ld+json">
   {
@@ -107,16 +108,30 @@
   <header class="site-header" data-header>
     <div class="header-bar">
       <div class="header-left">
-        <a class="pill" href="{{immoblesUrl}}?tipus=habitatge">{{nav.housing}}</a>
-        <a class="pill" href="{{immoblesUrl}}?tipus=local-nau">{{nav.premises}}</a>
+        <a class="pill" href="{{u.immobles}}?tipus=habitatge">{{nav.housing}}</a>
+        <a class="pill" href="{{u.immobles}}?tipus=local-nau">{{nav.premises}}</a>
       </div>
 
-      <a class="brand" href="{{homeAbs}}#top" aria-label="{{a11y.home}}">
+      <a class="brand" href="{{u.home}}" aria-label="{{a11y.home}}">
         <img class="brand-logo" src="{{base}}assets/img/logo/inllobsa-logo.png" alt="Inllobsa Immobiliària" width="518" height="234">
       </a>
 
       <div class="header-right">
-        <a class="btn btn-accent btn-sm header-cta" href="{{homeAbs}}#valoracio">{{nav.sell}}</a>
+        <div class="lang-switch" role="group" aria-label="{{a11y.language}}">
+          <span class="lang-current" aria-current="true">{{langSwitch.current}}</span>
+          <a class="lang-other" href="{{otherHref}}" hreflang="{{otherLang}}" lang="{{otherLang}}" data-lang-switch title="{{langSwitch.otherLabel}}">
+            <span aria-hidden="true">{{langSwitch.other}}</span><span class="sr-only">{{langSwitch.otherLabel}}</span>
+          </a>
+        </div>
+        <a class="btn btn-accent btn-sm header-cta" href="{{u.serveis}}#valoracio">{{nav.sell}}</a>
+        <nav class="main-nav" id="main-nav" aria-label="{{a11y.mainNav}}" data-nav>
+          <ul class="nav-list">
+            <li><a href="{{u.immobles}}">{{nav.properties}}</a></li>
+            <li><a href="{{u.serveis}}">{{nav.services}}</a></li>
+            <li><a href="{{u.nosaltres}}">{{nav.about}}</a></li>
+            <li><a href="{{u.contacte}}">{{nav.contact}}</a></li>
+          </ul>
+        </nav>
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="main-nav"
                 data-menu-toggle data-label-open="{{a11y.menuOpen}}" data-label-close="{{a11y.menuClose}}">
           <span class="menu-text" aria-hidden="true">{{nav.menu}}</span>
@@ -125,576 +140,16 @@
         </button>
       </div>
     </div>
-
-    <nav class="main-nav" id="main-nav" aria-label="{{a11y.mainNav}}" data-nav>
-      <ul class="nav-list">
-        <li><a href="{{immoblesUrl}}">{{nav.properties}}</a></li>
-        <li><a href="{{homeAbs}}#serveis" data-nav-link>{{nav.services}}</a></li>
-        <li><a href="{{homeAbs}}#nosaltres" data-nav-link>{{nav.about}}</a></li>
-        <li><a href="{{homeAbs}}#marketing" data-nav-link>{{nav.marketing}}</a></li>
-        <li><a href="{{homeAbs}}#valors" data-nav-link>{{nav.values}}</a></li>
-        <li><a href="{{homeAbs}}#equip" data-nav-link>{{nav.team}}</a></li>
-        <li><a href="{{homeAbs}}#ressenyes" data-nav-link>{{nav.reviews}}</a></li>
-        <li><a href="{{homeAbs}}#contacte" data-nav-link>{{nav.contact}}</a></li>
-      </ul>
-      <div class="nav-actions">
-        <div class="lang-switch" role="group" aria-label="{{a11y.language}}">
-          <span class="lang-current" aria-current="true">{{langSwitch.current}}</span>
-          <a class="lang-other" href="{{otherHref}}" hreflang="{{otherLang}}" lang="{{otherLang}}" data-lang-switch title="{{langSwitch.otherLabel}}">
-            <span aria-hidden="true">{{langSwitch.other}}</span><span class="sr-only">{{langSwitch.otherLabel}}</span>
-          </a>
-        </div>
-        <a class="btn btn-wa btn-sm" href="{{links.waGeneral}}" target="_blank" rel="noopener">
-          <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>{{nav.whatsapp}}</a>
-        <a class="btn btn-primary btn-sm" href="{{homeAbs}}#valoracio">{{nav.valuation}}</a>
-      </div>
-    </nav>
   </header>
 
   <main id="main">
-    <!-- CERCADOR -->
-    <section class="finder" aria-label="{{props.search}}">
-      <div class="container container--wide">
-        <form class="finder-form" action="{{immoblesUrl}}" method="get" data-finder>
-          <div class="finder-top">
-            <div class="op-toggle" data-op-toggle>
-              <span class="op-label op-buy">{{props.buy}}</span>
-              <button class="op-switch" type="button" role="switch" aria-checked="false" aria-label="{{props.buy}} / {{props.rent}}"></button>
-              <span class="op-label op-rent">{{props.rent}}</span>
-              <input type="hidden" name="op" value="comprar">
-            </div>
-            <button class="btn btn-primary btn-sm finder-submit" type="submit">{{props.search}}</button>
-          </div>
-          <div class="finder-fields">
-            <label class="field">
-              <span class="field-label">{{props.looking}}</span>
-              <select name="tipus">
-                <option value="">{{props.all}}</option>
-                {{#each typeOptions}}<option value="{{this.value}}">{{this.label}}</option>{{/each}}
-              </select>
-            </label>
-            <label class="field">
-              <span class="field-label">{{props.inCity}}</span>
-              <select name="poblacio" data-city-select><option value="">{{props.allCities}}</option></select>
-            </label>
-            <label class="field field--ref">
-              <span class="field-label">{{props.reference}}</span>
-              <input type="text" name="ref" placeholder="{{props.refPlaceholder}}" autocomplete="off">
-            </label>
-          </div>
-        </form>
-      </div>
-    </section>
-
-    {{#if promo.enabled}}
-    <!-- PROMOCIÓ (banner principal; configurable a src/promo.json; s'amaga sola si l'immoble surt d'Inmovilla) -->
-    <section class="promo" aria-label="{{promo.kicker}}" data-promo data-ref="{{promo.ref}}" hidden>
-      <div class="container container--wide">
-        <a class="promo-banner" href="{{promo.href}}">
-          <img src="{{promo.image}}" alt="{{promo.alt}}" width="1920" height="1440" fetchpriority="high">
-          <span class="promo-shade" aria-hidden="true"></span>
-          <span class="promo-text">
-            <span class="promo-kicker">{{promo.kicker}}</span>
-            <span class="promo-title serif">{{promo.title}}</span>
-            <span class="promo-price serif" data-promo-price></span>
-          </span>
-          <span class="promo-cta">{{promo.cta}}</span>
-        </a>
-      </div>
-    </section>
-
-    {{/if}}
-    <!-- HERO -->
-    <section class="hero" id="top" aria-labelledby="hero-title">
-      <div class="container container--wide">
-        <div class="hero-stage" data-carousel>
-          <div class="hero-slides" aria-roledescription="carousel" aria-label="{{a11y.slides}}">
-            {{#each hero.slideAlts}}
-            <div class="hero-slide" data-slide role="group" aria-roledescription="slide" aria-label="{{a11y.slide}} {{@num}}">
-              <picture>
-                <source type="image/webp" srcset="{{base}}assets/img/photos/hero-{{@num}}-1100.webp 1100w, {{base}}assets/img/photos/hero-{{@num}}-1920.webp 1920w" sizes="100vw">
-                <img src="{{base}}assets/img/photos/hero-{{@num}}-1920.jpg" srcset="{{base}}assets/img/photos/hero-{{@num}}-1100.jpg 1100w, {{base}}assets/img/photos/hero-{{@num}}-1920.jpg 1920w" sizes="100vw"
-                     alt="{{this}}" width="1920" height="1280">
-              </picture>
-            </div>
-            {{/each}}
-          </div>
-          <div class="hero-overlay" aria-hidden="true"></div>
-          <div class="hero-content">
-            <p class="eyebrow eyebrow--light">{{hero.eyebrow}}</p>
-            <h1 class="hero-title" id="hero-title">{{hero.title}}</h1>
-            <p class="hero-subtitle">{{hero.subtitle}}</p>
-            <p class="hero-text">{{hero.text}}</p>
-            <div class="hero-actions">
-              <a class="btn btn-light" href="#valoracio">{{hero.ctaPrimary}}</a>
-              <a class="btn btn-outline-light" href="#serveis">{{hero.ctaSecondary}}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="container">
-        <ul class="stats">
-          {{#each stats}}
-          <li class="stat" data-reveal>
-            <span class="stat-num">{{this.prefix}}<span data-count="{{this.value}}">{{this.value}}</span>{{this.suffix}}</span>
-            <span class="stat-label">{{this.label}}</span>
-          </li>
-          {{/each}}
-        </ul>
-
-        <ul class="advantages">
-          {{#each advantages}}
-          <li class="advantage" data-reveal>
-            <span class="card-num" aria-hidden="true">{{@num}}</span>
-            <svg class="icon advantage-icon" aria-hidden="true"><use href="#i-{{this.icon}}"/></svg>
-            <div>
-              <h2 class="advantage-title">{{this.title}}</h2>
-              <p>{{this.text}}</p>
-            </div>
-          </li>
-          {{/each}}
-        </ul>
-      </div>
-    </section>
-
-    <!-- DESTACATS -->
-    <section class="section featured" id="destacats" aria-labelledby="featured-title">
-      <div class="container container--wide">
-        <h2 class="serif featured-title" id="featured-title">{{props.featured}}</h2>
-        <p class="scroll-hint" aria-hidden="true"><span>←</span> {{props.scroll}} <span>→</span></p>
-        <div class="carousel" data-featured>
-          <button class="carousel-arrow carousel-prev" type="button" aria-label="{{props.prev}}" data-prev></button>
-          <ul class="carousel-track" data-track><li class="carousel-msg">{{props.loading}}</li></ul>
-          <button class="carousel-arrow carousel-next" type="button" aria-label="{{props.next}}" data-next></button>
-        </div>
-        <p class="featured-more"><a class="btn btn-light" href="{{immoblesUrl}}">{{props.seeAll}}</a></p>
-      </div>
-    </section>
-
-    <!-- SOM INLLOBSA -->
-    <section class="section about" id="nosaltres" aria-labelledby="about-title">
-      <div class="container about-grid">
-        <div>
-          <p class="eyebrow">{{about.eyebrow}}</p>
-          <h2 class="section-title" id="about-title">{{about.title}}</h2>
-        </div>
-        <div class="about-body">
-          <p class="lead">{{about.p1}}</p>
-          <p>{{about.p2}}</p>
-          <ol class="timeline">
-            {{#each about.timeline}}
-            <li class="timeline-item" data-reveal>
-              <span class="timeline-year">{{this.year}}</span>
-              <p>{{this.text}}</p>
-            </li>
-            {{/each}}
-          </ol>
-        </div>
-      </div>
-    </section>
-
-    <!-- SERVEIS -->
-    <section class="section section--tint rounded-top" id="serveis" aria-labelledby="services-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">{{services.eyebrow}}</p>
-            <h2 class="section-title" id="services-title">{{services.title}}</h2>
-          </div>
-          <p class="section-lead">{{services.lead}}</p>
-        </div>
-        <ul class="service-grid" data-animate>
-          {{#each services.items}}
-          <li class="service-card" data-reveal data-spotlight>
-            <div class="service-top">
-              <span class="service-icon"><span class="mask-icon" style="-webkit-mask-image:url({{base}}assets/img/icons/{{this.icon}}.png);mask-image:url({{base}}assets/img/icons/{{this.icon}}.png)" aria-hidden="true"></span></span>
-              <span class="card-num" aria-hidden="true">{{@num}}</span>
-            </div>
-            <h3 class="service-title">{{this.title}}</h3>
-            <p class="service-text">{{this.text}}</p>
-            <ul class="checks">
-              {{#each this.points}}
-              <li><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{this}}</li>
-              {{/each}}
-            </ul>
-            <span class="service-bignum" aria-hidden="true">{{@num}}</span>
-            <a class="text-link" href="{{this.waHref}}" target="_blank" rel="noopener">
-              {{services.more}}<span class="sr-only">: {{this.title}} {{a11y.newTab}}</span>
-              <svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg>
-            </a>
-          </li>
-          {{/each}}
-        </ul>
-
-        <!-- Valoració / propietaris -->
-        <article class="owner" id="valoracio" aria-labelledby="owner-title" data-animate>
-          <span class="owner-glow owner-glow--1" aria-hidden="true"></span>
-          <span class="owner-glow owner-glow--2" aria-hidden="true"></span>
-          <div class="owner-media">
-            <picture>
-              <source type="image/webp" srcset="{{base}}assets/img/photos/equip-banda-900.webp 900w, {{base}}assets/img/photos/equip-banda-1600.webp 1600w" sizes="(min-width: 1200px) 1120px, 94vw">
-              <img src="{{base}}assets/img/photos/equip-banda-1600.jpg" srcset="{{base}}assets/img/photos/equip-banda-900.jpg 900w, {{base}}assets/img/photos/equip-banda-1600.jpg 1600w" sizes="(min-width: 1200px) 1120px, 94vw"
-                   alt="{{owner.imgAlt}}" width="1600" height="696" loading="lazy">
-            </picture>
-            <div class="owner-stamp" aria-hidden="true">
-              <svg class="owner-stamp-ring" viewBox="0 0 120 120">
-                <defs><path id="stamp-circle" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs>
-                <text><textPath href="#stamp-circle" textLength="286">{{owner.stamp}}</textPath></text>
-              </svg>
-              <span class="owner-stamp-core"><svg class="icon"><use href="#i-key"/></svg></span>
-            </div>
-          </div>
-
-          <div class="owner-ticker">
-            <div class="owner-ticker-track">
-              <ul aria-label="{{owner.tickerLabel}}">
-                {{#each owner.ticker}}
-                <li>{{this}}</li>
-                {{/each}}
-              </ul>
-              <ul aria-hidden="true">
-                {{#each owner.ticker}}
-                <li>{{this}}</li>
-                {{/each}}
-              </ul>
-            </div>
-          </div>
-
-          <div class="owner-body">
-            <div class="owner-main">
-              <p class="eyebrow eyebrow--light">{{owner.eyebrow}}</p>
-              <h2 class="owner-title" id="owner-title" data-split>{{{owner.title}}}</h2>
-              <p class="owner-text">{{{owner.text}}}</p>
-              <ul class="checks checks--light checks--2col">
-                {{#each owner.points}}
-                <li style="--i: {{@i}}"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{this}}</li>
-                {{/each}}
-              </ul>
-            </div>
-            <div class="owner-side">
-              <div class="owner-steps">
-                <p class="owner-steps-label">{{owner.stepsLabel}}</p>
-                <ol>
-                  {{#each owner.steps}}
-                  <li style="--i: {{@i}}"><span class="owner-step-dot" aria-hidden="true">{{@num}}</span>{{this}}</li>
-                  {{/each}}
-                </ol>
-              </div>
-              <div class="owner-actions">
-                <a class="btn btn-wa btn-shine btn-block" href="{{links.waValuation}}" target="_blank" rel="noopener">
-                  <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>{{owner.ctaWhatsapp}}</a>
-                <a class="btn btn-light btn-block" href="tel:{{site.phoneHref}}">
-                  <svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{owner.ctaCall}}</a>
-              </div>
-            </div>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- MÀRQUETING -->
-    <section class="section" id="marketing" aria-labelledby="marketing-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">{{marketing.eyebrow}}</p>
-            <h2 class="section-title" id="marketing-title">{{marketing.title}}</h2>
-          </div>
-          <p class="section-lead">{{marketing.lead}}</p>
-        </div>
-        <div class="mk-wrap" data-animate data-mk-net>
-        <svg class="mk-net" aria-hidden="true" focusable="false">
-          <defs><linearGradient id="mk-net-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100%" y2="0"><stop offset="0" stop-color="#1c62b2"/><stop offset="1" stop-color="#c9482f"/></linearGradient></defs>
-          <path class="mk-net-line"/>
-          <path class="mk-net-flow"/>
-        </svg>
-        <ul class="mk-grid">
-          {{#each marketing.items}}
-          <li class="mk-card" data-reveal data-spotlight>
-            <span class="card-num" aria-hidden="true">{{@num}}</span>
-            <span class="mk-link" aria-hidden="true"></span>
-            <span class="mk-icon-wrap"><svg class="icon mk-icon" aria-hidden="true"><use href="#i-{{this.icon}}"/></svg></span>
-            <p class="kicker">{{this.kicker}}</p>
-            <h3 class="mk-title">{{this.title}}</h3>
-            <p class="mk-text">{{this.text}}</p>
-            <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{this.tag}}</span>
-          </li>
-          {{/each}}
-        </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- VALORS -->
-    <section class="section section--dark rounded-top" id="valors" aria-labelledby="values-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow eyebrow--light">{{values.eyebrow}}</p>
-            <h2 class="section-title" id="values-title">{{values.title}}</h2>
-          </div>
-          <p class="section-lead">{{values.lead}}</p>
-        </div>
-        <ol class="values-grid">
-          {{#each values.items}}
-          <li class="value value--{{this.art}}" data-reveal>
-            <span class="value-bignum" aria-hidden="true">{{@num}}</span>
-            <div class="value-art">{{{this.artHtml}}}</div>
-            <h3 class="value-title">{{this.title}}</h3>
-            <p>{{this.text}}</p>
-          </li>
-          {{/each}}
-        </ol>
-      </div>
-    </section>
-
-    <!-- EQUIP -->
-    <section class="section section--tint rounded-top" id="equip" aria-labelledby="team-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">{{team.eyebrow}}</p>
-            <h2 class="section-title" id="team-title">{{team.title}}</h2>
-          </div>
-          <p class="section-lead">{{team.lead}}</p>
-        </div>
-
-        <p class="team-hint"><svg class="icon" aria-hidden="true"><use href="#i-pointer"/></svg><span class="hint-hover">{{team.hoverHint}}</span><span class="hint-touch">{{team.touchHint}}</span></p>
-        <ol class="team-zigzag">
-          {{#each members}}
-          <li class="person" data-reveal>
-            <div class="person-photo" tabindex="0" role="button" aria-pressed="false" aria-controls="person-quote-{{@num}}" aria-label="{{this.name}}" data-person-photo>
-              <picture>
-                <source type="image/webp" srcset="{{base}}assets/img/team/{{this.photo}}-480.webp">
-                <img src="{{base}}assets/img/team/{{this.photo}}-480.jpg" alt="{{this.alt}}" width="480" height="640" loading="lazy">
-              </picture>
-            </div>
-            <div class="person-body">
-              <div class="person-info">
-                <h3 class="person-name">{{this.name}}</h3>
-                <p class="person-role">{{this.role}}</p>
-                <div class="person-actions">
-                  {{#if this.email}}<a class="person-link" href="mailto:{{this.email}}" aria-label="{{team.email}} {{this.name}}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg><span>{{this.email}}</span></a>{{/if}}
-                  {{#if this.waHref}}<a class="person-link person-link--wa" href="{{this.waHref}}" target="_blank" rel="noopener" aria-label="{{team.whatsapp}} {{this.name}} {{a11y.newTab}}"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg><span>{{this.phone}}</span></a>{{/if}}
-                </div>
-              </div>
-              {{#if this.quote}}
-              <blockquote class="person-quote" id="person-quote-{{@num}}">
-                <p>«{{this.quote}}»</p>
-                <footer><strong>{{this.name}}</strong> · {{this.role}}</footer>
-              </blockquote>
-              {{/if}}
-            </div>
-          </li>
-          {{/each}}
-        </ol>
-      </div>
-    </section>
-
-    <!-- RESSENYES -->
-    <section class="section" id="ressenyes" aria-labelledby="reviews-title">
-      <div class="container">
-        <div class="section-head section-head--center">
-          <p class="eyebrow">{{reviews.eyebrow}}</p>
-          <h2 class="section-title" id="reviews-title">{{reviews.title}}</h2>
-          <p class="section-lead">{{reviews.lead}}</p>
-        </div>
-
-        <div class="rating" data-reveal>
-          <div class="rating-score">
-            <span class="rating-num">+<span data-count="250">250</span></span>
-            <div class="rating-stars" aria-hidden="true">
-              <div class="stars stars--base"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></div>
-              <div class="stars stars--fill"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></div>
-            </div>
-            <p class="rating-label">{{reviews.countLabel}}</p>
-          </div>
-          <div class="rating-verified">
-            <span class="verified-badge" aria-hidden="true"><svg class="icon"><use href="#i-shield"/></svg></span>
-            <div>
-              <p class="verified-title">{{reviews.verifiedTitle}} <svg class="icon verified-tick" aria-hidden="true"><use href="#i-check"/></svg></p>
-              <p class="rating-label">{{reviews.verifiedText}}</p>
-            </div>
-          </div>
-          <div class="rating-cta">
-            <h3>{{reviews.cardTitle}}</h3>
-            <p>{{reviews.cardText}}</p>
-            <a class="btn btn-primary" href="{{site.reviewsUrl}}" target="_blank" rel="noopener">{{reviews.ctaSee}}
-              <svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only">{{a11y.newTab}}</span></a>
-          </div>
-        </div>
-      </div>
-
-      {{#if reviewRows}}
-      <div class="marquee" data-marquee data-label-pause="{{reviews.pause}}" data-label-play="{{reviews.play}}">
-        {{#each reviewRows}}
-        <div class="marquee-row marquee-row--{{@num}}">
-          <ul class="marquee-track" data-marquee-track>
-            {{#each this.items}}
-            <li class="review">
-              <div class="review-head">
-                <span class="review-avatar" aria-hidden="true">{{this.initials}}</span>
-                <div>
-                  <p class="review-name">{{this.name}}</p>
-                  <p class="review-stars" aria-label="5 / 5"><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg><svg class="icon" aria-hidden="true"><use href="#i-star"/></svg></p>
-                </div>
-              </div>
-              <blockquote lang="{{this.lang}}" data-review-text><p>{{this.text}}</p></blockquote>
-              <button class="review-more" type="button" data-review-more data-less="{{reviews.readLess}}" hidden>{{reviews.readMore}}</button>
-              <a class="review-source" href="{{site.reviewsUrl}}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-shield"/></svg>{{reviews.source}}<svg class="icon" aria-hidden="true"><use href="#i-external"/></svg><span class="sr-only"> {{a11y.newTab}}</span></a>
-            </li>
-            {{/each}}
-          </ul>
-        </div>
-        {{/each}}
-        <div class="container marquee-controls">
-          <button class="marquee-toggle" type="button" data-marquee-toggle aria-label="{{reviews.pause}}">
-            <svg class="icon icon-pause" aria-hidden="true"><use href="#i-pause"/></svg>
-            <svg class="icon icon-play" aria-hidden="true"><use href="#i-play"/></svg>
-          </button>
-        </div>
-      </div>
-      {{/if}}
-    </section>
-
-    <!-- TERRITORI -->
-    <section class="section section--tint rounded-top" id="territori" aria-labelledby="territory-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">{{territory.eyebrow}}</p>
-            <h2 class="section-title" id="territory-title">{{territory.title}}</h2>
-          </div>
-          <p class="section-lead">{{territory.lead}}</p>
-        </div>
-        <div class="territory-grid">
-          {{#each territory.columns}}
-          <article class="territory-col territory-col--{{this.theme}}" data-reveal>
-            <div class="territory-band" aria-hidden="true">
-              <div class="band-eq">
-                <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-              </div>
-              <span class="band-note band-note--1"><svg class="icon"><use href="#i-music"/></svg></span>
-              <span class="band-note band-note--2"><svg class="icon"><use href="#i-music"/></svg></span>
-{{{hoopSvg}}}
-            </div>
-            <div class="territory-body">
-              <p class="kicker">{{this.kicker}}</p>
-              <h3 class="territory-title">{{this.title}}</h3>
-              <ul class="territory-list">
-                {{#each this.items}}
-                <li style="--i: {{@i}}">
-                  <span class="territory-icon"><svg class="icon" aria-hidden="true"><use href="#i-{{this.icon}}"/></svg></span>
-                  <div><strong>{{this.name}}</strong><span>{{this.text}}</span></div>
-                </li>
-                {{/each}}
-              </ul>
-              <p class="territory-foot">{{this.footer}}</p>
-            </div>
-          </article>
-          {{/each}}
-        </div>
-      </div>
-    </section>
-
-    <!-- SOLVIA STORE VIC -->
-    <section class="section" id="solvia-vic" aria-labelledby="solvia-title">
-      <div class="container solvia">
-        <div class="solvia-body">
-          <p class="eyebrow">{{solvia.eyebrow}}</p>
-          <h2 class="section-title" id="solvia-title">{{solvia.title}}</h2>
-          <p class="lead">{{solvia.lead}}</p>
-          <p>{{solvia.p1}}</p>
-          <p>{{solvia.p2}}</p>
-          <div class="solvia-cta">
-            <a class="btn btn-primary" href="tel:{{site.solviaPhoneHref}}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>{{solvia.cta}}</a>
-            <span class="solvia-phone">{{solvia.phoneLabel}}: <a href="tel:{{site.solviaPhoneHref}}">{{site.solviaPhone}}</a></span>
-          </div>
-          <div class="solvia-route" data-reveal>
-            <p class="solvia-route-title"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>{{solvia.routeTitle}}</p>
-            {{{routeSvg}}}
-            <div class="solvia-route-legend">
-              <span><i class="dot"></i>Inllobsa · Manresa</span>
-              <span><i class="dot dot--to"></i>Solvia Store · Vic</span>
-            </div>
-          </div>
-        </div>
-        <div class="solvia-side">
-          <figure class="solvia-photo" data-animate>
-            <picture>
-              <source type="image/webp" srcset="{{base}}assets/img/photos/solvia-store-vic-640.webp 640w, {{base}}assets/img/photos/solvia-store-vic-800.webp 800w" sizes="(min-width: 960px) 460px, 92vw">
-              <img src="{{base}}assets/img/photos/solvia-store-vic-800.jpg" srcset="{{base}}assets/img/photos/solvia-store-vic-640.jpg 640w, {{base}}assets/img/photos/solvia-store-vic-800.jpg 800w" sizes="(min-width: 960px) 460px, 92vw"
-                   alt="{{solvia.imgAlt}}" width="800" height="712">
-            </picture>
-            <span class="solvia-reveal" aria-hidden="true"><span class="solvia-o"></span></span>
-            <figcaption><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg>Solvia Store Vic</figcaption>
-          </figure>
-        <ul class="solvia-cards">
-          {{#each solvia.cards}}
-          <li data-reveal>
-            <span class="solvia-card-icon"><svg class="icon" aria-hidden="true"><use href="#i-{{this.icon}}"/></svg></span>
-            <div><h3>{{this.title}}</h3><p>{{this.text}}</p></div>
-          </li>
-          {{/each}}
-        </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- CONTACTE -->
-    <section class="section section--dark rounded-top" id="contacte" aria-labelledby="contact-title">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow eyebrow--light">{{contact.eyebrow}}</p>
-            <h2 class="section-title" id="contact-title">{{contact.title}}</h2>
-          </div>
-          <p class="section-lead">{{contact.lead}}</p>
-        </div>
-        <ul class="channels">
-          <li class="channel" data-reveal>
-            <span class="channel-icon channel-icon--wa"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></span>
-            <h3>{{contact.channels.whatsapp.title}}</h3>
-            <p class="channel-value">{{site.whatsappDisplay}}</p>
-            <p>{{contact.channels.whatsapp.text}}</p>
-            <a class="btn btn-wa btn-block" href="{{links.waGeneral}}" target="_blank" rel="noopener">{{contact.channels.whatsapp.cta}}</a>
-          </li>
-          <li class="channel" data-reveal>
-            <span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></span>
-            <h3>{{contact.channels.phone.title}}</h3>
-            <p class="channel-value">{{site.phone}}</p>
-            <p>{{contact.channels.phone.text}}</p>
-            <a class="btn btn-light btn-block" href="tel:{{site.phoneHref}}">{{contact.channels.phone.cta}}</a>
-          </li>
-          <li class="channel" data-reveal>
-            <span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></span>
-            <h3>{{contact.channels.email.title}}</h3>
-            <p class="channel-value">{{site.email}}</p>
-            <p>{{contact.channels.email.text}}</p>
-            <a class="btn btn-light btn-block" href="mailto:{{site.email}}">{{contact.channels.email.cta}}</a>
-          </li>
-          <li class="channel" data-reveal>
-            <span class="channel-icon"><svg class="icon" aria-hidden="true"><use href="#i-pin"/></svg></span>
-            <h3>{{contact.channels.visit.title}}</h3>
-            <p class="channel-value">{{site.street}}</p>
-            <p>{{contact.channels.visit.text}}</p>
-            <a class="btn btn-light btn-block" href="{{site.mapsUrl}}" target="_blank" rel="noopener">{{contact.channels.visit.cta}}</a>
-          </li>
-        </ul>
-        <dl class="office-info">
-          <div><dt><svg class="icon" aria-hidden="true"><use href="#i-building"/></svg>{{contact.officeLabel}}</dt><dd>{{contact.officeName}}<br>{{site.street}}, {{site.postalCode}} {{site.city}}</dd></div>
-          <div><dt><svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg>{{contact.hoursLabel}}</dt><dd>{{contact.hoursDays}}<br>{{contact.hours}}</dd></div>
-          <div><dt><svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>{{contact.apptLabel}}</dt><dd>{{contact.appt}}</dd></div>
-        </dl>
-      </div>
-    </section>
+{{{main}}}
   </main>
 
   <footer class="site-footer">
     <div class="container footer-grid">
       <div class="footer-brand">
-        <a class="brand" href="{{homeAbs}}#top" aria-label="{{a11y.home}}">
+        <a class="brand" href="{{u.home}}" aria-label="{{a11y.home}}">
           <img class="brand-logo" src="{{base}}assets/img/logo/inllobsa-logo.png" alt="Inllobsa Immobiliària" width="518" height="234" loading="lazy">
         </a>
         <p>{{footer.tagline}}</p>
@@ -704,20 +159,20 @@
         <h2 class="footer-title" id="f-services">{{footer.servicesTitle}}</h2>
         <ul class="footer-list">
           {{#each services.items}}
-          <li><a href="{{homeAbs}}#serveis">{{this.title}}</a></li>
+          <li><a href="{{u.serveis}}">{{this.title}}</a></li>
           {{/each}}
         </ul>
       </nav>
       <nav aria-labelledby="f-company">
         <h2 class="footer-title" id="f-company">{{footer.companyTitle}}</h2>
         <ul class="footer-list">
-          <li><a href="{{homeAbs}}#marketing">{{marketing.title}}</a></li>
-          <li><a href="{{homeAbs}}#valors">{{values.title}}</a></li>
-          <li><a href="{{homeAbs}}#equip">{{team.title}}</a></li>
-          <li><a href="{{homeAbs}}#ressenyes">{{nav.reviews}}</a></li>
-          <li><a href="{{homeAbs}}#territori">{{territory.title}}</a></li>
-          <li><a href="{{homeAbs}}#solvia-vic">Solvia Store Vic</a></li>
-          <li><a href="{{homeAbs}}#valoracio">{{nav.valuation}}</a></li>
+          <li><a href="{{u.serveis}}#marketing">{{marketing.title}}</a></li>
+          <li><a href="{{u.nosaltres}}#valors">{{values.title}}</a></li>
+          <li><a href="{{u.nosaltres}}#equip">{{team.title}}</a></li>
+          <li><a href="{{u.nosaltres}}#ressenyes">{{nav.reviews}}</a></li>
+          <li><a href="{{u.nosaltres}}#territori">{{territory.title}}</a></li>
+          <li><a href="{{u.nosaltres}}#solvia-vic">Solvia Store Vic</a></li>
+          <li><a href="{{u.serveis}}#valoracio">{{nav.valuation}}</a></li>
         </ul>
       </nav>
       <div>
@@ -735,6 +190,8 @@
       <p>© <span data-year>2026</span> Inllobsa ({{site.legalName}}) · NIF {{site.taxId}} · {{footer.rights}}</p>
       <div class="footer-bottom-links">
         <a href="{{otherHref}}" hreflang="{{otherLang}}" lang="{{otherLang}}" data-lang-switch>{{langSwitch.otherLabel}}</a>
+        <a href="{{u.cookies}}">{{cookies.policyLink}}</a>
+        <button class="link-btn" type="button" data-cookie-open>{{cookies.settings}}</button>
         <a href="#top">{{a11y.backToTop}} ↑</a>
       </div>
     </div>
@@ -743,6 +200,24 @@
   <a class="wa-float" href="{{links.waGeneral}}" target="_blank" rel="noopener" aria-label="{{a11y.whatsappFloat}} {{a11y.newTab}}">
     <svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>
   </a>
+  <div class="cookie-banner" role="dialog" aria-label="{{cookies.label}}" data-cookie hidden>
+    <div class="cookie-main">
+      <p class="cookie-title serif">{{cookies.title}}</p>
+      <p class="cookie-text">{{cookies.text}} <a href="{{u.cookies}}">{{cookies.policyLink}}</a></p>
+      <div class="cookie-actions">
+        <button type="button" class="cookie-btn" data-cookie-all><span aria-hidden="true">✓</span> {{cookies.all}}</button>
+        <button type="button" class="cookie-btn" data-cookie-necessary><span aria-hidden="true">✓</span> {{cookies.necessary}}</button>
+        <button type="button" class="cookie-btn cookie-btn--ghost" data-cookie-prefs aria-expanded="false">{{cookies.prefs}}</button>
+      </div>
+    </div>
+    <div class="cookie-prefs" data-cookie-panel hidden>
+      <label class="cookie-cat"><span><strong>{{cookies.catNecessary}}</strong><small>{{cookies.catNecessaryText}}</small></span><input type="checkbox" checked disabled></label>
+      <label class="cookie-cat"><span><strong>{{cookies.catAnalytics}}</strong><small>{{cookies.catAnalyticsText}}</small></span><input type="checkbox" data-cookie-cat="analytics"></label>
+      <label class="cookie-cat"><span><strong>{{cookies.catMarketing}}</strong><small>{{cookies.catMarketingText}}</small></span><input type="checkbox" data-cookie-cat="marketing"></label>
+      <button type="button" class="cookie-btn" data-cookie-save>{{cookies.save}}</button>
+    </div>
+  </div>
+
   <script type="application/json" id="il-data">{{{ilData}}}</script>
 </body>
 </html>

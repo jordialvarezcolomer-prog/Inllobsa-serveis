@@ -1,0 +1,32 @@
+    <!-- MÀRQUETING -->
+    <section class="section" id="marketing" aria-labelledby="marketing-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">{{marketing.eyebrow}}</p>
+            <h2 class="section-title" id="marketing-title">{{marketing.title}}</h2>
+          </div>
+          <p class="section-lead">{{marketing.lead}}</p>
+        </div>
+        <div class="mk-wrap" data-animate data-mk-net>
+        <svg class="mk-net" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="mk-net-grad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="100%" y2="0"><stop offset="0" stop-color="#1c62b2"/><stop offset="1" stop-color="#c9482f"/></linearGradient></defs>
+          <path class="mk-net-line"/>
+          <path class="mk-net-flow"/>
+        </svg>
+        <ul class="mk-grid">
+          {{#each marketing.items}}
+          <li class="mk-card" data-reveal data-spotlight>
+            <span class="card-num" aria-hidden="true">{{@num}}</span>
+            <span class="mk-link" aria-hidden="true"></span>
+            <span class="mk-icon-wrap"><svg class="icon mk-icon" aria-hidden="true"><use href="#i-{{this.icon}}"/></svg></span>
+            <p class="kicker">{{this.kicker}}</p>
+            <h3 class="mk-title">{{this.title}}</h3>
+            <p class="mk-text">{{this.text}}</p>
+            <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>{{this.tag}}</span>
+          </li>
+          {{/each}}
+        </ul>
+        </div>
+      </div>
+    </section>

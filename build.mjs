@@ -132,37 +132,52 @@ for (const [code, dict] of Object.entries(langs)) {
       })),
     })),
   };
-  const html = render(template, [ctx]);
-  const dir = isDefault ? out : join(out, code);
-  mkdirSync(dir, { recursive: true });
-  writeFileSync(join(dir, 'index.html'), html);
-  console.log(`✓ ${join(dir, 'index.html').replace(root + '/', '')}`);
+  const prefix = isDefault ? '' : '/es';
+  const u = {
+    home: `${prefix}/`.replace(/^\/\/$/, '/'),
+    immobles: `${prefix}/immobles/`,
+    immoble: `${prefix}/immoble/`,
+    serveis: `${prefix}/serveis/`,
+    nosaltres: `${prefix}/nosaltres/`,
+    contacte: `${prefix}/contacte/`,
+    cookies: `${prefix}/cookies/`,
+  };
+  Object.assign(ctx, { u, homeAbs: u.home });
 
-  // Pàgines dinàmiques d'immobles: reutilitzen capçalera i peu de la plantilla (/immobles/ i /immoble/?ref=…)
-  for (const slug of ['immobles', 'immoble']) {
-    const prefix = isDefault ? '' : '/es';
+  // Pàgines: cada una combina blocs de src/blocks/ (o un fitxer de src/pages/) dins la mateixa capçalera i peu.
+  const pages = [
+    { slug: '', blocks: ['finder', 'promo', 'featured', 'about-teaser'] },
+    { slug: 'serveis', blocks: ['services', 'marketing'] },
+    { slug: 'nosaltres', blocks: ['hero', 'about', 'values', 'team', 'reviews', 'territory', 'solvia'] },
+    { slug: 'contacte', blocks: ['contact'] },
+    { slug: 'immobles', file: 'immobles' },
+    { slug: 'immoble', file: 'immoble' },
+    { slug: 'cookies', file: 'cookies' },
+  ];
+  for (const pg of pages) {
+    const home = pg.slug === '';
+    const depth = home ? (isDefault ? '' : '../') : (isDefault ? '../' : '../../');
     const pageCtx = {
       ...ctx,
-      base: isDefault ? '../' : '../../',
-      homeAbs: isDefault ? '/' : '/es/',
-      path: `${prefix}/${slug}/`,
-      otherHref: `${isDefault ? '/es' : ''}/${slug}/`,
-      meta: { ...dict.meta, title: dict.props.metaTitle, description: dict.props.metaDescription },
+      base: depth,
+      path: home ? dict.path : `${prefix}/${pg.slug}/`,
+      otherHref: home ? (isDefault ? '/es/' : '/') : `${isDefault ? '/es' : ''}/${pg.slug}/`,
+      meta: home ? dict.meta : { ...dict.meta, ...(dict.pages?.[pg.slug] || {}), ...(pg.slug.startsWith('immobl') ? { title: dict.props.metaTitle, description: dict.props.metaDescription } : {}) },
       pageTitle: dict.props.pageTitle,
     };
-    const full = render(template, [pageCtx]);
-    const a = full.indexOf('<main id="main">');
-    const b = full.indexOf('</main>');
-    let page = full.slice(0, a) + '<main id="main">\n' + render(read(`src/pages/${slug}.html`), [pageCtx]) + '\n  ' + full.slice(b);
-    page = page
+    const main = pg.file
+      ? render(read(`src/pages/${pg.file}.html`), [pageCtx])
+      : pg.blocks.map((n) => render(read(`src/blocks/${n}.html`), [pageCtx])).join('\n');
+    const caPath = `/${pg.slug ? pg.slug + '/' : ''}`;
+    let html = render(template, [{ ...pageCtx, main }])
       .replace(/\s*<link rel="preload" as="image"[^>]*>/, '')
-      .replace(/<link rel="alternate" hreflang="ca" href="[^"]*">/, `<link rel="alternate" hreflang="ca" href="${site.url}/${slug}/">`)
-      .replace(/<link rel="alternate" hreflang="es" href="[^"]*">/, `<link rel="alternate" hreflang="es" href="${site.url}/es/${slug}/">`)
-      .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*">/, `<link rel="alternate" hreflang="x-default" href="${site.url}/${slug}/">`);
-    const pdir = join(dir, slug);
-    mkdirSync(pdir, { recursive: true });
-    writeFileSync(join(pdir, 'index.html'), page);
-    console.log(`✓ ${join(pdir, 'index.html').replace(root + '/', '')}`);
+      .replace(/<link rel="alternate" hreflang="ca" href="[^"]*">/, `<link rel="alternate" hreflang="ca" href="${site.url}${caPath}">`)
+      .replace(/<link rel="alternate" hreflang="es" href="[^"]*">/, `<link rel="alternate" hreflang="es" href="${site.url}/es${caPath}">`)
+      .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*">/, `<link rel="alternate" hreflang="x-default" href="${site.url}${caPath}">`);
+    const dir = home ? (isDefault ? out : join(out, code)) : join(isDefault ? out : join(out, code), pg.slug);
+    mkdirSync(dir, { recursive: true });
+    writeFileSync(join(dir, 'index.html'), html);
+    console.log(`✓ ${join(dir, 'index.html').replace(root + '/', '')}`);
   }
 }
 
@@ -179,7 +194,7 @@ if (missing.length) {
 const today = new Date().toISOString().slice(0, 10);
 writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-${['', 'immobles/'].flatMap((slug) => [`/${slug}`, `/es/${slug}`]).map((p) => `  <url>
+${['', 'serveis/', 'nosaltres/', 'contacte/', 'immobles/', 'cookies/'].flatMap((slug) => [`/${slug}`, `/es/${slug}`]).map((p) => `  <url>
     <loc>${site.url}${p}</loc>
     <lastmod>${today}</lastmod>
     <xhtml:link rel="alternate" hreflang="ca" href="${site.url}${p.replace(/^\/es\//, '/')}"/>
