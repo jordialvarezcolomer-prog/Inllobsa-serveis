@@ -67,6 +67,7 @@ function normalize(f) {
     estat: f.conservacion || '',
     energia: f.energialetra || '',
     destacat: f.destacado === '1',
+    promo: f.keypromo && f.keypromo !== '0' ? f.keypromo : '',
     outlet: f.outlet === '1',
     consultar: f.aconsultar === '1',
     lat: num(f.latitud), lng: num(f.altitud),

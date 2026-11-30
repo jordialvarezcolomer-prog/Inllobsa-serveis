@@ -563,7 +563,10 @@
       "De origen": "De origen",
       "Nuevo": "Nuevo",
       "En construcción": "En construcción"
-    }
+    },
+    "from": "Desde",
+    "promoNote": "Promoción de obra nueva",
+    "promoAll": "Ver todos los inmuebles"
   },
   "pages": {
     "serveis": {

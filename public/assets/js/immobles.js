@@ -131,13 +131,13 @@
     load().then((items) => {
       const p = items.find((x) => String(x.ref) === promo.dataset.ref);
       if (!p) { promo.hidden = true; return; }
-      const op = p.sell ? 'comprar' : 'llogar';
-      $('[data-promo-label]', promo).textContent = p.sell ? T.detail.salePrice : T.detail.rentPrice;
-      $('[data-promo-price]', promo).innerHTML = price(p, op);
-
-      // Dades clau de l'immoble
-      const facts = [[p.m2, 'M²'], [p.hab, T.hab.replace('.', '')], [p.banys, T.wc]].filter(([v]) => v);
-      $('[data-promo-facts]', promo).innerHTML = facts.map(([v, l]) => `<li><strong>${num(v)}</strong><span>${esc(l)}</span></li>`).join('');
+      // La promoció té diversos pisos: s'ensenya «A partir de» el preu més baix de tots els de la mateixa promoció
+      const group = p.promo ? items.filter((x) => x.promo === p.promo && x.sell && x.preuV) : [];
+      const low = group.length ? Math.min(...group.map((x) => x.preuV)) : 0;
+      $('[data-promo-label]', promo).textContent = low ? T.from : (p.sell ? T.detail.salePrice : T.detail.rentPrice);
+      $('[data-promo-price]', promo).innerHTML = low ? `${nf.format(low)} €` : price(p, p.sell ? 'comprar' : 'llogar');
+      // «Descobreix-la» porta a la llista dels pisos d'aquesta promoció
+      if (p.promo) $$('a[href]', promo).forEach((a) => { a.href = `${urls.list}?promo=${encodeURIComponent(p.promo)}`; });
 
       // Fotos (les primeres 8) que passen soles cada 3 s, cada vegada que s'obre la pàgina
       const wrap = $('[data-promo-slides]', promo);
@@ -228,7 +228,7 @@
     const PAGE = 12;
     let items = [];
     let shown = PAGE;
-    const state = { op: 'comprar', tipus: '', poblacio: '', ref: '', sup: '', hab: '', banys: '', car: [] };
+    const state = { op: 'comprar', tipus: '', poblacio: '', ref: '', sup: '', hab: '', banys: '', car: [], promo: '' };
 
     // Característiques (casella per cadascuna)
     const featBox = $('[data-features]', form);
@@ -239,7 +239,7 @@
 
     // Llegeix l'estat de la URL
     const qs = new URLSearchParams(location.search);
-    ['op', 'tipus', 'poblacio', 'ref', 'sup', 'hab', 'banys'].forEach((k) => { if (qs.get(k)) state[k] = qs.get(k); });
+    ['op', 'tipus', 'poblacio', 'ref', 'sup', 'hab', 'banys', 'promo'].forEach((k) => { if (qs.get(k)) state[k] = qs.get(k); });
     if (qs.get('car')) state.car = qs.get('car').split(',');
     if (state.op !== 'llogar') state.op = 'comprar';
 
@@ -260,6 +260,7 @@
 
     const matches = (p) => {
       if (state.op === 'llogar' ? !p.rent : !p.sell) return false;
+      if (state.promo && p.promo !== state.promo) return false;
       if (state.tipus) {
         const list = GROUPS[state.tipus] || [state.tipus];
         if (!list.includes(p.tipus)) return false;
@@ -285,6 +286,8 @@
     };
     const paint = () => {
       grid.classList.remove('is-leaving');
+      const note = $('[data-promo-note]', listing);
+      if (note) note.hidden = !state.promo;
       const result = items.filter(matches)
         .sort((a, b) => (b.destacat - a.destacat) || String(b.data).localeCompare(String(a.data)));
       const key = JSON.stringify(state);
@@ -323,8 +326,10 @@
       setChips(name, state[name]); apply();
     }));
     moreBtn.addEventListener('click', () => { shown += PAGE; render(); });
+    const promoClear = $('[data-promo-clear]', listing);
+    if (promoClear) promoClear.addEventListener('click', () => { state.promo = ''; apply(); });
     $('[data-clear]', listing).addEventListener('click', () => {
-      Object.assign(state, { tipus: '', poblacio: '', ref: '', sup: '', hab: '', banys: '', car: [] });
+      Object.assign(state, { tipus: '', poblacio: '', ref: '', sup: '', hab: '', banys: '', car: [], promo: '' });
       toForm(); apply();
     });
 

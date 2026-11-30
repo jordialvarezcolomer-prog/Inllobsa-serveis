@@ -563,7 +563,10 @@
       "De origen": "D'origen",
       "Nuevo": "Nou",
       "En construcción": "En construcció"
-    }
+    },
+    "from": "A partir de",
+    "promoNote": "Promoció d'obra nova",
+    "promoAll": "Veure tots els immobles"
   },
   "pages": {
     "serveis": {
