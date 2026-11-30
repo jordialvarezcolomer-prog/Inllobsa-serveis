@@ -649,3 +649,30 @@ main#main > .hero:first-child { padding-top: 28px; }
 .featured-more .btn { background: var(--navy); color: #fff; }
 .featured-more .btn:hover { background: var(--blue); }
 .featured + .section.teaser { background: linear-gradient(180deg, var(--tint) 0, #fff 100%); }
+
+/* --- Promoció: format de caixa més petita amb les vores arrodonides (com abans), amb el contingut nou ------------------ */
+.promo { background: var(--grey); padding: 0 0 28px; }
+.promo-banner { min-height: min(62vh, 560px); display: block; border-radius: var(--radius-lg); }
+.promo-slides { inset: -4% 0; }
+.promo-shade { background: linear-gradient(180deg, rgb(20 29 46 / .66) 0%, rgb(20 29 46 / .24) 48%, rgb(20 29 46 / .08) 100%); }
+.promo-content { display: block; text-align: center; padding: clamp(28px, 5vw, 48px) 24px 0; }
+.promo-top { justify-items: center; gap: 12px; }
+.promo-bottom { gap: 6px; margin-top: 12px; }
+.promo-title { max-width: none; margin: 0; font-size: clamp(2.5rem, 6vw, 4.5rem); line-height: 1; }
+.promo-row { display: flex; justify-content: center; border-top: 0; padding-top: 0; gap: 0; }
+.promo-price-block { justify-items: center; gap: 2px; }
+.promo-price-block .promo-price { font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; }
+.promo-cta {
+  position: absolute; right: clamp(16px, 3vw, 32px); top: clamp(28px, 5vw, 48px); min-height: 44px; padding: 0 24px; background: var(--navy); color: #fff; font-size: .875rem;
+}
+.promo-banner:hover .promo-cta, .promo-cta:hover { background: var(--blue); color: #fff; }
+.promo-ui { left: clamp(20px, 3vw, 36px); right: clamp(20px, 3vw, 36px); width: auto; transform: none; bottom: 18px; }
+@media (max-width: 900px) { .promo-row { display: flex; } }
+@media (max-width: 760px) {
+  .promo-banner { min-height: 440px; }
+  .promo-cta { left: 50%; right: auto; top: auto; bottom: 52px; transform: translateX(-50%); width: auto; }
+}
+.promo-content { position: static; }
+.promo-cta { z-index: 3; }
+@media (max-width: 760px) { .promo-cta { bottom: 58px; } .promo-banner { min-height: 460px; } }
+.promo-cta { white-space: nowrap; }
