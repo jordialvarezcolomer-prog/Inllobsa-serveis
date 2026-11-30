@@ -455,3 +455,19 @@ main#main > .hero:first-child { padding-top: 28px; }
   background: linear-gradient(180deg, var(--tint) 0, #f6f9fc 55%, #fff 100%);
 }
 .teaser { padding-bottom: calc(var(--section) + 24px); }
+
+/* --- Promoció: les fotos canvien soles cada 3 segons, amb fosa i un zoom lent --------------------------------- */
+.promo-banner img.promo-slide { opacity: 0; transform: scale(1.08); transition: opacity 1.1s ease; }
+.promo-banner img.promo-slide.is-active { opacity: 1; animation: promo-zoom 7s ease-out both; }
+.promo-banner:hover img { transform: none; }
+@keyframes promo-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
+@media (prefers-reduced-motion: reduce) {
+  .promo-banner img.promo-slide { transition: none; transform: none; }
+  .promo-banner img.promo-slide.is-active { animation: none; }
+}
+
+/* --- Entrada suau als Destacats: el blau clar de la promoció es va fent blau corporatiu ------------------------- */
+.featured {
+  margin-top: 0; border-radius: 0; padding-top: calc(var(--section) + 110px);
+  background: linear-gradient(180deg, #d8e5f5 0, #bcd3ee 50px, #8db3e1 120px, #4f8ccf 210px, var(--blue) 300px, var(--blue) calc(100% - 290px), #3f7cc4 calc(100% - 230px), #7ba9de calc(100% - 165px), #b9d2ee calc(100% - 100px), #dde9f6 calc(100% - 45px), var(--tint) 100%);
+}

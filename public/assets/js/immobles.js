@@ -133,6 +133,38 @@
       const el = $('[data-promo-price]', promo);
       el.innerHTML = price(p, p.sell ? 'comprar' : 'llogar');
       promo.hidden = false;
+
+      // Les fotos de l'immoble (les primeres 8) passen soles cada 3 segons, cada vegada que s'obre la portada
+      const first = $('.promo-slide', promo);
+      const shade = $('.promo-shade', promo);
+      const slides = [first];
+      p.fotos.slice(0, 8).forEach((u) => {
+        if (first.src.endsWith(u.split('/').slice(-2).join('/'))) return;
+        const im = document.createElement('img');
+        im.className = 'promo-slide';
+        im.alt = '';
+        im.decoding = 'async';
+        im.width = 1920; im.height = 1440;
+        im.src = u;
+        first.parentNode.insertBefore(im, shade);
+        slides.push(im);
+      });
+      if (slides.length < 2) return;
+      let current = 0;
+      let timer;
+      const next = () => {
+        // Si la foto següent encara no s'ha descarregat, se salta a la que ja està a punt
+        let n = current;
+        do { n = (n + 1) % slides.length; } while (n !== current && !slides[n].complete);
+        if (n === current) return;
+        slides[current].classList.remove('is-active');
+        slides[n].classList.add('is-active');
+        current = n;
+      };
+      const run = () => { clearInterval(timer); timer = setInterval(next, 3000); };
+      run();
+      // En tornar a la pàgina des de «enrere» del navegador, el carrusel es torna a posar en marxa
+      addEventListener('pageshow', (e) => { if (e.persisted) run(); });
     }).catch(() => {});
   }
 
