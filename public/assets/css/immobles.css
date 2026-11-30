@@ -443,3 +443,15 @@ main#main > .hero:first-child { padding-top: 28px; }
   .prop.is-new .prop-photo, .prop.is-new .ph1, .prop.is-new .prop-more, .prop.is-new .prop-title, .prop.is-new .prop-price, .prop.is-new .prop-specs > div { animation: none; }
   .prop-grid.is-leaving { transition: none; }
 }
+
+/* --- Transicions suaus entre seccions de la portada (colors corporatius: blau marí, blau i blau clar) ----------- */
+.promo { background: linear-gradient(180deg, var(--grey) 0, var(--grey) 50%, #d8e5f5 100%); padding-bottom: 48px; }
+.featured {
+  background: linear-gradient(180deg, var(--navy) 0, #264b80 140px, var(--blue) 340px, var(--blue) calc(100% - 290px), #3f7cc4 calc(100% - 230px), #7ba9de calc(100% - 165px), #b9d2ee calc(100% - 100px), #dde9f6 calc(100% - 45px), var(--tint) 100%);
+  padding-bottom: 290px;
+}
+.featured + .section.teaser {
+  margin-top: 0; padding-top: 0; border-radius: 0;
+  background: linear-gradient(180deg, var(--tint) 0, #f6f9fc 55%, #fff 100%);
+}
+.teaser { padding-bottom: calc(var(--section) + 24px); }
