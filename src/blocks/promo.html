@@ -9,24 +9,22 @@
         <a class="promo-stretch" href="{{promo.href}}" aria-label="{{promo.title}} · {{promo.cta}}"></a>
 
         <div class="promo-content container container--wide">
-          <p class="promo-badge"><span aria-hidden="true"></span>{{promo.badge}}</p>
-          <p class="promo-kicker">{{promo.kicker}}</p>
-          <h2 class="promo-title serif">{{promo.title}}</h2>
-          <div class="promo-row">
-            <div class="promo-price-card">
-              <span class="promo-price-label" data-promo-label></span>
-              <span class="promo-price serif" data-promo-price></span>
+          <div class="promo-top">
+            <p class="promo-badge"><span aria-hidden="true"></span>{{promo.badge}}</p>
+            <p class="promo-kicker">{{promo.kicker}}</p>
+          </div>
+          <div class="promo-bottom">
+            <h2 class="promo-title serif">{{promo.title}}</h2>
+            <div class="promo-row">
+              <div class="promo-price-block">
+                <span class="promo-price-label" data-promo-label></span>
+                <span class="promo-price serif" data-promo-price></span>
+              </div>
+              <ul class="promo-facts" data-promo-facts aria-label="{{promo.kicker}}"></ul>
+              <a class="promo-cta" href="{{promo.href}}">{{promo.cta}}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
             </div>
-            <ul class="promo-facts" data-promo-facts aria-label="{{promo.kicker}}"></ul>
-            <a class="promo-cta" href="{{promo.href}}">{{promo.cta}}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
           </div>
         </div>
-
-        <svg class="promo-seal" viewBox="0 0 120 120" aria-hidden="true">
-          <defs><path id="promo-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-          <text><textPath href="#promo-circle" textLength="270">{{promo.seal}}</textPath></text>
-          <path class="promo-seal-arrow" d="M48 72 72 48M54 48h18v18"/>
-        </svg>
 
         <div class="promo-ui" data-promo-ui aria-label="{{promo.kicker}}"></div>
       </div>

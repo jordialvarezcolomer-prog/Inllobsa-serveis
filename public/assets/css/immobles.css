@@ -528,3 +528,52 @@ main#main > .hero:first-child { padding-top: 28px; }
   .promo-badge, .promo-kicker, .promo-title, .promo-row, .promo-seal, .promo-badge span, .promo-seg.is-active::after { animation: none; }
   .promo-seg.is-active::after { transform: none; }
 }
+
+/* --- Promoció: més aire. Dalt, l'etiqueta; a baix, el títol i, ben separats, preu, dades i botó ---------------------- */
+.promo-seal { display: none; }
+.promo-banner { min-height: clamp(600px, calc(100svh - 84px - 175px), 860px); align-items: stretch; }
+.promo-content { display: flex; flex-direction: column; justify-content: space-between; gap: 48px; padding-block: clamp(36px, 4.5vw, 60px) clamp(104px, 10vw, 140px); }
+.promo-top { display: grid; justify-items: start; gap: 14px; }
+.promo-badge { margin: 0; }
+.promo-kicker { margin: 0; }
+.promo-bottom { display: grid; gap: clamp(32px, 4vw, 52px); }
+.promo-title { margin: 0; max-width: 14ch; }
+.promo-row { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px clamp(40px, 6vw, 96px); padding-top: clamp(24px, 3vw, 34px); border-top: 1px solid rgb(255 255 255 / .28); }
+.promo-price-block { display: grid; gap: 6px; }
+.promo-price-block .promo-price-label { font-size: .6875rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: #dbe7f6; }
+.promo-price-block .promo-price { font-size: clamp(2rem, 3.4vw, 3rem); }
+.promo-price-block:has(.promo-price:empty) { visibility: hidden; }
+.promo-facts { gap: 12px clamp(32px, 4vw, 56px); }
+.promo-facts li { padding-left: 0; border-left: 0; }
+.promo-facts strong { font-size: 1.75rem; }
+.promo-ui { bottom: clamp(30px, 3.6vw, 48px); }
+@media (max-width: 900px) {
+  .promo-row { grid-template-columns: 1fr; gap: 22px; }
+}
+@media (max-width: 760px) {
+  .promo-banner { min-height: 640px; }
+  .promo-content { gap: 28px; }
+  .promo-title { max-width: 10ch; }
+  .promo-facts { justify-content: flex-start; }
+}
+
+/* --- Un toc subtil del taronja del logotip (la teulada) ------------------------------------------------------------ */
+::selection { background: rgb(201 72 47 / .85); color: #fff; }
+.menu-lines::after { right: 38%; background: var(--orange); }
+.menu-toggle:hover .menu-lines::after { right: 0; transition: right .3s; }
+.featured-title::after, .teaser-title::after {
+  content: ""; display: block; width: 54px; height: 3px; margin: 18px auto 0; border-radius: 3px; background: var(--orange);
+}
+.featured-title::after { margin-top: 20px; }
+.map-title::after { content: ""; display: block; width: 44px; height: 3px; margin-top: 14px; border-radius: 3px; background: var(--orange); }
+.pill:hover { background: var(--orange); }
+.text-link:hover, .footer-list a:hover, .nav-list a:hover { color: var(--orange); }
+.prop-arrow { color: var(--orange); }
+.il-pin-pulse { background: rgb(201 72 47 / .4); }
+.il-pin-badge { box-shadow: 0 14px 30px -8px rgb(27 38 56 / .55), 0 0 0 3px var(--navy), 0 5px 0 3px var(--orange); }
+.site-footer { border-top: 0; position: relative; }
+.site-footer::before { content: ""; position: absolute; left: 50%; top: 0; width: 72px; height: 3px; transform: translateX(-50%); border-radius: 0 0 3px 3px; background: var(--orange); }
+.carousel-arrow:hover:not(:disabled) { background: var(--orange); color: #fff; }
+.results-count.is-pop::after { content: ""; display: block; width: 36px; height: 3px; margin: 12px auto 0; border-radius: 3px; background: var(--orange); }
+.chips button[aria-pressed="true"] { box-shadow: 0 3px 0 -1px var(--orange); }
+.op-switch[aria-checked="true"] { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--orange); }
