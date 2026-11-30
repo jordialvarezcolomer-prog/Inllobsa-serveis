@@ -124,19 +124,24 @@
     });
   }
 
-  /* ---- Banner de promoció: es mostra només si l'immoble continua a Inmovilla ------------------------- */
+  /* ---- Promoció: banner a pantalla completa. Fotos de l'immoble cada 3 s, preu i dades en directe;
+          s'amaga sol si l'immoble ja no és a Inmovilla ------------------------------------------------- */
   const promo = $('[data-promo]');
   if (promo) {
     load().then((items) => {
       const p = items.find((x) => String(x.ref) === promo.dataset.ref);
-      if (!p) return;
-      const el = $('[data-promo-price]', promo);
-      el.innerHTML = price(p, p.sell ? 'comprar' : 'llogar');
-      promo.hidden = false;
+      if (!p) { promo.hidden = true; return; }
+      const op = p.sell ? 'comprar' : 'llogar';
+      $('[data-promo-label]', promo).textContent = p.sell ? T.detail.salePrice : T.detail.rentPrice;
+      $('[data-promo-price]', promo).innerHTML = price(p, op);
 
-      // Les fotos de l'immoble (les primeres 8) passen soles cada 3 segons, cada vegada que s'obre la portada
+      // Dades clau de l'immoble
+      const facts = [[p.m2, 'M²'], [p.hab, T.hab.replace('.', '')], [p.banys, T.wc]].filter(([v]) => v);
+      $('[data-promo-facts]', promo).innerHTML = facts.map(([v, l]) => `<li><strong>${num(v)}</strong><span>${esc(l)}</span></li>`).join('');
+
+      // Fotos (les primeres 8) que passen soles cada 3 s, cada vegada que s'obre la pàgina
+      const wrap = $('[data-promo-slides]', promo);
       const first = $('.promo-slide', promo);
-      const shade = $('.promo-shade', promo);
       const slides = [first];
       p.fotos.slice(0, 8).forEach((u) => {
         if (first.src.endsWith(u.split('/').slice(-2).join('/'))) return;
@@ -146,25 +151,48 @@
         im.decoding = 'async';
         im.width = 1920; im.height = 1440;
         im.src = u;
-        first.parentNode.insertBefore(im, shade);
+        wrap.appendChild(im);
         slides.push(im);
       });
       if (slides.length < 2) return;
+
+      // Segments de progrés i comptador (es pot saltar a una foto fent-hi clic)
+      const ui = $('[data-promo-ui]', promo);
+      ui.innerHTML = `<div class="promo-segs">${slides.map((_, i) => `<button type="button" class="promo-seg" data-i="${i}" aria-label="${esc(T.detail.openPhoto)} ${i + 1}"></button>`).join('')}</div><span class="promo-count" aria-hidden="true"></span>`;
+      const segs = $$('.promo-seg', ui);
+      const count = $('.promo-count', ui);
       let current = 0;
       let timer;
-      const next = () => {
-        // Si la foto següent encara no s'ha descarregat, se salta a la que ja està a punt
-        let n = current;
-        do { n = (n + 1) % slides.length; } while (n !== current && !slides[n].complete);
-        if (n === current) return;
+      const show = (n) => {
         slides[current].classList.remove('is-active');
         slides[n].classList.add('is-active');
         current = n;
+        segs.forEach((s, i) => {
+          s.classList.toggle('is-done', i < n);
+          s.classList.remove('is-active');
+          if (i === n) { void s.offsetWidth; s.classList.add('is-active'); }
+        });
+        count.textContent = `${String(n + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
+      };
+      const next = () => {
+        // Si la foto següent encara no s'ha descarregat, se salta a la primera que ja està a punt
+        let n = current;
+        do { n = (n + 1) % slides.length; } while (n !== current && !slides[n].complete);
+        if (n !== current) show(n);
       };
       const run = () => { clearInterval(timer); timer = setInterval(next, 3000); };
+      segs.forEach((s) => s.addEventListener('click', () => { show(Number(s.dataset.i)); run(); }));
+      show(0);
       run();
-      // En tornar a la pàgina des de «enrere» del navegador, el carrusel es torna a posar en marxa
-      addEventListener('pageshow', (e) => { if (e.persisted) run(); });
+      // En tornar a la pàgina amb «enrere» del navegador, el carrusel es torna a posar en marxa
+      addEventListener('pageshow', (e) => { if (e.persisted) { show(0); run(); } });
+
+      // Lleuger paral·laxi en baixar
+      if (!reduceMotion) {
+        addEventListener('scroll', () => {
+          if (scrollY < 1200) wrap.style.transform = `translateY(${Math.round(scrollY * 0.12)}px)`;
+        }, { passive: true });
+      }
     }).catch(() => {});
   }
 

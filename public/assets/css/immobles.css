@@ -256,28 +256,6 @@
   .field-label { white-space: normal; }
 }
 
-/* --- Banner de promoció (portada) ------------------------------------------------------------------ */
-.promo { background: var(--grey); padding: 0 0 28px; position: relative; z-index: 2; }
-.promo[hidden] { display: none; }
-.promo-banner { position: relative; display: block; min-height: min(62vh, 560px); border-radius: var(--radius-lg); overflow: hidden; color: #fff; text-decoration: none; background: var(--navy); }
-.promo-banner img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s ease; }
-.promo-banner:hover img { transform: scale(1.03); }
-.promo-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgb(20 29 46 / .62) 0%, rgb(20 29 46 / .18) 45%, rgb(20 29 46 / .05) 100%); }
-.promo-text { position: relative; display: grid; justify-items: center; gap: 6px; padding: clamp(28px, 5vw, 48px) 24px 0; text-align: center; }
-.promo-kicker { font-size: .8125rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
-.promo-title { color: #fff; font-size: clamp(2.5rem, 6vw, 4.5rem); font-weight: 500; line-height: 1; }
-.promo-price { color: #fff; font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 500; }
-.promo-price:empty { display: none; }
-.promo-cta {
-  position: absolute; right: clamp(16px, 3vw, 32px); top: clamp(28px, 5vw, 48px); display: inline-flex; align-items: center; min-height: 44px; padding: 0 24px;
-  border-radius: 999px; background: var(--navy); color: #fff; font-size: .875rem; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; transition: background-color .2s;
-}
-.promo-banner:hover .promo-cta, .promo-banner:focus-visible .promo-cta { background: var(--blue); }
-@media (max-width: 760px) {
-  .promo-banner { min-height: 420px; }
-  .promo-cta { position: absolute; right: auto; left: 50%; top: auto; bottom: 24px; transform: translateX(-50%); }
-}
-
 /* --- Targetes: foto que s'amplia, canvia a la segona imatge i mostra una fletxa en passar el cursor ----- */
 .prop-photo { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: var(--radius); overflow: hidden; background: var(--tint-2); isolation: isolate; }
 .prop-photo img { position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto; border-radius: 0; object-fit: cover; }
@@ -445,7 +423,6 @@ main#main > .hero:first-child { padding-top: 28px; }
 }
 
 /* --- Transicions suaus entre seccions de la portada (colors corporatius: blau marí, blau i blau clar) ----------- */
-.promo { background: linear-gradient(180deg, var(--grey) 0, var(--grey) 50%, #d8e5f5 100%); padding-bottom: 48px; }
 .featured {
   background: linear-gradient(180deg, var(--navy) 0, #264b80 140px, var(--blue) 340px, var(--blue) calc(100% - 290px), #3f7cc4 calc(100% - 230px), #7ba9de calc(100% - 165px), #b9d2ee calc(100% - 100px), #dde9f6 calc(100% - 45px), var(--tint) 100%);
   padding-bottom: 290px;
@@ -456,18 +433,98 @@ main#main > .hero:first-child { padding-top: 28px; }
 }
 .teaser { padding-bottom: calc(var(--section) + 24px); }
 
-/* --- Promoció: les fotos canvien soles cada 3 segons, amb fosa i un zoom lent --------------------------------- */
-.promo-banner img.promo-slide { opacity: 0; transform: scale(1.08); transition: opacity 1.1s ease; }
-.promo-banner img.promo-slide.is-active { opacity: 1; animation: promo-zoom 7s ease-out both; }
-.promo-banner:hover img { transform: none; }
-@keyframes promo-zoom { from { transform: scale(1.08); } to { transform: scale(1); } }
-@media (prefers-reduced-motion: reduce) {
-  .promo-banner img.promo-slide { transition: none; transform: none; }
-  .promo-banner img.promo-slide.is-active { animation: none; }
-}
-
 /* --- Entrada suau als Destacats: el blau clar de la promoció es va fent blau corporatiu ------------------------- */
 .featured {
   margin-top: 0; border-radius: 0; padding-top: calc(var(--section) + 110px);
   background: linear-gradient(180deg, #d8e5f5 0, #bcd3ee 50px, #8db3e1 120px, #4f8ccf 210px, var(--blue) 300px, var(--blue) calc(100% - 290px), #3f7cc4 calc(100% - 230px), #7ba9de calc(100% - 165px), #b9d2ee calc(100% - 100px), #dde9f6 calc(100% - 45px), var(--tint) 100%);
+}
+
+/* --- Promoció: banner a pantalla completa, sense caixa ------------------------------------------------------------ */
+.promo { position: relative; z-index: 2; padding: 0; background: #d8e5f5; }
+.promo[hidden] { display: none; }
+.promo-banner {
+  position: relative; isolation: isolate; overflow: hidden; color: #fff; background: var(--navy-900);
+  min-height: clamp(540px, calc(100svh - 84px - 175px), 800px); display: flex; align-items: flex-end;
+  border-radius: 0 0 clamp(32px, 5vw, 72px) clamp(32px, 5vw, 72px);
+}
+.promo-slides { position: absolute; inset: -6% 0; z-index: -3; will-change: transform; }
+.promo-slide { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.1); transition: opacity 1.2s ease; }
+.promo-slide.is-active { opacity: 1; animation: promo-zoom 7s ease-out both; }
+@keyframes promo-zoom { from { transform: scale(1.12); } to { transform: scale(1); } }
+.promo-shade {
+  position: absolute; inset: 0; z-index: -2;
+  background:
+    linear-gradient(0deg, rgb(20 29 46 / .88) 0%, rgb(20 29 46 / .55) 34%, rgb(20 29 46 / .08) 62%),
+    linear-gradient(90deg, rgb(20 29 46 / .55) 0%, transparent 60%);
+}
+.promo-stretch { position: absolute; inset: 0; z-index: 1; }
+.promo-content { position: relative; z-index: 2; padding-block: 0 clamp(88px, 9vw, 120px); pointer-events: none; }
+.promo-content a { pointer-events: auto; }
+
+.promo-badge {
+  display: inline-flex; align-items: center; gap: 10px; margin: 0 0 18px; padding: 7px 16px 7px 12px; border-radius: 999px;
+  background: rgb(255 255 255 / .14); backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / .28);
+  font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+}
+.promo-badge span { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); box-shadow: 0 0 0 0 rgb(201 72 47 / .7); animation: badge-ping 2s ease-out infinite; }
+@keyframes badge-ping { to { box-shadow: 0 0 0 12px rgb(201 72 47 / 0); } }
+.promo-kicker { margin: 0 0 4px; font-size: .9375rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: #dbe7f6; }
+.promo-title { margin: 0 0 clamp(20px, 3vw, 32px); color: #fff; font-size: clamp(3.25rem, 9vw, 8rem); font-weight: 500; line-height: .92; letter-spacing: -0.02em; max-width: 12ch; text-wrap: balance; }
+.promo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px clamp(18px, 3vw, 36px); }
+.promo-price-card {
+  display: grid; gap: 2px; padding: 14px 24px; border-radius: 20px; background: rgb(255 255 255 / .14); backdrop-filter: blur(14px) saturate(1.3);
+  border: 1px solid rgb(255 255 255 / .3);
+}
+.promo-price-label { font-size: .6875rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #dbe7f6; }
+.promo-price { color: #fff; font-size: clamp(1.75rem, 3vw, 2.5rem); line-height: 1.05; }
+.promo-price small { font-size: .55em; font-weight: 500; }
+.promo-price-card:has(.promo-price:empty) { visibility: hidden; }
+.promo-facts { display: flex; flex-wrap: wrap; gap: 10px 22px; margin: 0; padding: 0; list-style: none; }
+.promo-facts li { display: grid; gap: 0; padding-left: 14px; border-left: 2px solid var(--orange); line-height: 1.15; }
+.promo-facts strong { font-size: 1.5rem; font-weight: 300; letter-spacing: -.01em; }
+.promo-facts span { font-size: .6875rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: #dbe7f6; }
+.promo-cta {
+  display: inline-flex; align-items: center; gap: 12px; min-height: 56px; padding: 0 30px; border-radius: 999px; background: #fff; color: var(--navy);
+  font-size: .875rem; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; text-decoration: none; transition: background-color .25s, color .25s, gap .25s;
+}
+.promo-cta .icon { width: 20px; height: 20px; transition: transform .3s; }
+.promo-banner:hover .promo-cta, .promo-cta:hover, .promo-stretch:focus-visible ~ .promo-content .promo-cta { background: var(--orange); color: #fff; }
+.promo-banner:hover .promo-cta .icon { transform: translateX(5px); }
+
+/* Segell que gira (com el de la valoració) */
+.promo-seal { position: absolute; z-index: 2; top: clamp(20px, 3vw, 36px); right: clamp(16px, 4vw, 48px); width: clamp(96px, 10vw, 140px); height: auto; pointer-events: none; }
+.promo-seal text { font-size: 10.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; fill: #fff; font-family: var(--font); }
+.promo-seal { animation: seal-spin 24s linear infinite; background: rgb(20 29 46 / .35); border-radius: 50%; backdrop-filter: blur(6px); }
+.promo-seal-arrow { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+@keyframes seal-spin { to { transform: rotate(360deg); } }
+
+/* Segments de progrés (3 s per foto) i comptador */
+.promo-ui { position: absolute; z-index: 3; left: 50%; bottom: clamp(26px, 3.4vw, 44px); width: min(calc(100% - 2 * var(--gutter)), 1440px); transform: translateX(-50%); display: flex; align-items: center; gap: 14px; }
+.promo-segs { display: flex; flex: 1; gap: 6px; }
+.promo-seg { position: relative; flex: 1; height: 24px; padding: 0; border: 0; background: none; cursor: pointer; }
+.promo-seg::before, .promo-seg::after { content: ""; position: absolute; left: 0; right: 0; top: 10px; height: 3px; border-radius: 3px; }
+.promo-seg::before { background: rgb(255 255 255 / .32); }
+.promo-seg::after { background: #fff; transform: scaleX(0); transform-origin: left; }
+.promo-seg.is-done::after { transform: none; }
+.promo-seg.is-active::after { animation: seg-fill 3s linear both; }
+@keyframes seg-fill { to { transform: none; } }
+.promo-count { font-size: .8125rem; font-weight: 800; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+
+/* Entrada: tot puja en obrir la pàgina */
+.promo-badge, .promo-kicker, .promo-title, .promo-row { animation: promo-rise .9s cubic-bezier(.2, .7, .2, 1) both; }
+.promo-badge { animation-delay: .15s; } .promo-kicker { animation-delay: .25s; } .promo-title { animation-delay: .35s; } .promo-row { animation-delay: .55s; }
+@keyframes promo-rise { from { opacity: 0; transform: translateY(34px); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 760px) {
+  .promo-banner { min-height: 560px; }
+  .promo-seal { width: 84px; top: 14px; right: 14px; }
+  .promo-title { max-width: 9ch; }
+  .promo-cta { width: 100%; justify-content: center; }
+  .promo-facts strong { font-size: 1.25rem; }
+  .promo-content { padding-bottom: 96px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .promo-slide { transition: none; transform: none; } .promo-slide.is-active { animation: none; }
+  .promo-badge, .promo-kicker, .promo-title, .promo-row, .promo-seal, .promo-badge span, .promo-seg.is-active::after { animation: none; }
+  .promo-seg.is-active::after { transform: none; }
 }

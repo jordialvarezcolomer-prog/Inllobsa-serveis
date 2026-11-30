@@ -3,15 +3,19 @@
   "ref": "5028",
   "image": "https://fotos15.apinmo.com/7168/29036999/29-1.jpg",
   "ca": {
+    "badge": "Nova promoció",
     "kicker": "Obra nova al centre de Manresa",
     "title": "Pis d'alt standing",
     "cta": "Descobreix-lo",
+    "seal": "Obra nova · Centre de Manresa · ",
     "alt": "Pis d'obra nova al centre de Manresa"
   },
   "es": {
+    "badge": "Nueva promoción",
     "kicker": "Obra nueva en el centro de Manresa",
     "title": "Piso de alto standing",
     "cta": "Descúbrelo",
+    "seal": "Obra nueva · Centro de Manresa · ",
     "alt": "Piso de obra nueva en el centro de Manresa"
   }
 }

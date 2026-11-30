@@ -178,19 +178,36 @@
     </section>
 
     
-    <!-- PROMOCIÓ (banner principal; configurable a src/promo.json; s'amaga sola si l'immoble surt d'Inmovilla) -->
-    <section class="promo" aria-label="Obra nueva en el centro de Manresa" data-promo data-ref="5028" hidden>
-      <div class="container container--wide">
-        <a class="promo-banner" href="/es/immoble/?ref=5028">
+    <!-- PROMOCIÓ (banner principal a pantalla completa; configurable a src/promo.json; s'amaga sola si l'immoble surt d'Inmovilla) -->
+    <section class="promo" aria-label="Obra nueva en el centro de Manresa" data-promo data-ref="5028">
+      <div class="promo-banner">
+        <div class="promo-slides" data-promo-slides>
           <img class="promo-slide is-active" src="https://fotos15.apinmo.com/7168/29036999/29-1.jpg" alt="Piso de obra nueva en el centro de Manresa" width="1920" height="1440" fetchpriority="high">
-          <span class="promo-shade" aria-hidden="true"></span>
-          <span class="promo-text">
-            <span class="promo-kicker">Obra nueva en el centro de Manresa</span>
-            <span class="promo-title serif">Piso de alto standing</span>
-            <span class="promo-price serif" data-promo-price></span>
-          </span>
-          <span class="promo-cta">Descúbrelo</span>
-        </a>
+        </div>
+        <span class="promo-shade" aria-hidden="true"></span>
+        <a class="promo-stretch" href="/es/immoble/?ref=5028" aria-label="Piso de alto standing · Descúbrelo"></a>
+
+        <div class="promo-content container container--wide">
+          <p class="promo-badge"><span aria-hidden="true"></span>Nueva promoción</p>
+          <p class="promo-kicker">Obra nueva en el centro de Manresa</p>
+          <h2 class="promo-title serif">Piso de alto standing</h2>
+          <div class="promo-row">
+            <div class="promo-price-card">
+              <span class="promo-price-label" data-promo-label></span>
+              <span class="promo-price serif" data-promo-price></span>
+            </div>
+            <ul class="promo-facts" data-promo-facts aria-label="Obra nueva en el centro de Manresa"></ul>
+            <a class="promo-cta" href="/es/immoble/?ref=5028">Descúbrelo<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </div>
+
+        <svg class="promo-seal" viewBox="0 0 120 120" aria-hidden="true">
+          <defs><path id="promo-circle" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+          <text><textPath href="#promo-circle" textLength="270">Obra nueva · Centro de Manresa · </textPath></text>
+          <path class="promo-seal-arrow" d="M48 72 72 48M54 48h18v18"/>
+        </svg>
+
+        <div class="promo-ui" data-promo-ui aria-label="Obra nueva en el centro de Manresa"></div>
       </div>
     </section>
 
