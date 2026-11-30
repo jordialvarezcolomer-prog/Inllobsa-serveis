@@ -85,7 +85,7 @@ for (const [code, dict] of Object.entries(langs)) {
       items: dict.values.items.map((it) => ({
         ...it,
         artHtml: existsSync(join(out, `assets/img/icons/val-${it.art}.png`))
-          ? `<span class="mask-icon" style="${maskStyle(`${isDefault ? '' : '../'}assets/img/icons/val-${it.art}.png`)}" aria-hidden="true"></span>`
+          ? `<span class="mask-icon" style="${maskStyle(`/assets/img/icons/val-${it.art}.png`)}" aria-hidden="true"></span>`
           : read(`src/art/${it.art}.svg`).trim(),
       })),
     },

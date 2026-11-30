@@ -155,17 +155,17 @@ for (const [lang, src] of [['ca', 'index.html'], ['es', 'es/index.html']]) {
     .replace(/\s*<a href="[^"]*" hreflang="[^"]*" lang="[^"]*" data-lang-switch>[^<]*<\/a>/, '')
     // icones del catàleg (màscares PNG): es passen de l'estil en línia al <style>, perquè alguns gestors de continguts
     // (com el d'Inmovilla) eliminen o retallen els atributs style amb imatges incrustades
-    .replace(/ style="-webkit-mask-image:url\((?:\.\.\/)?assets\/img\/icons\/([\w-]+)\.png\);mask-image:url\([^)]*\)"/g, (_, name) => {
+    .replace(/ style="-webkit-mask-image:url\((?:\.\.\/|\/)?assets\/img\/icons\/([\w-]+)\.png\);mask-image:url\([^)]*\)"/g, (_, name) => {
       maskIcons.add(name);
       return ` data-mi="${name}"`;
     })
-    .replace(/url\((?:\.\.\/)?(assets\/img\/[^)]+)\)/g, (_, rel) => `url(${dataUri(rel)})`);
+    .replace(/url\((?:\.\.\/|\/)?(assets\/img\/[^)]+)\)/g, (_, rel) => `url(${dataUri(rel)})`);
 
   const maskCss = [...maskIcons].map((n) => {
     const u = `url(${dataUri(`assets/img/icons/${n}.png`)})`;
     return `#inllobsa [data-mi="${n}"]{-webkit-mask-image:${u};mask-image:${u}}`;
   }).join('\n');
-  const cssFinal = css.replace(/url\((?:\.\.\/)?(assets\/img\/[^)]+)\)/g, (_, rel) => `url(${dataUri(rel)})`) + '\n' + maskCss;
+  const cssFinal = css.replace(/url\((?:\.\.\/|\/)?(assets\/img\/[^)]+)\)/g, (_, rel) => `url(${dataUri(rel)})`) + '\n' + maskCss;
   const fragment = `<!-- Inllobsa · versió per integrar a Inmovilla (${lang.toUpperCase()}) -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&display=swap">
 <style>

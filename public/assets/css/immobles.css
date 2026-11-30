@@ -559,8 +559,6 @@ main#main > .hero:first-child { padding-top: 28px; }
 
 /* --- Un toc subtil del taronja del logotip (la teulada) ------------------------------------------------------------ */
 ::selection { background: rgb(201 72 47 / .85); color: #fff; }
-.menu-lines::after { right: 38%; background: var(--orange); }
-.menu-toggle:hover .menu-lines::after { right: 0; transition: right .3s; }
 .featured-title::after, .teaser-title::after {
   content: ""; display: block; width: 54px; height: 3px; margin: 18px auto 0; border-radius: 3px; background: var(--orange);
 }
@@ -587,8 +585,6 @@ main#main > .hero:first-child { padding-top: 28px; }
 .promo-note[hidden] { display: none; }
 
 /* --- «Vull vendre»: el mateix halo taronja subtil que l'interruptor Comprar / Llogar --------------------------------- */
-.header-cta { box-shadow: 0 0 0 2px #fff, 0 0 0 3.5px var(--orange); transition: box-shadow .25s, background-color .2s, transform .2s; }
-.header-cta:hover { box-shadow: 0 0 0 2px #fff, 0 0 0 5px var(--orange); }
 
 /* --- Detalls subtils en taronja a la resta de pàgines --------------------------------------------------------------- */
 /* Nosaltres: xifres, cronologia, valors, equip, ressenyes */
@@ -631,3 +627,25 @@ main#main > .hero:first-child { padding-top: 28px; }
 .legal h2::before { content: ""; display: inline-block; width: 18px; height: 2px; margin-right: 12px; vertical-align: middle; background: var(--orange); }
 .cookie-title::after { content: ""; display: block; width: 28px; height: 3px; margin-top: 6px; border-radius: 3px; background: var(--orange); }
 .promo-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 24px clamp(40px, 6vw, 88px); }
+
+/* --- Menú: totes dues barres senceres (blava i taronja); la X també té les dues -------------------------------------- */
+.menu-lines::after { right: 0; background: var(--orange); }
+
+/* --- «Vull vendre»: es torna taronja només en clicar-hi --------------------------------------------------------------- */
+.header-cta:active, .header-cta:focus-visible { background: var(--orange); color: #fff; box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--orange); }
+
+/* --- Destacats: el color de fons suau de «Nosaltres» (sense degradat) --------------------------------------------------- */
+.promo { background: var(--tint); }
+.featured { background: var(--tint); color: var(--navy); padding-top: var(--section); padding-bottom: calc(var(--section) + 16px); }
+.featured-title { color: var(--navy); }
+.featured .scroll-hint { color: var(--navy); }
+.featured .prop-title, .featured .prop-specs dt, .featured .prop-specs dd { color: var(--navy); }
+.featured .prop-price { color: var(--blue); }
+.featured .prop-more { background: var(--blue); color: #fff; }
+.featured .prop-link:hover .prop-more, .featured .prop-link:focus-visible .prop-more { background: var(--navy); color: #fff; }
+.featured .prop-specs > div + div { border-color: var(--navy); }
+.featured :focus-visible { outline-color: var(--orange); }
+.featured .carousel-arrow { box-shadow: 0 8px 20px -8px rgb(27 38 56 / .45); }
+.featured-more .btn { background: var(--navy); color: #fff; }
+.featured-more .btn:hover { background: var(--blue); }
+.featured + .section.teaser { background: linear-gradient(180deg, var(--tint) 0, #fff 100%); }
