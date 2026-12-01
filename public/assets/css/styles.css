@@ -842,3 +842,10 @@ figure { margin: 0; }
   .person-actions, .person:nth-child(even) .person-actions { justify-items: center; }
   .person-link span { white-space: normal; overflow-wrap: anywhere; }
 }
+
+/* Ressenyes al mòbil: la insígnia de Google s'adapta a l'amplada de la targeta */
+@media (max-width: 520px) {
+  .rating-verified > div { min-width: 0; }
+  .verified-title { white-space: normal; font-size: 1rem; }
+  .verified-badge { width: 56px; height: 56px; }
+}
