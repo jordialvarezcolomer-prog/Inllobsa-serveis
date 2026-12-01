@@ -832,3 +832,13 @@ figure { margin: 0; }
   .mk-card:last-child .mk-link { display: none; }
   .mk-card.is-visible .mk-link, .no-js .mk-link { transform: scaleY(1); }
 }
+
+/* Equip al mòbil: foto a dalt i text a sota, centrat; així el text no es talla ni es tapa amb la foto */
+@media (max-width: 859px) {
+  .team-zigzag { gap: 44px; }
+  .person, .person:nth-child(even) { grid-template-columns: 1fr; justify-items: center; gap: 18px; text-align: center; }
+  .person-photo, .person:nth-child(even) .person-photo { order: 0; width: min(240px, 70%); }
+  .person-body, .person:nth-child(even) .person-body { text-align: center; width: 100%; }
+  .person-actions, .person:nth-child(even) .person-actions { justify-items: center; }
+  .person-link span { white-space: normal; overflow-wrap: anywhere; }
+}
