@@ -1014,3 +1014,6 @@ body.is-leaving main#main, body.is-leaving .site-footer { opacity: 0; transform:
 @keyframes roof-lift { 0%, 62%, 100% { transform: none; } 70% { transform: translateY(-16px) scale(1.035); } 80% { transform: translateY(3px); } 88% { transform: none; } }
 /* La línia sota el títol s'encén de nou amb el mateix ritme */
 @media (prefers-reduced-motion: reduce) { .dir-giant span, .dir-roof svg { animation: none !important; opacity: 1; } }
+
+/* Serveis · portada: sense la línia taronja sota «tractada com si fos la nostra» */
+.dir-title em, .is-visible.dir-title em, .dir-title.is-visible em { background: none; }
