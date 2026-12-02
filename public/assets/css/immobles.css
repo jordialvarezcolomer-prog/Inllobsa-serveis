@@ -808,3 +808,24 @@ main#main > .hero:first-child { padding-top: 28px; }
 .pill, .is-home .site-header:not(.is-scrolled):not(.menu-open) .pill { background: var(--blue); color: #fff; border: 0; backdrop-filter: none; }
 .pill:hover, .is-home .site-header:not(.is-scrolled):not(.menu-open) .pill:hover { background: var(--blue-700); border: 0; }
 .pill:active, .pill:focus-visible, .is-home .site-header:not(.is-scrolled):not(.menu-open) .pill:active { background: var(--orange); color: #fff; }
+
+/* Portada: botó «Descobreix-la» elegant (vidre amb vora fina; s'omple de blanc en passar-hi i la fletxa s'allarga) */
+.is-home .promo-cta {
+  position: relative; overflow: hidden; isolation: isolate; gap: 22px; min-height: 60px; padding: 0 34px; border-radius: 999px;
+  background: rgb(255 255 255 / .08); color: #fff; border: 1px solid rgb(255 255 255 / .8); backdrop-filter: blur(10px);
+  font-size: .8125rem; font-weight: 800; letter-spacing: .22em; text-transform: uppercase; transition: color .4s, border-color .4s;
+}
+.is-home .promo-cta::before { content: ""; position: absolute; inset: 0; z-index: -1; background: #fff; transform: translateX(-101%); transition: transform .55s cubic-bezier(.7, 0, .2, 1); }
+.is-home .promo-cta-dot { display: block; position: relative; width: 36px; height: 1px; padding: 0; border-radius: 0; background: currentColor; transition: width .45s cubic-bezier(.7, 0, .2, 1); transform: none; }
+.is-home .promo-cta-dot::after { content: ""; position: absolute; right: 0; top: -4px; width: 8px; height: 8px; border: solid currentColor; border-width: 1px 1px 0 0; transform: rotate(45deg); }
+.is-home .promo-cta-dot .icon { display: none; }
+.is-home .promo-banner:hover .promo-cta, .is-home .promo-cta:hover, .is-home .promo-stretch:focus-visible ~ .promo-content .promo-cta { background: rgb(255 255 255 / .08); color: var(--navy); border-color: #fff; }
+.is-home .promo-banner:hover .promo-cta::before, .is-home .promo-cta:hover::before { transform: none; }
+.is-home .promo-banner:hover .promo-cta-dot, .is-home .promo-cta:hover .promo-cta-dot { width: 56px; background: currentColor; color: var(--orange); transform: none; }
+.is-home .promo-cta:hover .promo-cta-dot::after { color: var(--orange); }
+@media (max-width: 760px) { .is-home .promo-cta { justify-content: space-between; letter-spacing: .18em; } }
+@media (max-width: 760px) {
+  .is-home .promo-row { flex-direction: column; align-items: flex-start; gap: 20px; }
+  .is-home .promo-cta { width: calc(100% - 76px); max-width: 100%; }
+}
+.is-home .promo-cta { left: auto; right: auto; top: auto; bottom: auto; transform: none; }
