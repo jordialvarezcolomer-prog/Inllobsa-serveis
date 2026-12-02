@@ -4,7 +4,9 @@
       <div class="container container--wide">
       <div class="promo-banner">
         <div class="promo-slides" data-promo-slides>
-          <img class="promo-slide is-active" src="{{promo.image}}" alt="{{promo.alt}}" width="1920" height="1440" fetchpriority="high">
+          <video class="promo-video" autoplay muted loop playsinline preload="auto" poster="{{base}}assets/video/promo-poster.jpg" aria-hidden="true">
+            <source src="{{base}}assets/video/promo.mp4" type="video/mp4">
+          </video>
         </div>
         <span class="promo-shade" aria-hidden="true"></span>
         <a class="promo-stretch" href="{{promo.href}}" aria-label="{{promo.title}} · {{promo.cta}}"></a>
@@ -27,7 +29,6 @@
 
         <a class="promo-cta" href="{{promo.href}}">{{promo.cta}}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
 
-        <div class="promo-ui" data-promo-ui aria-label="{{promo.kicker}}"></div>
       </div>
       </div>
     </section>

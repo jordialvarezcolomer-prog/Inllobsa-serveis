@@ -139,59 +139,15 @@
       // «Descobreix-la» porta a la llista dels pisos d'aquesta promoció
       if (p.promo) $$('a[href]', promo).forEach((a) => { a.href = `${urls.list}?promo=${encodeURIComponent(p.promo)}`; });
 
-      // Fotos (les primeres 8) que passen soles cada 3 s, cada vegada que s'obre la pàgina
-      const wrap = $('[data-promo-slides]', promo);
-      const first = $('.promo-slide', promo);
-      const slides = [first];
-      p.fotos.slice(0, 8).forEach((u) => {
-        if (first.src.endsWith(u.split('/').slice(-2).join('/'))) return;
-        const im = document.createElement('img');
-        im.className = 'promo-slide';
-        im.alt = '';
-        im.decoding = 'async';
-        im.width = 1920; im.height = 1440;
-        im.src = u;
-        wrap.appendChild(im);
-        slides.push(im);
-      });
-      if (slides.length < 2) return;
-
-      // Segments de progrés i comptador (es pot saltar a una foto fent-hi clic)
-      const ui = $('[data-promo-ui]', promo);
-      ui.innerHTML = `<div class="promo-segs">${slides.map((_, i) => `<button type="button" class="promo-seg" data-i="${i}" aria-label="${esc(T.detail.openPhoto)} ${i + 1}"></button>`).join('')}</div><span class="promo-count" aria-hidden="true"></span>`;
-      const segs = $$('.promo-seg', ui);
-      const count = $('.promo-count', ui);
-      let current = 0;
-      let timer;
-      const show = (n) => {
-        slides[current].classList.remove('is-active');
-        slides[n].classList.add('is-active');
-        current = n;
-        segs.forEach((s, i) => {
-          s.classList.toggle('is-done', i < n);
-          s.classList.remove('is-active');
-          if (i === n) { void s.offsetWidth; s.classList.add('is-active'); }
-        });
-        count.textContent = `${String(n + 1).padStart(2, '0')} / ${String(slides.length).padStart(2, '0')}`;
-      };
-      const next = () => {
-        // Si la foto següent encara no s'ha descarregat, se salta a la primera que ja està a punt
-        let n = current;
-        do { n = (n + 1) % slides.length; } while (n !== current && !slides[n].complete);
-        if (n !== current) show(n);
-      };
-      const run = () => { clearInterval(timer); timer = setInterval(next, 3000); };
-      segs.forEach((s) => s.addEventListener('click', () => { show(Number(s.dataset.i)); run(); }));
-      show(0);
-      run();
-      // En tornar a la pàgina amb «enrere» del navegador, el carrusel es torna a posar en marxa
-      addEventListener('pageshow', (e) => { if (e.persisted) { show(0); run(); } });
-
-      // Lleuger paral·laxi en baixar
-      if (!reduceMotion) {
-        addEventListener('scroll', () => {
-          if (scrollY < 1200) wrap.style.transform = `translateY(${Math.round(scrollY * 0.12)}px)`;
-        }, { passive: true });
+      // El vídeo de la promoció es reprodueix en bucle; si el navegador n'impedeix l'autoreproducció, es queda el cartell (foto)
+      const vid = $('.promo-video', promo);
+      if (vid) {
+        if (reduceMotion) vid.removeAttribute('autoplay'); else { const pl = vid.play(); if (pl && pl.catch) pl.catch(() => {}); }
+        // Lleuger paral·laxi en baixar
+        if (!reduceMotion) {
+          const wrap = $('[data-promo-slides]', promo);
+          addEventListener('scroll', () => { if (scrollY < 1200) wrap.style.transform = `translateY(${Math.round(scrollY * 0.12)}px)`; }, { passive: true });
+        }
       }
     }).catch(() => {});
   }

@@ -676,3 +676,6 @@ main#main > .hero:first-child { padding-top: 28px; }
 .promo-cta { z-index: 3; }
 @media (max-width: 760px) { .promo-cta { bottom: 58px; } .promo-banner { min-height: 460px; } }
 .promo-cta { white-space: nowrap; }
+
+/* --- Promoció: el vídeo de l'edifici com a fons en moviment ----------------------------------------------------------- */
+.promo-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--navy-900); }
