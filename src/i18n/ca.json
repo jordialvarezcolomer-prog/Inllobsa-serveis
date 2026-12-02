@@ -589,7 +589,15 @@
   },
   "home": {
     "teaserTitle": "Som Inllobsa",
-    "teaserText": "A Inllobsa sabem que comprar, vendre o llogar un habitatge és una de les decisions més importants de la vida. Per això posem en cada pas el nostre esforç i coneixement, amb una atenció propera i transparent des de 1977."
+    "teaserText": "A Inllobsa sabem que comprar, vendre o llogar un habitatge és una de les decisions més importants de la vida. Per això posem en cada pas el nostre esforç i coneixement, amb una atenció propera i transparent des de 1977.",
+    "words": [
+      "Comprar",
+      "Vendre",
+      "Llogar",
+      "Valorar",
+      "Manresa",
+      "Des de 1977"
+    ]
   },
   "cookies": {
     "title": "Cookies",

@@ -105,6 +105,8 @@
   };
 
   /* Aparició esglaonada dels elements i arrencada dels comptadors */
+  // Elements de les pàgines noves que també apareixen suaument en baixar
+  $$('.featured-title, .scroll-hint, .teaser-box > *, .map-card, .legal-box > *').forEach((el) => el.setAttribute('data-reveal', ''));
   const revealables = $$('[data-reveal]');
   if (hasIO && !reduceMotion) {
     const groups = new Map();
@@ -288,4 +290,32 @@
 
   /* Any actual al peu */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
+
+  /* Barra de progrés de lectura (fina, taronja) sota la capçalera */
+  const bar = document.createElement('div');
+  bar.className = 'read-progress';
+  bar.setAttribute('aria-hidden', 'true');
+  header.appendChild(bar);
+  const onProgress = () => {
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? Math.min(1, scrollY / max).toFixed(4) : 0})`;
+  };
+  addEventListener('scroll', onProgress, { passive: true });
+  addEventListener('resize', onProgress);
+  onProgress();
+
+  /* Transició suau entre pàgines: la pàgina s'esvaeix en sortir i entra pujant */
+  if (!reduceMotion) {
+    addEventListener('pageshow', () => document.body.classList.remove('is-leaving'));
+    document.addEventListener('click', (e) => {
+      const a = e.target.closest && e.target.closest('a[href]');
+      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+      if (a.target && a.target !== '_self') return;
+      if (a.origin !== location.origin || a.hasAttribute('download')) return;
+      if (a.pathname === location.pathname && a.search === location.search) return; // ancora a la mateixa pàgina
+      e.preventDefault();
+      document.body.classList.add('is-leaving');
+      setTimeout(() => { location.href = a.href; }, 260);
+    });
+  }
 })();

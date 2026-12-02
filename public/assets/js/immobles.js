@@ -172,6 +172,18 @@
       const pool = items.filter((p) => p.fotos.length >= 1 && (p.preuV || p.preuA));
       const picked = [...pool].sort((a, b) => (b.destacat - a.destacat) || String(b.data).localeCompare(String(a.data))).slice(0, 9);
       track.innerHTML = picked.map((p) => card(p, p.sell ? 'comprar' : 'llogar')).join('');
+      // Les targetes entren (cortina a la foto, text que puja, preu que compta) quan el carrusel és a la pantalla
+      const enter = () => [...track.children].forEach((el, i) => {
+        const n = Math.min(i, 5);
+        el.style.setProperty('--i', n);
+        el.classList.add('is-new');
+        const pr = el.querySelector('.prop-price');
+        if (pr) countUp(pr, n * 90 + 620);
+      });
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); enter(); } }, { threshold: 0.25 });
+        io.observe(track);
+      } else enter();
       const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 17 : 360);
       const update = () => {
         $('[data-prev]', featured).disabled = track.scrollLeft < 4;
@@ -375,6 +387,7 @@
       const thumbs = $$('.gallery-thumbs button', body);
       const go = (n) => {
         i = (n + p.fotos.length) % p.fotos.length;
+        main.classList.remove('is-swap'); void main.offsetWidth; main.classList.add('is-swap');
         main.src = p.fotos[i];
         count.textContent = `${i + 1} / ${p.fotos.length}`;
         thumbs.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));

@@ -841,3 +841,36 @@ main#main > .hero:first-child { padding-top: 28px; }
 .is-home .promo-content { padding-bottom: clamp(150px, 14vw, 190px); will-change: transform, opacity; }
 @media (max-width: 760px) { .promo-ticker { bottom: 44px; } .promo-ticker-track li { padding-block: 11px; font-size: .6875rem; } .is-home .promo-content { padding-bottom: 140px; } }
 @media (prefers-reduced-motion: reduce) { .promo-ticker-track { animation: none; } }
+
+
+/* ===== Detalls creatius a tota la web ======================================================================== */
+/* Barra de progrés de lectura */
+.read-progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: linear-gradient(90deg, var(--orange), #e0775f); transform: scaleX(0); transform-origin: left; pointer-events: none; }
+/* Transició entre pàgines */
+@keyframes page-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+main#main { animation: page-in .6s cubic-bezier(.2, .7, .2, 1) both; }
+body.is-leaving main#main, body.is-leaving .site-footer { opacity: 0; transform: translateY(-8px); transition: opacity .25s ease, transform .25s ease; }
+.is-home main#main { animation: none; }
+/* Cinta de paraules grans a «Som Inllobsa» */
+.teaser { overflow: hidden; }
+.word-marquee { margin-top: clamp(48px, 7vw, 88px); overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.word-marquee-track { display: flex; width: max-content; gap: clamp(32px, 5vw, 72px); animation: ticker 60s linear infinite; }
+.word-marquee-track span { font-family: var(--font-serif); font-size: clamp(3rem, 8vw, 7rem); font-weight: 500; line-height: 1; white-space: nowrap; color: transparent; -webkit-text-stroke: 1px rgb(48 66 95 / .45); display: inline-flex; align-items: center; gap: clamp(32px, 5vw, 72px); }
+.word-marquee-track span::after { content: ""; width: 12px; height: 12px; border-radius: 50%; background: var(--orange); }
+.word-marquee-track span:nth-child(even) { color: var(--navy); -webkit-text-stroke: 0; font-style: italic; }
+/* Brillantor que creua els botons principals en passar-hi */
+.btn-primary, .btn-accent { position: relative; overflow: hidden; isolation: isolate; }
+.btn-primary::after, .btn-accent::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; z-index: -1; background: linear-gradient(100deg, transparent, rgb(255 255 255 / .35), transparent); transform: skewX(-20deg); transition: left .7s ease; }
+.btn-primary:hover::after, .btn-accent:hover::after { left: 130%; }
+/* Fitxa: fosa en canviar de foto */
+.gallery-main img.is-swap { animation: photo-swap .55s ease both; }
+@keyframes photo-swap { from { opacity: .15; transform: scale(1.025); } to { opacity: 1; transform: none; } }
+/* Títols de secció: la ratlla taronja es dibuixa en aparèixer */
+.section-head .section-title::after { content: ""; display: block; width: 0; height: 3px; margin-top: 16px; border-radius: 3px; background: var(--orange); animation: line-draw .9s cubic-bezier(.2, .7, .2, 1) .4s forwards; }
+.section-head--center .section-title::after { margin-inline: auto; }
+@keyframes line-draw { to { width: 54px; } }
+@media (prefers-reduced-motion: reduce) {
+  main#main, .gallery-main img.is-swap, .word-marquee-track { animation: none; }
+  .section-head .section-title::after { animation: none; width: 54px; }
+  body.is-leaving main#main, body.is-leaving .site-footer { transition: none; }
+}

@@ -589,7 +589,15 @@
   },
   "home": {
     "teaserTitle": "Somos Inllobsa",
-    "teaserText": "En Inllobsa sabemos que comprar, vender o alquilar una vivienda es una de las decisiones más importantes de la vida. Por eso ponemos en cada paso nuestro esfuerzo y conocimiento, con una atención cercana y transparente desde 1977."
+    "teaserText": "En Inllobsa sabemos que comprar, vender o alquilar una vivienda es una de las decisiones más importantes de la vida. Por eso ponemos en cada paso nuestro esfuerzo y conocimiento, con una atención cercana y transparente desde 1977.",
+    "words": [
+      "Comprar",
+      "Vender",
+      "Alquilar",
+      "Valorar",
+      "Manresa",
+      "Desde 1977"
+    ]
   },
   "cookies": {
     "title": "Cookies",
