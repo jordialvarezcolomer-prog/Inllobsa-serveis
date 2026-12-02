@@ -935,3 +935,48 @@ body.is-leaving main#main, body.is-leaving .site-footer { opacity: 0; transform:
 }
 .dir-title { max-width: 22ch; font-size: clamp(2.5rem, 6vw, 5.25rem); }
 .dir-title em { text-wrap: balance; }
+
+/* ===== Passos: la teulada taronja del logotip es dibuixa i una petita teulada recorre el camí ======================== */
+.roof-steps { position: relative; max-width: 1100px; margin: clamp(24px, 4vw, 56px) auto 0; }
+.roof-svg { display: block; width: min(100%, 900px); height: auto; margin: 0 auto; overflow: visible; }
+.roof-line { fill: none; stroke: var(--orange); stroke-width: 14; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; }
+.roof-dot { fill: var(--orange); opacity: 0; transform-origin: 500px 22px; }
+.js .roof-steps.is-visible .roof-line, .no-js .roof-line { animation: roof-draw 1.5s cubic-bezier(.6, 0, .2, 1) .2s forwards; }
+.js .roof-steps.is-visible .roof-dot { animation: roof-pop .6s cubic-bezier(.3, 1.6, .5, 1) 1.5s forwards; }
+@keyframes roof-draw { to { stroke-dashoffset: 0; } }
+@keyframes roof-pop { from { opacity: 0; transform: scale(0); } to { opacity: 1; transform: none; } }
+.roof-track { position: relative; height: 3px; margin: 8px 12.5% 0; background: rgb(48 66 95 / .18); border-radius: 3px; }
+.roof-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--orange); border-radius: 3px; }
+.roof-marker { position: absolute; left: 0; top: -17px; width: 40px; margin-left: -20px; opacity: 0; }
+.roof-marker svg { display: block; width: 100%; height: auto; fill: none; stroke: var(--orange); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 4px 6px rgb(201 72 47 / .35)); }
+.js .roof-steps.is-visible .roof-fill { animation: roof-run-w 1.8s linear 1.9s forwards; }
+.js .roof-steps.is-visible .roof-marker { animation: roof-run-l 1.8s linear 1.9s forwards, roof-hop .6s ease-in-out 1.9s 3; }
+@keyframes roof-run-w { to { width: 100%; } }
+@keyframes roof-run-l { 0% { left: 0; opacity: 1; } 100% { left: 100%; opacity: 1; } }
+@keyframes roof-hop { 50% { transform: translateY(-9px); } }
+.roof-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(14px, 2vw, 28px); }
+.roof-step { position: relative; padding: clamp(40px, 4vw, 52px) clamp(14px, 1.8vw, 24px) 24px; margin-top: 28px; background: #fff; border-radius: var(--radius); box-shadow: 0 18px 40px -26px rgb(27 38 56 / .5); opacity: 0; transform: translateY(34px); transition: transform .4s ease, box-shadow .4s ease; }
+.js .roof-steps.is-visible .roof-step { animation: step-rise .8s cubic-bezier(.2, .7, .2, 1) forwards; }
+.js .roof-steps.is-visible .roof-step:nth-child(1) { animation-delay: 1.9s; }
+.js .roof-steps.is-visible .roof-step:nth-child(2) { animation-delay: 2.5s; }
+.js .roof-steps.is-visible .roof-step:nth-child(3) { animation-delay: 3.1s; }
+.js .roof-steps.is-visible .roof-step:nth-child(4) { animation-delay: 3.7s; }
+.no-js .roof-step { opacity: 1; transform: none; }
+@keyframes step-rise { to { opacity: 1; transform: none; } }
+.roof-step::before { content: ""; position: absolute; left: 50%; top: -28px; width: 2px; height: 28px; background: rgb(201 72 47 / .5); }
+.roof-num { position: absolute; left: 50%; top: -22px; transform: translateX(-50%); display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--orange); color: #fff; font-size: 1.5rem; font-weight: 600; line-height: 1; box-shadow: 0 0 0 5px var(--tint); }
+.roof-step h3 { margin: 6px 0 8px; text-align: center; font-family: var(--font-serif); font-size: clamp(1.4rem, 2vw, 1.75rem); font-weight: 600; line-height: 1.1; color: var(--navy); }
+.roof-step p { margin: 0; text-align: center; font-size: .9375rem; color: var(--muted); }
+.roof-step:hover { transform: translateY(-8px); box-shadow: 0 28px 50px -26px rgb(27 38 56 / .55); }
+@media (max-width: 900px) {
+  .roof-list { grid-template-columns: 1fr 1fr; row-gap: 44px; }
+  .roof-track, .roof-marker { display: none; }
+  .js .roof-steps.is-visible .roof-step:nth-child(n) { animation-delay: calc(1.6s + (var(--n, 0) * .4s)); }
+  .roof-step:nth-child(2) { --n: 1; } .roof-step:nth-child(3) { --n: 2; } .roof-step:nth-child(4) { --n: 3; }
+}
+@media (max-width: 560px) { .roof-list { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) {
+  .roof-line { stroke-dashoffset: 0; animation: none !important; } .roof-dot { opacity: 1; animation: none !important; }
+  .roof-fill { width: 100%; animation: none !important; } .roof-marker { display: none; }
+  .roof-step { opacity: 1; transform: none; animation: none !important; }
+}

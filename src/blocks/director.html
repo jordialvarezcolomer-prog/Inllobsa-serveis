@@ -40,16 +40,24 @@
           <p class="eyebrow">{{director.stepsEyebrow}}</p>
           <h2 class="section-title" id="steps-title">{{director.stepsTitle}}</h2>
         </div>
-        <ol class="dir-step-list">
-          {{#each director.steps}}
-          <li class="dir-step" data-reveal>
-            <span class="dir-step-num serif" aria-hidden="true">{{@num}}<i>.</i></span>
-            <div>
+        <div class="roof-steps" data-reveal>
+          <svg class="roof-svg" viewBox="0 0 1000 150" aria-hidden="true">
+            <path class="roof-line" d="M 24 138 L 500 22 L 976 138" pathLength="1"/>
+            <circle class="roof-dot" cx="500" cy="22" r="9"/>
+          </svg>
+          <div class="roof-track" aria-hidden="true">
+            <i class="roof-fill"></i>
+            <span class="roof-marker"><svg viewBox="0 0 40 24"><path d="M3 21 20 4l17 17"/></svg></span>
+          </div>
+          <ol class="roof-list">
+            {{#each director.steps}}
+            <li class="roof-step">
+              <span class="roof-num serif" aria-hidden="true">{{@num}}</span>
               <h3>{{this.title}}</h3>
               <p>{{this.text}}</p>
-            </div>
-          </li>
-          {{/each}}
-        </ol>
+            </li>
+            {{/each}}
+          </ol>
+        </div>
       </div>
     </section>
