@@ -142,6 +142,9 @@
       // El vídeo de la promoció es reprodueix en bucle; si el navegador n'impedeix l'autoreproducció, es queda el cartell (foto)
       const vid = $('.promo-video', promo);
       if (vid) {
+        // Al mòbil (o amb estalvi de dades) es carrega la versió lleugera del vídeo
+        const lite = matchMedia('(max-width: 760px)').matches || (navigator.connection && navigator.connection.saveData);
+        if (lite && vid.dataset.mobile) { vid.src = vid.dataset.mobile; vid.load(); }
         if (reduceMotion) vid.removeAttribute('autoplay'); else { const pl = vid.play(); if (pl && pl.catch) pl.catch(() => {}); }
         // Lleuger paral·laxi en baixar
         if (!reduceMotion) {
