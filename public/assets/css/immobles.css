@@ -761,3 +761,8 @@ main#main > .hero:first-child { padding-top: 28px; }
 @media (prefers-reduced-motion: reduce) {
   .is-home .promo-badge, .is-home .promo-kicker, .is-home .promo-row, .is-home .promo-title .pt-1, .is-home .promo-title .pt-2, .promo-scroll i { animation: none; }
 }
+
+/* Portada: logotip original (en color) i botons blaus també sobre el vídeo */
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .brand-logo { filter: drop-shadow(0 0 14px rgb(255 255 255 / .6)) drop-shadow(0 0 4px rgb(255 255 255 / .5)); }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .pill { background: var(--navy); border: 0; backdrop-filter: none; }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .pill:hover { background: var(--orange); }
