@@ -5,15 +5,19 @@
   "ca": {
     "badge": "Novetat",
     "kicker": "Al centre de Manresa",
-    "title": "Promoció d'obra nova",
+    "title": "Promoció",
     "cta": "Descobreix-la",
-    "alt": "Promoció d'obra nova al centre de Manresa"
+    "alt": "Promoció d'obra nova al centre de Manresa",
+    "titleEm": "d'obra nova",
+    "scroll": "Descobreix"
   },
   "es": {
     "badge": "Novedad",
     "kicker": "En el centro de Manresa",
-    "title": "Promoción de obra nueva",
+    "title": "Promoción",
     "cta": "Descúbrela",
-    "alt": "Promoción de obra nueva en el centro de Manresa"
+    "alt": "Promoción de obra nueva en el centro de Manresa",
+    "titleEm": "de obra nueva",
+    "scroll": "Descubre"
   }
 }

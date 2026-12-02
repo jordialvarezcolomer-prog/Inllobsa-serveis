@@ -8,7 +8,7 @@
           </video>
         </div>
         <span class="promo-shade" aria-hidden="true"></span>
-        <a class="promo-stretch" href="{{promo.href}}" aria-label="{{promo.title}} · {{promo.cta}}"></a>
+        <a class="promo-stretch" href="{{promo.href}}" aria-label="{{promo.title}} {{promo.titleEm}} · {{promo.cta}}"></a>
 
         <div class="promo-content container container--wide">
           <div class="promo-top">
@@ -16,16 +16,17 @@
             <p class="promo-kicker">{{promo.kicker}}</p>
           </div>
           <div class="promo-bottom">
-            <h2 class="promo-title serif">{{promo.title}}</h2>
+            <h2 class="promo-title serif"><span class="pt-1">{{promo.title}}</span> <em class="pt-2">{{promo.titleEm}}</em></h2>
             <div class="promo-row">
               <div class="promo-price-block">
                 <span class="promo-price-label" data-promo-label></span>
                 <span class="promo-price serif" data-promo-price></span>
               </div>
-              <a class="promo-cta" href="{{promo.href}}">{{promo.cta}}<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+              <a class="promo-cta" href="{{promo.href}}">{{promo.cta}}<span class="promo-cta-dot" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
             </div>
           </div>
         </div>
+        <a class="promo-scroll" href="#destacats" aria-label="{{promo.scroll}}"><span>{{promo.scroll}}</span><i aria-hidden="true"></i></a>
       </div>
     </section>
 

@@ -725,3 +725,39 @@ main#main > .hero:first-child { padding-top: 28px; }
 .is-home .promo-price-block { justify-items: start; }
 .is-home .promo-kicker, .is-home .promo-badge { text-shadow: 0 1px 12px rgb(15 24 39 / .55); color: #fff; }
 @media (max-width: 760px) { .is-home .promo-cta { width: calc(100% - 76px); } }
+
+/* ===== Portada: tipografia més elegant i entrada cinematogràfica ================================================= */
+.is-home .promo-badge { padding: 0; background: none; border: 0; backdrop-filter: none; font-size: .75rem; letter-spacing: .28em; gap: 14px; }
+.is-home .promo-badge span { order: 2; width: 44px; height: 1px; border-radius: 0; background: var(--orange); box-shadow: none; animation: none; }
+.is-home .promo-kicker { font-family: var(--font-serif); font-style: italic; font-weight: 500; font-size: clamp(1.25rem, 2vw, 1.75rem); letter-spacing: .01em; text-transform: none; color: #fff; }
+.is-home .promo-title { display: grid; gap: 0; font-weight: 300; letter-spacing: -.025em; line-height: .88; max-width: none; font-size: clamp(3.5rem, 10.5vw, 9.5rem); }
+.is-home .promo-title .pt-1 { font-weight: 300; text-transform: uppercase; letter-spacing: .02em; font-size: .62em; line-height: 1; opacity: .96; }
+.is-home .promo-title .pt-2 { font-style: italic; font-weight: 500; padding-bottom: .08em; width: fit-content; background: linear-gradient(var(--orange), var(--orange)) no-repeat 0 96% / 100% 3px; }
+.is-home .promo-price-label { letter-spacing: .3em; font-size: .6875rem; }
+.is-home .promo-price-block .promo-price { font-size: clamp(2.25rem, 4vw, 3.5rem); font-weight: 300; letter-spacing: -.01em; }
+.is-home .promo-price-block .promo-price small { font-size: .45em; }
+.is-home .promo-row { align-items: flex-end; border-top-color: rgb(255 255 255 / .22); }
+.is-home .promo-cta { gap: 16px; padding: 0 8px 0 30px; min-height: 60px; }
+.is-home .promo-cta-dot { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--navy); color: #fff; transition: background-color .3s, transform .4s; }
+.is-home .promo-cta .icon { width: 18px; height: 18px; transition: transform .3s; }
+.is-home .promo-cta:hover .promo-cta-dot, .is-home .promo-banner:hover .promo-cta-dot { background: #fff; color: var(--orange); transform: rotate(-45deg); }
+.is-home .promo-banner:hover .promo-cta .icon { transform: none; }
+/* Indicador de scroll */
+.promo-scroll { position: absolute; z-index: 3; left: 50%; bottom: 26px; display: grid; justify-items: center; gap: 8px; transform: translateX(-50%); color: #fff; text-decoration: none; font-size: .6875rem; font-weight: 800; letter-spacing: .28em; text-transform: uppercase; }
+.promo-scroll i { width: 1px; height: 38px; background: linear-gradient(#fff, transparent); transform-origin: top; animation: scroll-line 2.2s ease-in-out infinite; }
+@keyframes scroll-line { 0% { transform: scaleY(0); opacity: 0; } 35% { opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+/* Entrada: el títol puja amb cortina, línia a línia */
+.is-home .promo-badge, .is-home .promo-kicker, .is-home .promo-row { animation: promo-rise 1s cubic-bezier(.2, .7, .2, 1) both; }
+.is-home .promo-title { animation: none; }
+.is-home .promo-title .pt-1, .is-home .promo-title .pt-2 { animation: title-reveal 1.1s cubic-bezier(.2, .7, .2, 1) both; }
+.is-home .promo-title .pt-1 { animation-delay: .35s; } .is-home .promo-title .pt-2 { animation-delay: .55s; }
+.is-home .promo-badge { animation-delay: .1s; } .is-home .promo-kicker { animation-delay: .22s; } .is-home .promo-row { animation-delay: .85s; }
+@keyframes title-reveal { from { opacity: 0; transform: translateY(.5em); clip-path: inset(0 0 100% 0); } to { opacity: 1; transform: none; clip-path: inset(-10% 0 -10% 0); } }
+@media (max-width: 760px) {
+  .is-home .promo-title { font-size: clamp(3rem, 15vw, 4.5rem); }
+  .promo-scroll { display: none; }
+  .is-home .promo-cta { padding-left: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .is-home .promo-badge, .is-home .promo-kicker, .is-home .promo-row, .is-home .promo-title .pt-1, .is-home .promo-title .pt-2, .promo-scroll i { animation: none; }
+}
