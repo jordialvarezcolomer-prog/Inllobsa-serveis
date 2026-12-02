@@ -2,6 +2,9 @@
   command = "node build.mjs"
   publish = "public"
   functions = "netlify/functions"
+  # Per no gastar crèdits, Netlify només construeix la web quan el missatge de l'últim commit conté [deploy].
+  # (exit 0 = se salta la publicació; exit 1 = es publica). Per tornar a publicar a cada canvi, esborreu aquesta línia.
+  ignore = "git log -1 --pretty=%B | grep -q '\\[deploy\\]' && exit 1 || exit 0"
 
 [functions]
   node_bundler = "esbuild"
