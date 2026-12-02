@@ -40,7 +40,8 @@
     "housing": "Viviendas",
     "premises": "Locales y naves",
     "menu": "Menú",
-    "menuClose": "Cerrar"
+    "menuClose": "Cerrar",
+    "home": "Inicio"
   },
   "langSwitch": {
     "current": "ES",

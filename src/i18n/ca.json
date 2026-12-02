@@ -40,7 +40,8 @@
     "housing": "Habitatges",
     "premises": "Locals i naus",
     "menu": "Menú",
-    "menuClose": "Tancar"
+    "menuClose": "Tancar",
+    "home": "Inici"
   },
   "langSwitch": {
     "current": "CA",
