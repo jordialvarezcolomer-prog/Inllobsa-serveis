@@ -1,7 +1,13 @@
     <!-- SERVEIS · PORTADA: frase gran, carta de la directora i passos numerats -->
     <section class="section dir-hero" aria-labelledby="dir-title">
-      <span class="dir-giant" aria-hidden="true" data-parallax>50</span>
       <div class="container dir-hero-inner">
+        <div class="dir-roof" data-reveal aria-hidden="true">
+          <svg viewBox="0 0 1000 190">
+            <path class="dir-roof-line" d="M 30 176 L 500 26 L 970 176" pathLength="1"/>
+            <path class="dir-roof-shine" d="M 30 176 L 500 26 L 970 176" pathLength="1"/>
+            <circle class="dir-roof-dot" cx="500" cy="26" r="11"/>
+          </svg>
+        </div>
         <p class="eyebrow eyebrow--light" data-reveal>{{director.eyebrow}}</p>
         <h1 class="serif dir-title" id="dir-title" data-reveal>{{director.title}} <em>{{director.titleEm}}</em></h1>
       </div>
@@ -41,10 +47,6 @@
           <h2 class="section-title" id="steps-title">{{director.stepsTitle}}</h2>
         </div>
         <div class="roof-steps" data-reveal>
-          <svg class="roof-svg" viewBox="0 0 1000 150" aria-hidden="true">
-            <path class="roof-line" d="M 24 138 L 500 22 L 976 138" pathLength="1"/>
-            <circle class="roof-dot" cx="500" cy="22" r="9"/>
-          </svg>
           <div class="roof-track" aria-hidden="true">
             <i class="roof-fill"></i>
             <span class="roof-marker"><svg viewBox="0 0 40 24"><path d="M3 21 20 4l17 17"/></svg></span>

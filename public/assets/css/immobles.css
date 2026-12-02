@@ -980,3 +980,22 @@ body.is-leaving main#main, body.is-leaving .site-footer { opacity: 0; transform:
   .roof-fill { width: 100%; animation: none !important; } .roof-marker { display: none; }
   .roof-step { opacity: 1; transform: none; animation: none !important; }
 }
+
+/* ===== Serveis · portada: la teulada taronja del logotip es dibuixa sobre el títol ================================ */
+.dir-roof { width: min(100%, 780px); margin: 0 auto clamp(-12px, -1vw, 0px); }
+.dir-roof svg { display: block; width: 100%; height: auto; overflow: visible; }
+.dir-roof-line { fill: none; stroke: var(--orange); stroke-width: 15; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; filter: drop-shadow(0 8px 18px rgb(201 72 47 / .45)); }
+.dir-roof-shine { fill: none; stroke: #ffd9cf; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: .12 1; stroke-dashoffset: .12; opacity: 0; }
+.dir-roof-dot { fill: var(--orange); opacity: 0; transform-origin: 500px 26px; }
+.js .dir-roof.is-visible .dir-roof-line, .no-js .dir-roof-line { animation: roof-draw 1.6s cubic-bezier(.6, 0, .2, 1) .3s forwards; }
+.js .dir-roof.is-visible .dir-roof-dot { animation: roof-pop .7s cubic-bezier(.3, 1.6, .5, 1) 1.7s forwards, roof-glow 2.6s ease-in-out 2.6s infinite; }
+.js .dir-roof.is-visible .dir-roof-shine { animation: roof-shine 3.4s ease-in-out 2.4s infinite; }
+@keyframes roof-glow { 0%, 100% { filter: drop-shadow(0 0 0 rgb(201 72 47 / 0)); } 50% { filter: drop-shadow(0 0 14px rgb(255 140 110 / .95)); } }
+@keyframes roof-shine { 0% { stroke-dashoffset: .12; opacity: 0; } 15% { opacity: .9; } 85% { opacity: .9; } 100% { stroke-dashoffset: -1; opacity: 0; } }
+/* El títol entra just després que la teulada es tanqui */
+.dir-hero .eyebrow, .dir-hero .dir-title { transition-delay: 1.1s; }
+.dir-giant { display: none; }
+.roof-steps .roof-track { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .dir-roof-line { stroke-dashoffset: 0; animation: none !important; } .dir-roof-dot { opacity: 1; animation: none !important; } .dir-roof-shine { display: none; }
+}
