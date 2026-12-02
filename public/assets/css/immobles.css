@@ -792,3 +792,14 @@ main#main > .hero:first-child { padding-top: 28px; }
     linear-gradient(90deg, rgb(15 24 39 / .68) 0%, rgb(15 24 39 / .42) 38%, rgb(15 24 39 / .08) 68%, rgb(15 24 39 / 0) 100%),
     linear-gradient(0deg, rgb(15 24 39 / .85) 0%, rgb(15 24 39 / .4) 30%, rgb(15 24 39 / 0) 58%); }
 @media (max-width: 760px) { .is-home .site-header:not(.is-scrolled):not(.menu-open) .brand { padding: 5px 16px; } .is-home .site-header:not(.is-scrolled):not(.menu-open) .brand-logo { height: 42px; } }
+
+/* Portada: logotip sense suport blanc (només un llum suau al voltant), com abans */
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .brand { padding: 0; border-radius: 0; background: none; box-shadow: none; }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .brand-logo { height: 56px; filter: drop-shadow(0 0 16px rgb(255 255 255 / .85)) drop-shadow(0 0 5px rgb(255 255 255 / .8)); }
+.is-home .promo-shade { background:
+    linear-gradient(180deg, rgb(15 24 39 / .1) 0%, rgb(15 24 39 / 0) 24%),
+    linear-gradient(90deg, rgb(15 24 39 / .68) 0%, rgb(15 24 39 / .42) 38%, rgb(15 24 39 / .08) 68%, rgb(15 24 39 / 0) 100%),
+    linear-gradient(0deg, rgb(15 24 39 / .85) 0%, rgb(15 24 39 / .4) 30%, rgb(15 24 39 / 0) 58%); }
+@media (max-width: 760px) { .is-home .site-header:not(.is-scrolled):not(.menu-open) .brand-logo { height: 46px; } }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .pill { border: 1.5px solid rgb(255 255 255 / .7); background: var(--navy); }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .pill:hover { border-color: var(--orange); }
