@@ -9,7 +9,15 @@
     "cta": "Descobreix-la",
     "alt": "Promoció d'obra nova al centre de Manresa",
     "titleEm": "d'obra nova",
-    "scroll": "Descobreix"
+    "scroll": "Descobreix",
+    "ticker": [
+      "Obra nova",
+      "Centre de Manresa",
+      "Alta eficiència energètica",
+      "Terrasses privades",
+      "Acabats d'alta qualitat",
+      "Climatització d'última generació"
+    ]
   },
   "es": {
     "badge": "Novedad",
@@ -18,6 +26,14 @@
     "cta": "Descúbrela",
     "alt": "Promoción de obra nueva en el centro de Manresa",
     "titleEm": "de obra nueva",
-    "scroll": "Descubre"
+    "scroll": "Descubre",
+    "ticker": [
+      "Obra nueva",
+      "Centro de Manresa",
+      "Alta eficiencia energética",
+      "Terrazas privadas",
+      "Acabados de alta calidad",
+      "Climatización de última generación"
+    ]
   }
 }

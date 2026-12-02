@@ -829,3 +829,15 @@ main#main > .hero:first-child { padding-top: 28px; }
   .is-home .promo-cta { width: calc(100% - 76px); max-width: 100%; }
 }
 .is-home .promo-cta { left: auto; right: auto; top: auto; bottom: auto; transform: none; }
+
+/* Portada: cinta amb els punts forts de la promoció, en moviment continu */
+.promo-scroll { display: none; }
+.promo-ticker { position: absolute; z-index: 3; left: 0; right: 0; bottom: 58px; overflow: hidden; border-block: 1px solid rgb(255 255 255 / .2); background: rgb(15 24 39 / .28); backdrop-filter: blur(6px); }
+.promo-ticker-track { display: flex; width: max-content; margin: 0; padding: 0; list-style: none; animation: ticker 48s linear infinite; }
+.promo-ticker-track li { display: inline-flex; align-items: center; gap: 28px; padding: 14px 0 14px 28px; color: #fff; font-size: .75rem; font-weight: 800; letter-spacing: .26em; text-transform: uppercase; white-space: nowrap; }
+.promo-ticker-track li::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--orange); }
+@keyframes ticker { to { transform: translateX(-50%); } }
+.promo-ticker:hover .promo-ticker-track { animation-play-state: paused; }
+.is-home .promo-content { padding-bottom: clamp(150px, 14vw, 190px); will-change: transform, opacity; }
+@media (max-width: 760px) { .promo-ticker { bottom: 44px; } .promo-ticker-track li { padding-block: 11px; font-size: .6875rem; } .is-home .promo-content { padding-bottom: 140px; } }
+@media (prefers-reduced-motion: reduce) { .promo-ticker-track { animation: none; } }

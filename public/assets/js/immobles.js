@@ -136,6 +136,8 @@
       const low = group.length ? Math.min(...group.map((x) => x.preuV)) : 0;
       $('[data-promo-label]', promo).textContent = low ? T.from : (p.sell ? T.detail.salePrice : T.detail.rentPrice);
       $('[data-promo-price]', promo).innerHTML = low ? `${nf.format(low)} €` : price(p, p.sell ? 'comprar' : 'llogar');
+      // El preu «compta» fins al seu valor en obrir la portada
+      if (low) { const pe = $('[data-promo-price]', promo); pe.dataset.n = low; countUp(pe, 1300); }
       // «Descobreix-la» porta a la llista dels pisos d'aquesta promoció
       if (p.promo) $$('a[href]', promo).forEach((a) => { a.href = `${urls.list}?promo=${encodeURIComponent(p.promo)}`; });
 
@@ -149,7 +151,14 @@
         // Lleuger paral·laxi en baixar
         if (!reduceMotion) {
           const wrap = $('[data-promo-slides]', promo);
-          addEventListener('scroll', () => { if (scrollY < 1200) wrap.style.transform = `translateY(${Math.round(scrollY * 0.12)}px)`; }, { passive: true });
+          const content = $('.promo-content', promo);
+          addEventListener('scroll', () => {
+            if (scrollY > 1400) return;
+            wrap.style.transform = `translateY(${Math.round(scrollY * 0.12)}px) scale(${(1 + scrollY * 0.00012).toFixed(4)})`;
+            // El text puja una mica més lent i s'esvaeix mentre la pàgina avança
+            content.style.transform = `translateY(${Math.round(scrollY * 0.22)}px)`;
+            content.style.opacity = Math.max(0, 1 - scrollY / (innerHeight * 0.75)).toFixed(3);
+          }, { passive: true });
         }
       }
     }).catch(() => {});

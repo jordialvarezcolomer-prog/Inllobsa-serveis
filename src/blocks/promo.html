@@ -26,7 +26,12 @@
             </div>
           </div>
         </div>
-        <a class="promo-scroll" href="#destacats" aria-label="{{promo.scroll}}"><span>{{promo.scroll}}</span><i aria-hidden="true"></i></a>
+        <div class="promo-ticker" aria-hidden="true">
+          <ul class="promo-ticker-track">
+            {{#each promo.ticker}}<li>{{this}}</li>{{/each}}
+            {{#each promo.ticker}}<li>{{this}}</li>{{/each}}
+          </ul>
+        </div>
       </div>
     </section>
 
