@@ -147,7 +147,7 @@ for (const [code, dict] of Object.entries(langs)) {
   // Pàgines: cada una combina blocs de src/blocks/ (o un fitxer de src/pages/) dins la mateixa capçalera i peu.
   const pages = [
     { slug: '', blocks: ['promo', 'finder', 'featured', 'about-teaser'] },
-    { slug: 'serveis', blocks: ['valoracio', 'services', 'marketing'] },
+    { slug: 'serveis', blocks: ['director', 'valoracio', 'services', 'marketing'] },
     { slug: 'nosaltres', blocks: ['hero', 'about', 'values', 'team', 'reviews', 'territory', 'solvia'] },
     { slug: 'contacte', blocks: ['contact', 'map'] },
     { slug: 'immobles', file: 'immobles' },

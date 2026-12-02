@@ -291,6 +291,18 @@
   /* Any actual al peu */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
+  /* Paral·laxi suau d'elements decoratius (data-parallax): es mouen més lents que la pàgina */
+  const parallax = $$('[data-parallax]');
+  if (parallax.length && !reduceMotion) {
+    const move = () => parallax.forEach((el) => {
+      const r = el.parentElement.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > innerHeight) return;
+      el.style.translate = `0 ${Math.round(r.top * -0.18)}px`;
+    });
+    addEventListener('scroll', move, { passive: true });
+    move();
+  }
+
   /* Barra de progrés de lectura (fina, taronja) sota la capçalera */
   const bar = document.createElement('div');
   bar.className = 'read-progress';

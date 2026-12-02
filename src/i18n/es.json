@@ -638,5 +638,36 @@
     "open": "Abrir en Google Maps",
     "hint": "Haz clic en el mapa para moverlo y ampliarlo",
     "logoAlt": "Inllobsa Inmobiliaria"
+  },
+  "director": {
+    "eyebrow": "Servicios inmobiliarios",
+    "title": "Cada operación,",
+    "titleEm": "tratada como si fuera la nuestra.",
+    "lead": "Detrás de cada inmueble hay una persona que toma una de las decisiones más importantes de su vida.",
+    "p1": "Hace más de 50 años que acompañamos a familias en Manresa y el Bages. Hemos visto cambiar el mercado muchas veces, pero una cosa no ha cambiado nunca: lo que nos importa es que te sientas acompañado y bien informado en cada paso.",
+    "p2": "Por eso en Inllobsa no nos limitamos a enseñar pisos. Escuchamos, valoramos con honestidad, te explicamos qué ocurre en cada momento y nos implicamos hasta que la firma está sobre la mesa.",
+    "p3": "Si estás pensando en vender, alquilar o comprar, pásate a vernos o escríbenos. La primera conversación no te compromete a nada.",
+    "name": "Sita Salido",
+    "role": "Directora de Inllobsa",
+    "stepsEyebrow": "Cómo trabajamos",
+    "stepsTitle": "Del primer café a la firma",
+    "steps": [
+      {
+        "title": "Valoración gratuita",
+        "text": "Estudiamos tu inmueble y el mercado real de la zona para fijar un precio justo y realista, sin ningún compromiso."
+      },
+      {
+        "title": "Reportaje y preparación",
+        "text": "Fotografías profesionales y, si hace falta, home staging para que el inmueble luzca como se merece."
+      },
+      {
+        "title": "Difusión y visitas",
+        "text": "Lo publicamos en los principales portales y redes, filtramos a los interesados y nos encargamos de todas las visitas."
+      },
+      {
+        "title": "Firma en notaría",
+        "text": "Te acompañamos en la negociación, la documentación, el asesoramiento fiscal y los trámites hasta la firma."
+      }
+    ]
   }
 }

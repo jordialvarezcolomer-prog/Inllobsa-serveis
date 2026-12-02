@@ -1,0 +1,55 @@
+    <!-- SERVEIS · PORTADA: frase gran, carta de la directora i passos numerats -->
+    <section class="section dir-hero" aria-labelledby="dir-title">
+      <span class="dir-giant" aria-hidden="true" data-parallax>50</span>
+      <div class="container dir-hero-inner">
+        <p class="eyebrow eyebrow--light" data-reveal>{{director.eyebrow}}</p>
+        <h1 class="serif dir-title" id="dir-title" data-reveal>{{director.title}} <em>{{director.titleEm}}</em></h1>
+      </div>
+    </section>
+
+    <section class="section dir-letter" aria-labelledby="dir-name">
+      <div class="container dir-letter-grid">
+        <div class="dir-text">
+          <p class="dir-lead serif" data-reveal>{{director.lead}}</p>
+          <div class="dir-cols">
+            <p data-reveal>{{director.p1}}</p>
+            <p data-reveal>{{director.p2}}</p>
+          </div>
+          <p class="dir-ps" data-reveal>{{director.p3}}</p>
+        </div>
+
+        <figure class="dir-portrait" data-reveal>
+          <div class="dir-circle">
+            <svg class="dir-ring" viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="97"/></svg>
+            <picture>
+              <source type="image/webp" srcset="{{base}}assets/img/team/equip-04-480.webp">
+              <img src="{{base}}assets/img/team/equip-04-480.jpg" alt="{{director.name}}, {{director.role}}" width="480" height="640" loading="lazy">
+            </picture>
+          </div>
+          <figcaption>
+            <span class="dir-sign serif" id="dir-name">{{director.name}}</span>
+            <span class="dir-role">{{director.role}}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--tint rounded-top dir-steps" aria-labelledby="steps-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow">{{director.stepsEyebrow}}</p>
+          <h2 class="section-title" id="steps-title">{{director.stepsTitle}}</h2>
+        </div>
+        <ol class="dir-step-list">
+          {{#each director.steps}}
+          <li class="dir-step" data-reveal>
+            <span class="dir-step-num serif" aria-hidden="true">{{@num}}<i>.</i></span>
+            <div>
+              <h3>{{this.title}}</h3>
+              <p>{{this.text}}</p>
+            </div>
+          </li>
+          {{/each}}
+        </ol>
+      </div>
+    </section>

@@ -638,5 +638,36 @@
     "open": "Obre a Google Maps",
     "hint": "Fes clic al mapa per moure'l i ampliar-lo",
     "logoAlt": "Inllobsa Immobiliària"
+  },
+  "director": {
+    "eyebrow": "Serveis immobiliaris",
+    "title": "Cada operació,",
+    "titleEm": "tractada com si fos la nostra.",
+    "lead": "Darrere de cada immoble hi ha una persona que pren una de les decisions més importants de la seva vida.",
+    "p1": "Fa més de 50 anys que acompanyem famílies a Manresa i al Bages. Hem vist canviar el mercat moltes vegades, però una cosa no ha canviat mai: el que ens importa és que et sentis acompanyat i ben informat en cada pas.",
+    "p2": "Per això a Inllobsa no ens limitem a ensenyar pisos. Escoltem, valorem amb honestedat, t'expliquem què passa en cada moment i ens hi impliquem fins que la signatura és sobre la taula.",
+    "p3": "Si estàs pensant en vendre, llogar o comprar, passa a veure'ns o escriu-nos. La primera conversa no et compromet a res.",
+    "name": "Sita Salido",
+    "role": "Directora d'Inllobsa",
+    "stepsEyebrow": "Com treballem",
+    "stepsTitle": "Del primer cafè a la signatura",
+    "steps": [
+      {
+        "title": "Valoració gratuïta",
+        "text": "Estudiem el teu immoble i el mercat real de la zona per fixar un preu just i realista, sense cap compromís."
+      },
+      {
+        "title": "Reportatge i preparació",
+        "text": "Fotografies professionals i, si cal, home staging perquè l'immoble llueixi com es mereix."
+      },
+      {
+        "title": "Difusió i visites",
+        "text": "El publiquem als principals portals i xarxes, filtrem els interessats i ens encarreguem de totes les visites."
+      },
+      {
+        "title": "Signatura a notaria",
+        "text": "T'acompanyem en la negociació, la documentació, l'assessorament fiscal i els tràmits fins a la signatura."
+      }
+    ]
   }
 }
