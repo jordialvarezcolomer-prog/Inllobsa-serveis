@@ -679,3 +679,49 @@ main#main > .hero:first-child { padding-top: 28px; }
 
 /* --- Promoció: el vídeo de l'edifici com a fons en moviment ----------------------------------------------------------- */
 .promo-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: var(--navy-900); }
+
+/* ===== Portada: vídeo a pantalla completa amb la capçalera transparent a sobre ===================================== */
+.is-home .promo { background: #0f1827; padding: 0; }
+.is-home .promo-banner {
+  min-height: max(620px, 100svh); border-radius: 0; display: flex; align-items: stretch; background: #0f1827;
+}
+.is-home .promo-slides { inset: 0; }
+.is-home .promo-shade {
+  background:
+    linear-gradient(180deg, rgb(15 24 39 / .62) 0%, rgb(15 24 39 / 0) 22%),
+    linear-gradient(0deg, rgb(15 24 39 / .82) 0%, rgb(15 24 39 / .38) 32%, rgb(15 24 39 / 0) 60%);
+}
+.is-home .promo-content {
+  position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 32px; width: 100%; max-width: 1440px; margin-inline: auto; text-align: left;
+  padding: calc(var(--header-h) + clamp(28px, 4vw, 56px)) var(--gutter) clamp(120px, 12vw, 160px);
+}
+.is-home .promo-top { justify-items: start; }
+.is-home .promo-bottom { display: grid; gap: clamp(20px, 3vw, 32px); margin-top: 0; }
+.is-home .promo-title { font-size: clamp(3rem, 8vw, 7rem); line-height: .94; max-width: 13ch; margin: 0; }
+.is-home .promo-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 20px clamp(32px, 5vw, 72px); border-top: 1px solid rgb(255 255 255 / .3); padding-top: clamp(20px, 2.6vw, 30px); }
+.is-home .promo-cta { position: static; transform: none; min-height: 54px; padding: 0 30px; background: #fff; color: var(--navy); }
+.is-home .promo-banner:hover .promo-cta, .is-home .promo-cta:hover { background: var(--orange); color: #fff; }
+.is-home .promo-ui { display: none; }
+/* El cercador entra pujant sobre el vídeo */
+.is-home .promo + .finder { margin-top: -34px; padding-top: 34px; }
+@media (max-width: 760px) {
+  .is-home .promo-banner { min-height: max(600px, 100svh); }
+  .is-home .promo-title { max-width: 10ch; }
+  .is-home .promo-cta { width: 100%; justify-content: center; }
+}
+
+/* Capçalera transparent a la portada: blanca sobre el vídeo i blanca sòlida en baixar o obrir el menú */
+.is-home .site-header { position: fixed; inset: 0 0 auto 0; background: transparent; transition: background-color .35s, box-shadow .35s; }
+.is-home .site-header.is-scrolled, .is-home .site-header.menu-open { background: #fff; box-shadow: 0 8px 28px -18px rgb(27 38 56 / .45); }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .brand-logo { filter: brightness(0) invert(1); }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .pill { background: rgb(255 255 255 / .16); backdrop-filter: blur(10px); border: 1px solid rgb(255 255 255 / .35); }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .pill:hover { background: var(--orange); border-color: var(--orange); }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .menu-text { color: #fff; }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .menu-lines::before { background: #fff; }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .lang-switch { border-color: rgb(255 255 255 / .45); }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .lang-other { color: #fff; }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .lang-other:hover { background: rgb(255 255 255 / .18); color: #fff; }
+.is-home .site-header .brand-logo { transition: filter .3s; }
+.is-home .promo-price-block { justify-items: start; }
+.is-home .promo-kicker, .is-home .promo-badge { text-shadow: 0 1px 12px rgb(15 24 39 / .55); color: #fff; }
+@media (max-width: 760px) { .is-home .promo-cta { width: calc(100% - 76px); } }

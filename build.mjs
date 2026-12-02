@@ -146,7 +146,7 @@ for (const [code, dict] of Object.entries(langs)) {
 
   // Pàgines: cada una combina blocs de src/blocks/ (o un fitxer de src/pages/) dins la mateixa capçalera i peu.
   const pages = [
-    { slug: '', blocks: ['finder', 'promo', 'featured', 'about-teaser'] },
+    { slug: '', blocks: ['promo', 'finder', 'featured', 'about-teaser'] },
     { slug: 'serveis', blocks: ['valoracio', 'services', 'marketing'] },
     { slug: 'nosaltres', blocks: ['hero', 'about', 'values', 'team', 'reviews', 'territory', 'solvia'] },
     { slug: 'contacte', blocks: ['contact', 'map'] },
@@ -164,6 +164,7 @@ for (const [code, dict] of Object.entries(langs)) {
       otherHref: home ? (isDefault ? '/es/' : '/') : `${isDefault ? '/es' : ''}/${pg.slug}/`,
       meta: home ? dict.meta : { ...dict.meta, ...(dict.pages?.[pg.slug] || {}), ...(pg.slug.startsWith('immobl') ? { title: dict.props.metaTitle, description: dict.props.metaDescription } : {}) },
       pageTitle: dict.props.pageTitle,
+      bodyClass: home ? 'is-home' : '',
     };
     const main = pg.file
       ? render(read(`src/pages/${pg.file}.html`), [pageCtx])

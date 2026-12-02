@@ -60,7 +60,7 @@
   }
   </script>
 </head>
-<body>
+<body class="is-home">
   <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3M17 6l3 3M14.5 8.5 17 11"/></symbol>
@@ -143,6 +143,39 @@
   </header>
 
   <main id="main">
+    
+    <!-- PROMOCIÓ: vídeo a pantalla completa darrere de la capçalera transparent (configurable a src/promo.json; s'amaga sola si l'immoble surt d'Inmovilla) -->
+    <section class="promo" aria-label="Al centre de Manresa" data-promo data-ref="5028">
+      <div class="promo-banner">
+        <div class="promo-slides" data-promo-slides>
+          <video class="promo-video" autoplay muted loop playsinline preload="auto" poster="assets/video/promo-poster.jpg" aria-hidden="true">
+            <source src="assets/video/promo.mp4" type="video/mp4">
+          </video>
+        </div>
+        <span class="promo-shade" aria-hidden="true"></span>
+        <a class="promo-stretch" href="/immoble/?ref=5028" aria-label="Promoció d&#39;obra nova · Descobreix-la"></a>
+
+        <div class="promo-content container container--wide">
+          <div class="promo-top">
+            <p class="promo-badge"><span aria-hidden="true"></span>Novetat</p>
+            <p class="promo-kicker">Al centre de Manresa</p>
+          </div>
+          <div class="promo-bottom">
+            <h2 class="promo-title serif">Promoció d&#39;obra nova</h2>
+            <div class="promo-row">
+              <div class="promo-price-block">
+                <span class="promo-price-label" data-promo-label></span>
+                <span class="promo-price serif" data-promo-price></span>
+              </div>
+              <a class="promo-cta" href="/immoble/?ref=5028">Descobreix-la<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    
+
     <!-- CERCADOR -->
     <section class="finder" aria-label="Cercar">
       <div class="container container--wide">
@@ -176,43 +209,6 @@
         </form>
       </div>
     </section>
-
-    
-    <!-- PROMOCIÓ (banner principal a pantalla completa; configurable a src/promo.json; s'amaga sola si l'immoble surt d'Inmovilla) -->
-    <section class="promo" aria-label="Al centre de Manresa" data-promo data-ref="5028">
-      <div class="container container--wide">
-      <div class="promo-banner">
-        <div class="promo-slides" data-promo-slides>
-          <video class="promo-video" autoplay muted loop playsinline preload="auto" poster="assets/video/promo-poster.jpg" aria-hidden="true">
-            <source src="assets/video/promo.mp4" type="video/mp4">
-          </video>
-        </div>
-        <span class="promo-shade" aria-hidden="true"></span>
-        <a class="promo-stretch" href="/immoble/?ref=5028" aria-label="Promoció d&#39;obra nova · Descobreix-la"></a>
-
-        <div class="promo-content">
-          <div class="promo-top">
-            <p class="promo-badge"><span aria-hidden="true"></span>Novetat</p>
-            <p class="promo-kicker">Al centre de Manresa</p>
-          </div>
-          <div class="promo-bottom">
-            <h2 class="promo-title serif">Promoció d&#39;obra nova</h2>
-            <div class="promo-row">
-              <div class="promo-price-block">
-                <span class="promo-price-label" data-promo-label></span>
-                <span class="promo-price serif" data-promo-price></span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <a class="promo-cta" href="/immoble/?ref=5028">Descobreix-la<svg class="icon" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-
-      </div>
-      </div>
-    </section>
-
-    
 
     <!-- DESTACATS -->
     <section class="section featured" id="destacats" aria-labelledby="featured-title">
