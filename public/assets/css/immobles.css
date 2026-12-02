@@ -766,3 +766,29 @@ main#main > .hero:first-child { padding-top: 28px; }
 .is-home .site-header:not(.is-scrolled):not(.menu-open) .brand-logo { filter: drop-shadow(0 0 14px rgb(255 255 255 / .6)) drop-shadow(0 0 4px rgb(255 255 255 / .5)); }
 .is-home .site-header:not(.is-scrolled):not(.menu-open) .pill { background: var(--navy); border: 0; backdrop-filter: none; }
 .is-home .site-header:not(.is-scrolled):not(.menu-open) .pill:hover { background: var(--orange); }
+
+/* Portada: llegibilitat del text sobre el vídeo (núvols clars) */
+.is-home .promo-shade {
+  background:
+    linear-gradient(180deg, rgb(15 24 39 / .7) 0%, rgb(15 24 39 / .18) 20%, rgb(15 24 39 / 0) 32%),
+    linear-gradient(90deg, rgb(15 24 39 / .68) 0%, rgb(15 24 39 / .42) 38%, rgb(15 24 39 / .08) 68%, rgb(15 24 39 / 0) 100%),
+    linear-gradient(0deg, rgb(15 24 39 / .85) 0%, rgb(15 24 39 / .4) 30%, rgb(15 24 39 / 0) 58%);
+}
+.is-home .promo-title { text-shadow: 0 2px 30px rgb(15 24 39 / .45); }
+.is-home .promo-title .pt-1 { font-weight: 500; opacity: 1; }
+.is-home .promo-title .pt-2 { font-weight: 600; }
+.is-home .promo-badge { font-weight: 800; }
+.is-home .promo-kicker { font-weight: 600; text-shadow: 0 1px 16px rgb(15 24 39 / .7); }
+.is-home .promo-price-label { font-weight: 800; color: #fff; }
+.is-home .promo-price-block .promo-price { font-weight: 400; text-shadow: 0 2px 20px rgb(15 24 39 / .5); }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .menu-text { text-shadow: 0 1px 10px rgb(15 24 39 / .6); }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .lang-switch { background: rgb(15 24 39 / .35); backdrop-filter: blur(6px); }
+
+/* Portada: el logotip va sobre un suport blanc (es llegeix amb qualsevol fotograma del vídeo) */
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .brand { padding: 6px 22px; border-radius: 999px; background: rgb(255 255 255 / .94); box-shadow: 0 10px 30px -12px rgb(15 24 39 / .6); }
+.is-home .site-header:not(.is-scrolled):not(.menu-open) .brand-logo { filter: none; height: 50px; }
+.is-home .promo-shade { background:
+    linear-gradient(180deg, rgb(15 24 39 / .4) 0%, rgb(15 24 39 / .1) 20%, rgb(15 24 39 / 0) 32%),
+    linear-gradient(90deg, rgb(15 24 39 / .68) 0%, rgb(15 24 39 / .42) 38%, rgb(15 24 39 / .08) 68%, rgb(15 24 39 / 0) 100%),
+    linear-gradient(0deg, rgb(15 24 39 / .85) 0%, rgb(15 24 39 / .4) 30%, rgb(15 24 39 / 0) 58%); }
+@media (max-width: 760px) { .is-home .site-header:not(.is-scrolled):not(.menu-open) .brand { padding: 5px 16px; } .is-home .site-header:not(.is-scrolled):not(.menu-open) .brand-logo { height: 42px; } }
