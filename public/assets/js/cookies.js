@@ -10,8 +10,9 @@
   const panel = $('[data-cookie-panel]');
   const prefsBtn = $('[data-cookie-prefs]');
 
-  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
-  const write = (v) => { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch { /* sense emmagatzematge: s'ignora */ } };
+  // L'elecció només es recorda durant la visita (sessionStorage): el bàner torna a sortir cada vegada que s'obre la web
+  const read = () => { try { return JSON.parse(sessionStorage.getItem(KEY)); } catch { return null; } };
+  const write = (v) => { try { sessionStorage.setItem(KEY, JSON.stringify(v)); } catch { /* sense emmagatzematge: s'ignora */ } };
 
   const apply = (c) => {
     window.ilConsent = { necessary: true, analytics: !!c.analytics, marketing: !!c.marketing };

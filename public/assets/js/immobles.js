@@ -116,7 +116,7 @@
   /* ---- Cercador de la portada ------------------------------------------------ */
   const finder = $('[data-finder]');
   if (finder) {
-    setupToggle($('[data-op-toggle]', finder));
+    setupToggle($('[data-op-toggle]', finder), (op) => document.dispatchEvent(new CustomEvent('il:op', { detail: op })));
     load().then((items) => fillCities($('[data-city-select]', finder), items)).catch(() => {});
     finder.addEventListener('submit', () => {
       // No s'envien camps buits perquè la URL quedi neta
@@ -169,21 +169,43 @@
   if (featured) {
     const track = $('[data-track]', featured);
     load().then((items) => {
-      const pool = items.filter((p) => p.fotos.length >= 1 && (p.preuV || p.preuA));
-      const picked = [...pool].sort((a, b) => (b.destacat - a.destacat) || String(b.data).localeCompare(String(a.data))).slice(0, 9);
-      track.innerHTML = picked.map((p) => card(p, p.sell ? 'comprar' : 'llogar')).join('');
-      // Les targetes entren (cortina a la foto, text que puja, preu que compta) quan el carrusel és a la pantalla
-      const enter = () => [...track.children].forEach((el, i) => {
-        const n = Math.min(i, 5);
-        el.style.setProperty('--i', n);
-        el.classList.add('is-new');
-        const pr = el.querySelector('.prop-price');
-        if (pr) countUp(pr, n * 90 + 620);
-      });
+      // Els destacats segueixen l'interruptor Comprar / Llogar del cercador
+      let op = 'comprar';
+      const pickFor = (o) => items
+        .filter((p) => p.fotos.length >= 1 && (o === 'llogar' ? p.rent && p.preuA : p.sell && p.preuV))
+        .sort((a, b) => (b.destacat - a.destacat) || String(b.data).localeCompare(String(a.data)))
+        .slice(0, 9);
+      // Les targetes queden amagades fins que el carrusel és a la pantalla; llavors entren (cortina a la foto,
+      // text que puja, preu que compta). Així mai es veuen abans de la seva animació.
+      let seen = false;
+      const enter = () => {
+        track.classList.add('is-entered');
+        [...track.children].forEach((el, i) => {
+          const n = Math.min(i, 5);
+          el.style.setProperty('--i', n);
+          el.classList.add('is-new');
+          const pr = el.querySelector('.prop-price');
+          if (pr) countUp(pr, n * 90 + 620);
+        });
+      };
+      const fill = (o) => {
+        track.classList.remove('is-entered');
+        track.innerHTML = pickFor(o).map((p) => card(p, o)).join('') || `<li class="carousel-msg">${esc(T.none)}</li>`;
+        track.scrollLeft = 0;
+        if (seen) requestAnimationFrame(() => requestAnimationFrame(enter));
+        update();
+      };
+      track.classList.add('is-armed');
       if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); enter(); } }, { threshold: 0.25 });
+        const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); seen = true; enter(); } }, { rootMargin: '0px 0px -18% 0px', threshold: 0.15 });
         io.observe(track);
-      } else enter();
+      } else { seen = true; }
+      document.addEventListener('il:op', (e) => {
+        if (e.detail === op) return;
+        op = e.detail;
+        track.classList.add('is-swapping');
+        setTimeout(() => { fill(op); track.classList.remove('is-swapping'); }, 220);
+      });
       const step = () => (track.firstElementChild ? track.firstElementChild.getBoundingClientRect().width + 17 : 360);
       const update = () => {
         $('[data-prev]', featured).disabled = track.scrollLeft < 4;
@@ -193,7 +215,7 @@
       $('[data-next]', featured).addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));
       track.addEventListener('scroll', update, { passive: true });
       addEventListener('resize', update);
-      update();
+      fill(op);
     }).catch(() => { track.innerHTML = `<li class="carousel-msg">${esc(T.error)}</li>`; });
   }
 
@@ -368,9 +390,9 @@
             <div class="detail-contact">
               <h2 class="serif">${esc(T.detail.contactTitle)}</h2>
               <p>${esc(T.detail.contactText)}</p>
-              <a class="btn btn-wa btn-block" href="${wa}" target="_blank" rel="noopener">${esc(T.detail.whatsapp)}</a>
-              <a class="btn btn-primary btn-block" href="tel:${esc(site.phoneHref)}">${esc(T.detail.call)} · ${esc(site.phone)}</a>
-              <a class="text-link" href="${mail}">${esc(T.detail.email)}</a>
+              <a class="btn btn-wa btn-block" href="${wa}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>${esc(T.detail.whatsapp)}</a>
+              <a class="btn btn-primary btn-block" href="tel:${esc(site.phoneHref)}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>${esc(T.detail.call)} · ${esc(site.phone)}</a>
+              <a class="btn btn-outline btn-block" href="${mail}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>${esc(T.detail.email)}</a>
             </div>
           </aside>
         </div>
@@ -398,6 +420,38 @@
       thumbs.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.i))));
       if (p.fotos.length < 2) $$('.carousel-arrow, .gallery-thumbs', body).forEach((el) => { el.hidden = true; });
       go(0);
+
+      // Passar fotos amb el dit o el ratolí (arrossegar), amb el gest horitzontal del trackpad i amb les fletxes del teclat
+      const stage = $('.gallery-main', body);
+      let x0 = null; let y0 = 0; let dragged = false;
+      stage.addEventListener('pointerdown', (e) => { if (e.target.closest('button')) return; x0 = e.clientX; y0 = e.clientY; dragged = false; });
+      stage.addEventListener('pointermove', (e) => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0;
+        if (Math.abs(dx) > 8 && Math.abs(dx) > Math.abs(e.clientY - y0)) { dragged = true; main.style.transform = `translateX(${dx * 0.35}px)`; }
+      });
+      const end = (e) => {
+        if (x0 === null) return;
+        const dx = e.clientX - x0;
+        x0 = null; main.style.transform = '';
+        if (dragged && Math.abs(dx) > 40) go(i + (dx < 0 ? 1 : -1));
+      };
+      stage.addEventListener('pointerup', end);
+      stage.addEventListener('pointercancel', () => { x0 = null; main.style.transform = ''; });
+      stage.addEventListener('pointerleave', (e) => { if (x0 !== null) end(e); });
+      stage.addEventListener('dragstart', (e) => e.preventDefault());
+      let wheelLock = false;
+      stage.addEventListener('wheel', (e) => {
+        if (Math.abs(e.deltaX) < 24 || Math.abs(e.deltaX) < Math.abs(e.deltaY)) return;
+        e.preventDefault();
+        if (wheelLock) return;
+        wheelLock = true; setTimeout(() => { wheelLock = false; }, 450);
+        go(i + (e.deltaX > 0 ? 1 : -1));
+      }, { passive: false });
+      addEventListener('keydown', (e) => {
+        if (e.target.closest && e.target.closest('input, select, textarea')) return;
+        if (e.key === 'ArrowRight') go(i + 1); else if (e.key === 'ArrowLeft') go(i - 1);
+      });
     }).catch(() => { body.innerHTML = `<p class="results-count serif">${esc(T.error)}</p>`; });
   }
 })();

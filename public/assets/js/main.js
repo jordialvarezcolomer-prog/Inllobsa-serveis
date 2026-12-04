@@ -291,6 +291,47 @@
   /* Any actual al peu */
   $$('[data-year]').forEach((el) => { el.textContent = new Date().getFullYear(); });
 
+  /* Passos de Serveis: la teulada taronja recorre els quatre passos segons el scroll (i torna enrere en pujar);
+     en arribar al final cau sobre el pas 04 i construeix una casa. Tot depèn només de la posició de scroll. */
+  const roofScroller = $('[data-roof-scroller]');
+  if (roofScroller) {
+    const roof = $('[data-roof]', roofScroller);
+    const steps = $$('.roof-step', roof);
+    const marker = $('.roof-marker', roof);
+    const fill = $('.roof-fill', roof);
+    const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const easeOutBack = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
+    const WALL = 52;   // alçada de les parets de la casa (px)
+    const render = () => {
+      const wide = matchMedia('(min-width: 901px)').matches;
+      if (!wide || reduceMotion) {
+        // Sense fixar: cada pas apareix en arribar a la pantalla (i es treu en tornar a pujar); res d'animació amb «reduir moviment»
+        steps.forEach((el) => el.classList.toggle('is-on', reduceMotion || el.getBoundingClientRect().top < innerHeight * 0.88));
+        return;
+      }
+      const sr = roofScroller.getBoundingClientRect();
+      const pin = parseFloat(getComputedStyle(roof).top) || 0;
+      const run = (sr.height - roof.offsetHeight) * 0.96;
+      const p = clamp((pin - sr.top) / Math.max(1, run));
+      const t = clamp(p / 0.5);                 // 0–50 %: la teulada recorre el camí
+      const f = clamp((p - 0.5) / 0.5);         // 50–100 %: la casa es construeix
+      steps.forEach((el, i) => el.classList.toggle('is-on', p > 0.02 && t >= i / 3 - 0.001));
+      fill.style.width = `${(t * 100).toFixed(2)}%`;
+      let ty = 0; let sc = 1;
+      if (f > 0.3 && f <= 0.6) { const u = (f - 0.3) / 0.3; const e = u * u * (3 - 2 * u); ty = 150 * e; sc = 1 + 1.6 * e; }
+      else if (f > 0.6) { const u = (f - 0.6) / 0.4; ty = 150 - (150 - WALL) * easeOutBack(u); sc = 2.6; }
+      const hop = t < 1 && p > 0.02 ? Math.abs(Math.sin(t * Math.PI * 6)) * 7 : 0;   // petits salts mentre avança
+      marker.style.left = `${(t * 100).toFixed(2)}%`;
+      marker.style.transform = `translateY(${(-(ty + hop)).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+      roof.style.setProperty('--w', clamp(f / 0.22).toFixed(3));
+      roof.style.setProperty('--d', clamp((f - 0.2) / 0.16).toFixed(3));
+      roof.classList.toggle('is-built', f > 0.96);
+    };
+    addEventListener('scroll', render, { passive: true });
+    addEventListener('resize', render);
+    render();
+  }
+
   /* Paral·laxi suau d'elements decoratius (data-parallax): es mouen més lents que la pàgina */
   const parallax = $$('[data-parallax]');
   if (parallax.length && !reduceMotion) {
