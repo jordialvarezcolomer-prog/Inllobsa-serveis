@@ -390,9 +390,11 @@
             <div class="detail-contact">
               <h2 class="serif">${esc(T.detail.contactTitle)}</h2>
               <p>${esc(T.detail.contactText)}</p>
-              <a class="btn btn-wa btn-block" href="${wa}" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg>${esc(T.detail.whatsapp)}</a>
-              <a class="btn btn-primary btn-block" href="tel:${esc(site.phoneHref)}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg>${esc(T.detail.call)} · ${esc(site.phone)}</a>
-              <a class="btn btn-outline btn-block" href="${mail}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg>${esc(T.detail.email)}</a>
+              <div class="contact-icons">
+                <a class="icon-btn icon-btn--wa" href="${wa}" target="_blank" rel="noopener" aria-label="${esc(T.detail.whatsapp)}" title="${esc(T.detail.whatsapp)}"><svg class="icon" aria-hidden="true"><use href="#i-whatsapp"/></svg></a>
+                <a class="icon-btn icon-btn--tel" href="tel:${esc(site.phoneHref)}" aria-label="${esc(T.detail.call)} ${esc(site.phone)}" title="${esc(T.detail.call)} ${esc(site.phone)}"><svg class="icon" aria-hidden="true"><use href="#i-phone"/></svg></a>
+                <a class="icon-btn icon-btn--mail" href="${mail}" aria-label="${esc(T.detail.email)}" title="${esc(T.detail.email)}"><svg class="icon" aria-hidden="true"><use href="#i-mail"/></svg></a>
+              </div>
             </div>
           </aside>
         </div>
