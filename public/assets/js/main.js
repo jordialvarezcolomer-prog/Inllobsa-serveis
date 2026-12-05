@@ -92,10 +92,10 @@
     const decimals = Number(el.dataset.decimals || 0);
     if (!target || reduceMotion) return;
     const from = target > 1000 ? target - 60 : 0;   // els anys compten només els últims anys
-    const duration = 1600;
-    const start = performance.now();
+    const duration = Number(el.dataset.countDuration || 1600);
+    const start = performance.now() + Number(el.dataset.countDelay || 0);   // el retard deixa el número a 0 abans d'arrencar
     const step = (now) => {
-      const t = Math.min(1, (now - start) / duration);
+      const t = Math.min(1, Math.max(0, (now - start) / duration));
       const eased = 1 - Math.pow(1 - t, 3);
       el.textContent = format(from + (target - from) * eased, decimals);
       if (t < 1) requestAnimationFrame(step);
@@ -239,6 +239,10 @@
       photo.setAttribute('aria-pressed', String(open));
     };
     photo.addEventListener('click', toggle);
+    // Amb la frase oberta, tocar-la (o tocar la foto un altre cop) torna a mostrar les dades
+    person.addEventListener('click', (e) => {
+      if (person.classList.contains('is-open') && e.target.closest('.person-body')) toggle();
+    });
     photo.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
     });
@@ -331,6 +335,42 @@
     addEventListener('resize', render);
     render();
   }
+
+  /* Cintes en moviment (data-swipe-marquee): avancen soles i es poden passar més ràpid lliscant amb el dit o el ratolí */
+  $$('[data-swipe-marquee]').forEach((box) => {
+    const speed = Number(box.dataset.swipeMarquee) || 50;   // px per segon
+    const half = () => box.scrollWidth / 2;
+    let hold = false; let release; let pos = 0; let last = performance.now(); let ready = false; let onScreen = true;
+    const stop = () => { hold = true; clearTimeout(release); };
+    const go = (ms) => { clearTimeout(release); release = setTimeout(() => { hold = false; pos = box.scrollLeft; }, ms); };
+    box.addEventListener('touchstart', stop, { passive: true });
+    box.addEventListener('touchend', () => go(1500), { passive: true });
+    box.addEventListener('touchcancel', () => go(1500), { passive: true });
+    box.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') stop(); });
+    addEventListener('pointerup', () => { if (hold) go(1200); });
+    box.addEventListener('mouseenter', stop);
+    box.addEventListener('mouseleave', () => go(300));
+    box.addEventListener('wheel', () => { stop(); go(1200); }, { passive: true });
+    box.addEventListener('scroll', () => {
+      const h = half();
+      if (!h) return;
+      if (box.scrollLeft >= h) box.scrollLeft -= h; else if (box.scrollLeft <= 0) box.scrollLeft += h;
+      if (hold) pos = box.scrollLeft;
+    }, { passive: true });
+    if (hasIO) new IntersectionObserver((es) => { onScreen = es.some((e) => e.isIntersecting); }).observe(box);
+    const tick = (now) => {
+      const dt = Math.min(64, now - last); last = now;
+      const h = half();
+      if (h && !ready) { ready = true; pos = h * 0.25; box.scrollLeft = pos; }
+      if (ready && !hold && onScreen && !reduceMotion) {
+        pos += speed * dt / 1000;
+        if (pos >= h) pos -= h;
+        box.scrollLeft = pos;
+      }
+      requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  });
 
   /* Paral·laxi suau d'elements decoratius (data-parallax): es mouen més lents que la pàgina */
   const parallax = $$('[data-parallax]');

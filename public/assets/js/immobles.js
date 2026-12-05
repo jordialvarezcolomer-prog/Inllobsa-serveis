@@ -46,6 +46,26 @@
     el.innerHTML = `0 €${tail}`;
     requestAnimationFrame(step);
   };
+  // Cada targeta entra (cortina a la foto, text que puja, preu que compta) just quan es veu a la pantalla,
+  // també les que queden fora i s'hi arriba baixant o lliscant. Fins llavors queden amagades.
+  const revealCards = (els) => {
+    if (!els.length) return;
+    if (reduceMotion || !('IntersectionObserver' in window)) { els.forEach((el) => el.classList.add('is-shown')); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((e) => e.isIntersecting)
+        .sort((a, b) => (a.boundingClientRect.top - b.boundingClientRect.top) || (a.boundingClientRect.left - b.boundingClientRect.left))
+        .forEach((en, n) => {
+          const el = en.target;
+          io.unobserve(el);
+          const k = Math.min(n, 5);
+          el.style.setProperty('--i', k);
+          el.classList.add('is-new');
+          const pr = el.querySelector('.prop-price');
+          if (pr) countUp(pr, k * 90 + 620);
+        });
+    }, { threshold: 0.2, rootMargin: '0px 0px -6% 0px' });
+    els.forEach((el) => io.observe(el));
+  };
   const typeName = (p) => T.typeNames[p.tipo] || p.tipo;
   const title = (p) => `${typeName(p)} – ${p.ciutat}`;
   const detailHref = (p) => `${urls.detail}?ref=${encodeURIComponent(p.ref)}${p._op ? '' : ''}`;
@@ -175,31 +195,13 @@
         .filter((p) => p.fotos.length >= 1 && (o === 'llogar' ? p.rent && p.preuA : p.sell && p.preuV))
         .sort((a, b) => (b.destacat - a.destacat) || String(b.data).localeCompare(String(a.data)))
         .slice(0, 9);
-      // Les targetes queden amagades fins que el carrusel és a la pantalla; llavors entren (cortina a la foto,
-      // text que puja, preu que compta). Així mai es veuen abans de la seva animació.
-      let seen = false;
-      const enter = () => {
-        track.classList.add('is-entered');
-        [...track.children].forEach((el, i) => {
-          const n = Math.min(i, 5);
-          el.style.setProperty('--i', n);
-          el.classList.add('is-new');
-          const pr = el.querySelector('.prop-price');
-          if (pr) countUp(pr, n * 90 + 620);
-        });
-      };
+      // Cada targeta entra quan es veu (també lliscant en horitzontal al mòbil); abans queden amagades
       const fill = (o) => {
-        track.classList.remove('is-entered');
         track.innerHTML = pickFor(o).map((p) => card(p, o)).join('') || `<li class="carousel-msg">${esc(T.none)}</li>`;
         track.scrollLeft = 0;
-        if (seen) requestAnimationFrame(() => requestAnimationFrame(enter));
+        revealCards([...track.querySelectorAll('.prop')]);
         update();
       };
-      track.classList.add('is-armed');
-      if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) { io.disconnect(); seen = true; enter(); } }, { rootMargin: '0px 0px -18% 0px', threshold: 0.15 });
-        io.observe(track);
-      } else { seen = true; }
       document.addEventListener('il:op', (e) => {
         if (e.detail === op) return;
         op = e.detail;
@@ -298,14 +300,9 @@
       countEl.textContent = result.length === 1 ? T.results1 : fill(T.resultsN, { n: nf.format(result.length) });
       if (key !== lastKey) { countEl.classList.remove('is-pop'); void countEl.offsetWidth; countEl.classList.add('is-pop'); }
       grid.innerHTML = result.slice(0, shown).map((p) => card(p, state.op)).join('');
-      [...grid.children].forEach((el, i) => {
-        if (i < start) return;
-        const n = Math.min(i - start, 11);
-        el.style.setProperty('--i', n);
-        el.classList.add('is-new');
-        const pr = el.querySelector('.prop-price');
-        if (pr) countUp(pr, n * 90 + 620);
-      });
+      const cards = [...grid.children];
+      cards.slice(0, start).forEach((el) => el.classList.add('is-shown'));   // les que ja hi eren no tornen a entrar
+      revealCards(cards.slice(start));
       lastKey = key;
       lastShown = Math.min(shown, result.length);
       none.hidden = result.length > 0;

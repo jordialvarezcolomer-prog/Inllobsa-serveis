@@ -1055,3 +1055,51 @@ body.is-leaving main#main, body.is-leaving .site-footer { opacity: 0; transform:
 .icon-btn--mail { background: var(--navy); }
 .icon-btn:hover { transform: translateY(-6px) scale(1.06); box-shadow: 0 22px 30px -14px rgb(27 38 56 / .6); }
 .icon-btn:active, .icon-btn:focus-visible { background: var(--orange); color: #fff; }
+
+
+/* ===== Mòbil i detalls ======================================================================================== */
+/* Targetes d'immoble: amagades fins que entren amb la seva animació (llistat i destacats) */
+.prop-grid > .prop:not(.is-new):not(.is-shown), .carousel-track > .prop:not(.is-new):not(.is-shown) { opacity: 0; }
+.prop.is-shown { opacity: 1; }
+
+/* Cintes que es poden passar amb el dit: ara són contenidors que es desplacen soles (JS) en comptes d'una animació CSS */
+[data-swipe-marquee] { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; -ms-overflow-style: none; overscroll-behavior-x: contain; touch-action: pan-x pan-y; cursor: grab; }
+[data-swipe-marquee]::-webkit-scrollbar { display: none; }
+[data-swipe-marquee] > * { animation: none !important; }
+.promo-ticker[data-swipe-marquee] { overflow-x: auto; }
+
+/* Equip: en dispositius tàctils el cursor «:hover» es queda enganxat després de tocar; només ha d'obrir-se amb is-open */
+@media (hover: none) {
+  .person:not(.is-open) .person-photo:hover { transform: none; box-shadow: none; }
+  .person:not(.is-open) .person-photo:hover img { transform: none; }
+  .person:not(.is-open) .person-photo:hover::after { opacity: 0; }
+  .person:not(.is-open) .person-photo:hover + .person-body .person-info { opacity: 1; transform: none; pointer-events: auto; }
+  .person:not(.is-open) .person-photo:hover + .person-body .person-quote { opacity: 0; transform: translateY(10px); pointer-events: none; }
+  .person.is-open .person-body { cursor: pointer; }
+}
+/* Equip: cada nom porta el seu subratllat taronja, com el de la Sita a Serveis */
+.person-name { display: block; width: fit-content; padding-bottom: 8px; background: linear-gradient(var(--orange), var(--orange)) no-repeat 0 100% / 70% 2px; }
+.person:nth-child(even) .person-name { margin-left: auto; background-position: 100% 100%; }
+@media (max-width: 859px) {
+  .person .person-name, .person:nth-child(even) .person-name { margin-inline: auto; background-position: 50% 100%; background-size: 70% 2px; }
+}
+.person:hover .person-name { background-size: 100% 2px; }
+
+/* Passos de Serveis al mòbil: línia taronja que uneix cada targeta amb l'anterior (es dibuixa en aparèixer) */
+@media (max-width: 560px) {
+  .roof-step:first-child::before { display: none; }
+  .roof-step:not(:first-child)::before { top: -72px; height: 72px; width: 3px; margin-left: -1.5px; background: var(--orange); border-radius: 3px; transform: scaleY(0); transform-origin: top; transition: transform .7s cubic-bezier(.6, 0, .2, 1) .15s; }
+  .roof-step.is-on:not(:first-child)::before { transform: scaleY(1); }
+}
+
+/* El «50» gran: entra ràpid i el número compta des de 0 */
+.js .dir-giant.is-visible span { animation: giant-in .8s ease-out both, giant-glow 7s ease-in-out .9s infinite; }
+@media (prefers-reduced-motion: reduce) { [data-swipe-marquee] { cursor: auto; } .roof-step:not(:first-child)::before { transform: scaleY(1); transition: none; } }
+
+/* Evita qualsevol moviment lateral de la pàgina al mòbil (decoracions que sobresurten, animacions d'entrada…) */
+html, body { overflow-x: clip; }
+/* Equip a ordinador: el nom s'alinea amb el costat del text de cada persona */
+@media (min-width: 900px) {
+  .person:nth-child(odd) .person-name { margin-left: auto; background-position: 100% 100%; }
+  .person:nth-child(even) .person-name { margin-left: 0; background-position: 0 100%; }
+}
