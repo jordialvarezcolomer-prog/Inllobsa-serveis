@@ -970,11 +970,17 @@ body.is-leaving main#main, body.is-leaving .site-footer { opacity: 0; transform:
 @media (max-width: 900px) {
   /* Mòbil i tauleta: sense fixar; les targetes apareixen (i desapareixen en pujar) segons passes per sobre */
   .roof-scroller { height: auto; }
-  .roof-steps { position: static; }
+  .roof-steps { position: relative; top: auto; }
   .roof-track, .roof-marker, .roof-house { display: none; }
-  .roof-list { grid-template-columns: 1fr 1fr; row-gap: 44px; }
+  .roof-list { grid-template-columns: 1fr; max-width: 520px; margin-inline: auto; row-gap: 44px; }
+  /* Versió vertical: la teulada baixa per una línia central, de targeta en targeta, i al final construeix la casa sobre el 04 */
+  .roof-steps.is-vertical .roof-track { display: block; position: absolute; left: 50%; top: 0; width: 3px; height: 0; margin: 0 0 0 -1.5px; }
+  .roof-steps.is-vertical .roof-fill { top: 0; bottom: auto; width: 100%; height: 0; }
+  .roof-steps.is-vertical .roof-marker { display: block; left: 50%; margin-left: -20px; top: 0; }
+  .roof-steps.is-vertical .roof-house { display: block; left: 50%; margin-left: -52px; top: 0; }
+  .roof-steps .roof-step::before, .roof-steps .roof-step.is-on::before { display: none !important; }
+  .roof-steps.is-vertical .roof-step:nth-child(4) { margin-top: 112px; }   /* lloc per a la casa */
 }
-@media (max-width: 560px) { .roof-list { grid-template-columns: 1fr; } }
 @media (prefers-reduced-motion: reduce) {
   .roof-scroller { height: auto; } .roof-steps { position: static; }
   .roof-step { opacity: 1; transform: none; transition: none; }
@@ -1103,3 +1109,5 @@ html, body { overflow-x: clip; }
   .person:nth-child(odd) .person-name { margin-left: auto; background-position: 100% 100%; }
   .person:nth-child(even) .person-name { margin-left: 0; background-position: 0 100%; }
 }
+.roof-steps.is-finale .roof-marker, .roof-steps.is-finale .roof-house { z-index: 4; }
+.roof-steps.is-vertical.is-finale .roof-track { background: transparent; }

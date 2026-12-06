@@ -306,13 +306,45 @@
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const easeOutBack = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
     const WALL = 52;   // alçada de les parets de la casa (px)
+    const track = $('.roof-track', roof);
+    const house = $('.roof-house', roof);
+    // Posa la teulada petita i la casa segons el progrés del final f (0–1): la teulada puja, creix i cau sobre les parets
+    const finale = (f, hop) => {
+      let ty = 0; let sc = 1;
+      if (f > 0.3 && f <= 0.6) { const u = (f - 0.3) / 0.3; const e = u * u * (3 - 2 * u); ty = 150 * e; sc = 1 + 1.6 * e; }
+      else if (f > 0.6) { const u = (f - 0.6) / 0.4; ty = 150 - (150 - WALL) * easeOutBack(u); sc = 2.6; }
+      marker.style.transform = `translateY(${(-(ty + hop)).toFixed(1)}px) scale(${sc.toFixed(3)})`;
+      roof.style.setProperty('--w', clamp(f / 0.22).toFixed(3));
+      roof.style.setProperty('--d', clamp((f - 0.2) / 0.16).toFixed(3));
+      roof.classList.toggle('is-built', f > 0.96);
+      roof.classList.toggle('is-finale', f > 0.02);   // en el final, la teulada passa per sobre de les targetes
+    };
+    // Mòbil i tauleta: la teulada baixa per una línia vertical, de targeta en targeta, al ritme del scroll,
+    // i al final construeix la casa sobre el 04 (en pujar, tot es desfà)
+    const renderVertical = () => {
+      const yOf = (i) => steps[i].offsetTop;
+      const y1 = yOf(0);
+      const yEnd = yOf(steps.length - 1) - 30;
+      const ref = reduceMotion ? 1e6 : innerHeight * 0.62 - roof.getBoundingClientRect().top;
+      const my = clamp(ref, y1, yEnd);
+      steps.forEach((el, i) => el.classList.toggle('is-on', reduceMotion || ref >= yOf(i) - 90));
+      track.style.top = `${y1}px`;
+      track.style.height = `${yEnd - y1}px`;
+      fill.style.height = `${my - y1}px`;
+      marker.style.top = `${my - 17}px`;
+      house.style.top = `${yEnd - WALL}px`;
+      const f = reduceMotion ? 1 : clamp((ref - yEnd) / 300);
+      fill.style.opacity = (1 - clamp(f / 0.2)).toFixed(2);   // la línia s'esvaeix quan comença la casa (la teulada és dins la pista: no es toca la pista)
+      const moving = ref > y1 && ref < yEnd;
+      finale(f, moving ? Math.abs(Math.sin(my / 22)) * 7 : 0);
+    };
     const render = () => {
       const wide = matchMedia('(min-width: 901px)').matches;
-      if (!wide || reduceMotion) {
-        // Sense fixar: cada pas apareix en arribar a la pantalla (i es treu en tornar a pujar); res d'animació amb «reduir moviment»
-        steps.forEach((el) => el.classList.toggle('is-on', reduceMotion || el.getBoundingClientRect().top < innerHeight * 0.88));
-        return;
-      }
+      roof.classList.toggle('is-vertical', !wide);
+      if (!wide) { renderVertical(); return; }
+      ['top', 'height'].forEach((k) => { track.style[k] = ''; fill.style[k] = ''; }); fill.style.opacity = '';
+      marker.style.top = ''; house.style.top = '';
+      if (reduceMotion) { steps.forEach((el) => el.classList.add('is-on')); return; }
       const sr = roofScroller.getBoundingClientRect();
       const pin = parseFloat(getComputedStyle(roof).top) || 0;
       const run = (sr.height - roof.offsetHeight) * 0.96;
@@ -321,18 +353,13 @@
       const f = clamp((p - 0.5) / 0.5);         // 50–100 %: la casa es construeix
       steps.forEach((el, i) => el.classList.toggle('is-on', p > 0.02 && t >= i / 3 - 0.001));
       fill.style.width = `${(t * 100).toFixed(2)}%`;
-      let ty = 0; let sc = 1;
-      if (f > 0.3 && f <= 0.6) { const u = (f - 0.3) / 0.3; const e = u * u * (3 - 2 * u); ty = 150 * e; sc = 1 + 1.6 * e; }
-      else if (f > 0.6) { const u = (f - 0.6) / 0.4; ty = 150 - (150 - WALL) * easeOutBack(u); sc = 2.6; }
       const hop = t < 1 && p > 0.02 ? Math.abs(Math.sin(t * Math.PI * 6)) * 7 : 0;   // petits salts mentre avança
       marker.style.left = `${(t * 100).toFixed(2)}%`;
-      marker.style.transform = `translateY(${(-(ty + hop)).toFixed(1)}px) scale(${sc.toFixed(3)})`;
-      roof.style.setProperty('--w', clamp(f / 0.22).toFixed(3));
-      roof.style.setProperty('--d', clamp((f - 0.2) / 0.16).toFixed(3));
-      roof.classList.toggle('is-built', f > 0.96);
+      finale(f, hop);
     };
     addEventListener('scroll', render, { passive: true });
     addEventListener('resize', render);
+    addEventListener('load', render);
     render();
   }
 
