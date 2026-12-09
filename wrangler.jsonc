@@ -1,5 +1,5 @@
 {
-  "name": "inllobsa",
+  "name": "inllobsa-serveis",
   "main": "worker.js",
   "compatibility_date": "2025-01-01",
   "compatibility_flags": ["nodejs_compat"],
