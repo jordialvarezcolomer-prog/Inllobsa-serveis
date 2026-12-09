@@ -148,3 +148,9 @@ La web ja no és una sola pàgina llarga. Cada pàgina combina blocs de `src/blo
 - **Contacte** (`/contacte/`) i **Cookies** (`/cookies/`).
 
 El bàner de cookies és a `public/assets/js/cookies.js` (l'elecció es guarda al navegador). Els textos de la política són orientatius: convé que els revisi un assessor legal.
+
+## Cloudflare Pages (alternativa a Netlify)
+
+El mateix repositori serveix per als dos. A Cloudflare Pages: *Build command* `node build.mjs`, *Output directory* `public`,
+i la funció `/api/immobles` surt de `functions/api/immobles.js` (reutilitza `netlify/functions/immobles.mjs`).
+Variables opcionals: `INMOVILLA_XML_URL` i `INMOVILLA_HIDE_STATES`. Les sortides saltades es fan amb `[skip ci]` al missatge del commit.

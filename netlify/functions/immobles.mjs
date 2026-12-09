@@ -4,7 +4,10 @@
 const DEFAULT_XML = 'https://procesos.apinmo.com/xml/v2/3d1m6VhR/7168-VITRINIMEDIA.xml';
 
 // Estats de fitxa d'Inmovilla que NO s'han de mostrar (es desconeix què significa el 7: vegeu README).
-const HIDDEN_STATES = (process.env.INMOVILLA_HIDE_STATES || '').split(',').map((s) => s.trim()).filter(Boolean);
+// Variables d'entorn: a Netlify vénen de process.env; a Cloudflare Pages les passa el wrapper (functions/api/immobles.js)
+let ENV = typeof process !== 'undefined' && process.env ? process.env : {};
+export const setEnv = (e) => { ENV = e || {}; };
+const hidden = () => (ENV.INMOVILLA_HIDE_STATES || '').split(',').map((s) => s.trim()).filter(Boolean);
 
 const TYPE_KEY = {
   'Piso': 'pis', 'Apartamento': 'pis', 'Planta baja': 'pis', 'Dúplex': 'pis', 'Ático Dúplex': 'pis',
@@ -92,10 +95,10 @@ export default async () => {
   };
   try {
     if (!cache.body || Date.now() - cache.at > TTL) {
-      const res = await fetch(process.env.INMOVILLA_XML_URL || DEFAULT_XML, { headers: { accept: 'application/xml' } });
+      const res = await fetch(ENV.INMOVILLA_XML_URL || DEFAULT_XML, { headers: { accept: 'application/xml' } });
       if (!res.ok) throw new Error(`XML ${res.status}`);
       const items = parse(await res.text())
-        .filter((f) => !HIDDEN_STATES.includes(f.estadoficha))
+        .filter((f) => !hidden().includes(f.estadoficha))
         .map(normalize)
         .filter((p) => p.ref && p.fotos.length && (p.sell || p.rent));
       cache = { at: Date.now(), body: JSON.stringify({ updated: new Date().toISOString(), count: items.length, items }) };
