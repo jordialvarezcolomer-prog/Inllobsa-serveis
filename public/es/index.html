@@ -2,6 +2,13 @@
 <html lang="es" class="no-js">
 <head>
   <meta charset="utf-8">
+  <script>
+    // Abans de pintar: marca que hi ha JS i, si es ve d'un clic a «Serveis», reprèn la teulada on s'havia quedat el traç
+    (function (d) {
+      d.className = 'js';
+      try { var t = sessionStorage.getItem('il-roof'); if (t) { sessionStorage.removeItem('il-roof'); d.style.setProperty('--roof-t', t + 'ms'); d.classList.add('from-roof'); } } catch (e) {}
+    })(document.documentElement);
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Inllobsa | Inmobiliaria en Manresa y alrededores</title>
   <meta name="description" content="Inmobiliaria en Manresa desde 1977. Compraventa, alquiler, asesoramiento hipotecario y jurídico, administración de fincas y valoración gratuita de tu inmueble en el Bages.">
@@ -23,12 +30,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500&display=swap">
-  <link rel="stylesheet" href="../assets/css/styles.css">
-  <link rel="stylesheet" href="../assets/css/immobles.css">
-  <script src="../assets/js/main.js" defer></script>
-  <script src="../assets/js/immobles.js" defer></script>
-  <script src="../assets/js/cookies.js" defer></script>
-  <script src="../assets/js/map.js" defer></script>
+  <link rel="stylesheet" href="../assets/css/styles.css?v=af87a352">
+  <link rel="stylesheet" href="../assets/css/immobles.css?v=91a96aa8">
+  <link rel="stylesheet" href="../assets/css/trac.css?v=686b26bd">
+  <script src="../assets/js/main.js?v=090d8e1c" defer></script>
+  <script src="../assets/js/immobles.js?v=7c8b40a8" defer></script>
+  <script src="../assets/js/trac.js?v=d481a25a" defer></script>
+  <script src="../assets/js/cookies.js?v=440d3681" defer></script>
+  <script src="../assets/js/map.js?v=8b2c675f" defer></script>
 
   <script type="application/ld+json">
   {
@@ -56,7 +65,7 @@
       { "@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday"], "opens": "16:00", "closes": "19:30" }
     ],
     "areaServed": "Bages",
-    "sameAs": ["https://www.facebook.com/inllobsaimmobiliaria/", "https://www.inllobsa.com/"]
+    "sameAs": ["https://www.facebook.com/inllobsaimmobiliaria/", "https://www.instagram.com/immobiliaria_inllobsa/", "https://www.tiktok.com/@immobiliaria_inllobsa", "https://www.inllobsa.com/"]
   }
   </script>
 </head>
@@ -144,12 +153,14 @@
   </header>
 
   <main id="main">
+    <h1 class="sr-only">Inllobsa, inmobiliaria en Manresa desde 1977</h1>
     
     <!-- PROMOCIÓ: vídeo a pantalla completa darrere de la capçalera transparent (configurable a src/promo.json; s'amaga sola si l'immoble surt d'Inmovilla) -->
     <section class="promo" aria-label="En el centro de Manresa" data-promo data-ref="5028">
       <div class="promo-banner">
         <div class="promo-slides" data-promo-slides>
-          <video class="promo-video" autoplay muted loop playsinline preload="auto" data-mobile="../assets/video/promo-mobile.mp4" poster="../assets/video/promo-poster.jpg" aria-hidden="true">
+          <video class="promo-video" autoplay muted loop playsinline preload="auto" data-mobile="../assets/video/promo-mobile.mp4" poster="../assets/video/promo-poster.webp" aria-hidden="true">
+            <source src="../assets/video/promo-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
             <source src="../assets/video/promo.mp4" type="video/mp4">
           </video>
         </div>
@@ -234,6 +245,7 @@
     <!-- SOM INLLOBSA (resum a la portada) -->
     <section class="section teaser" aria-labelledby="teaser-title">
       <div class="container">
+        <div class="teaser-grid">
         <div class="teaser-box">
           <h2 class="serif teaser-title" id="teaser-title">Somos Inllobsa</h2>
           <p class="teaser-text">En Inllobsa sabemos que comprar, vender o alquilar una vivienda es una de las decisiones más importantes de la vida. Por eso ponemos en cada paso nuestro esfuerzo y conocimiento, con una atención cercana y transparente desde 1977.</p>
@@ -241,6 +253,49 @@
             <a class="btn btn-primary" href="/es/nosaltres/">Nosotros</a>
             <a class="btn btn-outline" href="/es/serveis/#valoracio">Valoración gratuita</a>
           </p>
+        </div>
+        <figure class="teaser-plan" data-sell="{n} en venta" data-rent="{n} de alquiler">
+          <svg class="plan" viewBox="0 0 640 540" data-draw role="group" aria-label="Plano de la web: cada estancia lleva a un apartado">
+  <g class="plan-dim" aria-hidden="true"><path pathLength="1" d="M20 20H620"/><path d="M12 28 28 12M612 28 628 12M20 30V42M620 30V42"/><rect x="246" y="8" width="148" height="24"/><text x="320" y="26">desde 1977</text></g>
+  <g class="plan-rooms">
+    <a class="room" style="--r:0" href="/es/immobles/">
+      <rect class="room-floor" x="25" y="55" width="310" height="210"/>
+      <path class="room-stuff" d="M44 74H76V196H44ZM76 80H64V190H76M100 104H148V166H100ZM262 74H316V116H262ZM280 74V116M298 74V116"/>
+      <text class="room-name" x="172" y="146">Comprar</text><text class="room-sub" x="172" y="172" data-plan-buy>Inmuebles en venta</text>
+    </a>
+    <a class="room" style="--r:1" href="/es/immobles/?op=llogar">
+      <rect class="room-floor" x="345" y="55" width="270" height="160"/>
+      <path class="room-stuff" d="M520 74H600V174H520ZM520 100H600M530 80H556V94H530ZM564 80H590V94H564Z"/>
+      <text class="room-name" x="372" y="146">Alquilar</text><text class="room-sub" x="372" y="172" data-plan-rent>Inmuebles de alquiler</text>
+    </a>
+    <a class="room" style="--r:2" href="/es/serveis/#valoracio">
+      <rect class="room-floor" x="345" y="221" width="270" height="162"/>
+      <path class="room-stuff" d="M560 240H600V362H560ZM560 300H600"/>
+      <text class="room-name" x="372" y="306">Vender</text><text class="room-sub" x="372" y="332">Valoración gratuita</text>
+    </a>
+    <a class="room" style="--r:3" href="/es/nosaltres/">
+      <rect class="room-floor" x="25" y="273" width="190" height="236"/>
+      <path class="room-stuff" d="M76 306H164V350H76ZM92 292H112V300H92ZM128 292H148V300H128ZM92 356H112V364H92ZM128 356H148V364H128Z"/>
+      <text class="room-name" x="46" y="430">Nosotros</text><text class="room-sub" x="46" y="456">Nuestro equipo</text>
+    </a>
+    <a class="room" style="--r:4" href="/es/contacte/">
+      <path class="room-floor" d="M221 273H337V389H615V509H221Z"/>
+      <path class="room-stuff" d="M560 408H596V490H560Z"/>
+      <text class="room-name" x="248" y="440">Contacto</text><text class="room-sub" x="248" y="466">938 36 20 30</text>
+    </a>
+  </g>
+  <g class="plan-walls" aria-hidden="true">
+    <path pathLength="1" class="w-out" d="M430 514H20V50H620V514H500"/>
+    <path pathLength="1" d="M20 270H232M296 270H340V50M340 270V292M340 346V386H620M340 218H620M218 270V296M218 350V514"/>
+    <path class="w-win" d="M90 45V55M250 45V55M90 50H250M400 45V55M480 45V55M400 50H480M615 270V340M625 270V340M620 270V340M15 390V460M25 390V460M20 390V460"/>
+  </g>
+  <g class="plan-doors" aria-hidden="true">
+    <path style="--r:0" d="M232 270V206A64 64 0 0 1 296 270"/><path style="--r:2" d="M340 292H286A54 54 0 0 0 340 346"/><path style="--r:3" d="M218 296H164A54 54 0 0 0 218 350"/>
+    <path class="is-main" style="--r:4" d="M430 514V444A70 70 0 0 1 500 514"/>
+  </g>
+</svg>
+          <figcaption>Entra por donde te convenga</figcaption>
+        </figure>
         </div>
       </div>
       <div class="word-marquee" aria-hidden="true" data-swipe-marquee="55">
@@ -254,6 +309,7 @@
   </main>
 
   <footer class="site-footer">
+    <div class="roofline" data-draw aria-hidden="true"><i></i><svg viewBox="0 0 240 40"><path pathLength="1" d="M2 37 120 3 238 37"/></svg><i></i></div>
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="brand" href="/es/" aria-label="Inllobsa, inicio">
@@ -299,6 +355,8 @@
           <li><a href="https://wa.me/34630508702?text=Hola%2C%20quer%C3%ADa%20hacer%20una%20consulta%20a%20Inllobsa." target="_blank" rel="noopener">WhatsApp 630 50 87 02</a></li>
           <li><a href="mailto:inllobsa@inllobsa.com">inllobsa@inllobsa.com</a></li>
           <li><a href="https://www.facebook.com/inllobsaimmobiliaria/" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.instagram.com/immobiliaria_inllobsa/" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.tiktok.com/@immobiliaria_inllobsa" target="_blank" rel="noopener">TikTok</a></li>
           <li><a href="https://www.inllobsa.com/" target="_blank" rel="noopener">Web oficial</a></li>
         </ul>
       </div>
@@ -335,6 +393,17 @@
     </div>
   </div>
 
-  <script type="application/json" id="il-data">{"lang":"es","p":{"buy":"Comprar","rent":"Alquilar","looking":"Estoy buscando","inCity":"En la población de","reference":"Referencia","refPlaceholder":"Núm. #","search":"Buscar","apply":"Aplicar filtros","all":"Todos","allCities":"Todas","surface":"Superficie m²","min":"Mín","rooms":"Habitaciones","baths":"Baños","features":"Características","resultsN":"{n} resultados","results1":"1 resultado","none":"No hemos encontrado ningún inmueble con estos filtros.","clear":"Borrar filtros","more":"Ver más","moreInfo":"Más información","featured":"Destacados","scroll":"Desplaza","seeAll":"Ver todos los inmuebles","loading":"Cargando inmuebles…","error":"Ahora mismo no podemos cargar los inmuebles. Vuelve a intentarlo en unos minutos o llámanos.","ref":"Ref.","m2":"M²","hab":"Hab.","wc":"WC","perMonth":"/mes","onRequest":"A consultar","prev":"Anterior","next":"Siguiente","pageTitle":"Inmuebles","pageLead":"Viviendas, locales, naves y terrenos en Manresa y el Bages.","metaTitle":"Inmuebles en venta y alquiler en Manresa | Inllobsa","metaDescription":"Todos los inmuebles de Inllobsa: pisos, casas, locales, naves y terrenos en venta y alquiler en Manresa y el Bages.","groups":{"habitatge":"Viviendas","local-nau":"Locales y naves"},"types":{"pis":"Pisos","casa":"Casas","local":"Locales comerciales","nau":"Naves industriales","oficina":"Oficinas","terreny":"Terrenos","parking":"Parkings","edifici":"Edificios","altres":"Otros"},"typeNames":{"Piso":"Piso","Apartamento":"Apartamento","Planta baja":"Planta baja","Dúplex":"Dúplex","Ático Dúplex":"Ático dúplex","Adosado":"Casa adosada","Casa":"Casa","Casa con terreno":"Casa con terreno","Chalet":"Chalet","Local comercial":"Local comercial","Nave industrial":"Nave industrial","Oficina":"Oficina","Parcela":"Parcela","Terreno urbano":"Terreno urbano","Parking":"Parking","Edificio":"Edificio"},"featureNames":{"ascensor":"Ascensor","balco":"Balcón","terrassa":"Terraza","jardi":"Jardín","aire":"Aire acondicionado","calefaccio":"Calefacción","garatge":"Garaje o parking","traster":"Trastero","moblat":"Amueblado","piscina":"Piscina","xemeneia":"Chimenea","solarium":"Solárium","lluminos":"Luminoso","cuina":"Cocina independiente","alarma":"Alarma","gas":"Gas ciudad","tancat":"Vallado"},"detail":{"back":"Volver a los inmuebles","description":"Descripción","data":"Datos del inmueble","location":"Ubicación","contactTitle":"¿Te interesa este inmueble?","contactText":"Escríbenos y te respondemos enseguida, o pásate por la oficina.","whatsapp":"Escríbenos por WhatsApp","call":"Llámanos","email":"Envíanos un correo","waMsg":"¡Hola! Me interesa el inmueble con referencia {ref} ({title}).","mailSubject":"Consulta del inmueble {ref}","notFound":"No hemos encontrado este inmueble. Quizá ya se ha vendido o alquilado.","other":"Ver otros inmuebles","built":"Superficie construida","usable":"Superficie útil","plot":"Parcela","year":"Año de construcción","floor":"Planta","state":"Estado","energy":"Certificado energético","photos":"fotos","openPhoto":"Ver la foto","map":"Ver en el mapa","salePrice":"Precio de venta","rentPrice":"Precio de alquiler"},"states":{"Buen estado":"Buen estado","Entrar a vivir":"Para entrar a vivir","Reformado":"Reformado","Obra Nueva":"Obra nueva","Seminuevo":"Seminuevo","Para reformar":"Para reformar","De origen":"De origen","Nuevo":"Nuevo","En construcción":"En construcción"},"from":"Desde","promoNote":"Promoción de obra nueva","promoAll":"Ver todos los inmuebles"},"site":{"whatsapp":"34630508702","phone":"938 36 20 30","phoneHref":"+34938362030","email":"inllobsa@inllobsa.com"},"urls":{"list":"/es/immobles/","detail":"/es/immoble/"}}</script>
+  <template id="roof-tpl"><svg class="roof" viewBox="0 0 1000 226" aria-hidden="true" focusable="false">
+  <defs><clipPath id="roof-cut"><path d="M20 172 484 34q16-5 32 0L980 172v35L516 69q-16-5-32 0L20 207z"/></clipPath></defs>
+  <g class="roof-guides">
+    <path pathLength="1" d="M0 207H1000"/><path pathLength="1" d="M500 6V226"/>
+    <path pathLength="1" d="M20 160V218"/><path pathLength="1" d="M980 160V218"/>
+    <path pathLength="1" d="M500 10H640"/>
+  </g>
+  <g clip-path="url(#roof-cut)"><path class="roof-ink" pathLength="1" d="M8 193 500 47 992 193"/></g>
+  <circle class="roof-nib" r="7"/>
+</svg></template>
+
+  <script type="application/json" id="il-data">{"lang":"es","p":{"buy":"Comprar","rent":"Alquilar","looking":"Estoy buscando","inCity":"En la población de","reference":"Referencia","refPlaceholder":"Núm. #","search":"Buscar","apply":"Aplicar filtros","all":"Todos","allCities":"Todas","surface":"Superficie m²","min":"Mín","rooms":"Habitaciones","baths":"Baños","features":"Características","resultsN":"{n} resultados","results1":"1 resultado","none":"No hemos encontrado ningún inmueble con estos filtros.","clear":"Borrar filtros","more":"Ver más","moreInfo":"Más información","featured":"Destacados","scroll":"Desplaza","seeAll":"Ver todos los inmuebles","loading":"Cargando inmuebles…","error":"Ahora mismo no podemos cargar los inmuebles. Vuelve a intentarlo en unos minutos o llámanos.","ref":"Ref.","m2":"M²","hab":"Hab.","wc":"WC","perMonth":"/mes","onRequest":"A consultar","prev":"Anterior","next":"Siguiente","pageTitle":"Inmuebles","pageLead":"Viviendas, locales, naves y terrenos en Manresa y el Bages.","metaTitle":"Inmuebles en venta y alquiler en Manresa | Inllobsa","metaDescription":"Todos los inmuebles de Inllobsa: pisos, casas, locales, naves y terrenos en venta y alquiler en Manresa y el Bages.","groups":{"habitatge":"Viviendas","local-nau":"Locales y naves"},"types":{"pis":"Pisos","casa":"Casas","local":"Locales comerciales","nau":"Naves industriales","oficina":"Oficinas","terreny":"Terrenos","parking":"Parkings","edifici":"Edificios","altres":"Otros"},"typeNames":{"Piso":"Piso","Apartamento":"Apartamento","Planta baja":"Planta baja","Dúplex":"Dúplex","Ático Dúplex":"Ático dúplex","Adosado":"Casa adosada","Casa":"Casa","Casa con terreno":"Casa con terreno","Chalet":"Chalet","Local comercial":"Local comercial","Nave industrial":"Nave industrial","Oficina":"Oficina","Parcela":"Parcela","Terreno urbano":"Terreno urbano","Parking":"Parking","Edificio":"Edificio"},"featureNames":{"ascensor":"Ascensor","balco":"Balcón","terrassa":"Terraza","jardi":"Jardín","aire":"Aire acondicionado","calefaccio":"Calefacción","garatge":"Garaje o parking","traster":"Trastero","moblat":"Amueblado","piscina":"Piscina","xemeneia":"Chimenea","solarium":"Solárium","lluminos":"Luminoso","cuina":"Cocina independiente","alarma":"Alarma","gas":"Gas ciudad","tancat":"Vallado"},"detail":{"back":"Volver a los inmuebles","description":"Descripción","data":"Datos del inmueble","location":"Ubicación","contactTitle":"¿Te interesa este inmueble?","contactText":"Escríbenos y te respondemos enseguida, o pásate por la oficina.","whatsapp":"Escríbenos por WhatsApp","call":"Llámanos","email":"Envíanos un correo","waMsg":"¡Hola! Me interesa el inmueble con referencia {ref} ({title}).","mailSubject":"Consulta del inmueble {ref}","notFound":"No hemos encontrado este inmueble. Quizá ya se ha vendido o alquilado.","other":"Ver otros inmuebles","built":"Superficie construida","usable":"Superficie útil","plot":"Parcela","year":"Año de construcción","floor":"Planta","state":"Estado","energy":"Certificado energético","photos":"fotos","openPhoto":"Ver la foto","map":"Ver en el mapa","salePrice":"Precio de venta","rentPrice":"Precio de alquiler","similar":"También te puede interesar"},"states":{"Buen estado":"Buen estado","Entrar a vivir":"Para entrar a vivir","Reformado":"Reformado","Obra Nueva":"Obra nueva","Seminuevo":"Seminuevo","Para reformar":"Para reformar","De origen":"De origen","Nuevo":"Nuevo","En construcción":"En construcción"},"from":"Desde","promoNote":"Promoción de obra nueva","promoAll":"Ver todos los inmuebles"},"site":{"whatsapp":"34630508702","phone":"938 36 20 30","phoneHref":"+34938362030","email":"inllobsa@inllobsa.com"},"urls":{"list":"/es/immobles/","detail":"/es/immoble/","services":"/es/serveis/"}}</script>
 </body>
 </html>

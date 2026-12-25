@@ -1,0 +1,11 @@
+    <section class="section lost" aria-labelledby="lost-title">
+      <div class="container">
+        <div class="lost-house" data-draw aria-hidden="true">
+          <svg viewBox="0 0 400 240"><path class="lost-wall" pathLength="1" d="M90 230V110M310 230V110M20 230H380"/><path class="lost-door" pathLength="1" d="M176 230V160H224V230"/><path class="lost-roof" d="M50 104 188 63q12-3 24 0L350 104V120L212 79q-12-3-24 0L50 120z"/></svg>
+        </div>
+        <p class="lost-code serif" aria-hidden="true">404</p>
+        <h1 class="serif lost-title" id="lost-title">{{lost.title}}</h1>
+        <p class="lost-text">{{lost.text}}</p>
+        <p class="lost-actions"><a class="btn btn-primary" href="{{u.immobles}}">{{props.seeAll}}</a><a class="btn btn-outline" href="{{u.home}}">{{nav.home}}</a></p>
+      </div>
+    </section>

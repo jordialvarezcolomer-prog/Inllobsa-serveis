@@ -1,9 +1,11 @@
+    <h1 class="sr-only">{{home.h1}}</h1>
     {{#if promo.enabled}}
     <!-- PROMOCIÓ: vídeo a pantalla completa darrere de la capçalera transparent (configurable a src/promo.json; s'amaga sola si l'immoble surt d'Inmovilla) -->
     <section class="promo" aria-label="{{promo.kicker}}" data-promo data-ref="{{promo.ref}}">
       <div class="promo-banner">
         <div class="promo-slides" data-promo-slides>
-          <video class="promo-video" autoplay muted loop playsinline preload="auto" data-mobile="{{base}}assets/video/promo-mobile.mp4" poster="{{base}}assets/video/promo-poster.jpg" aria-hidden="true">
+          <video class="promo-video" autoplay muted loop playsinline preload="auto" data-mobile="{{base}}assets/video/promo-mobile.mp4" poster="{{base}}assets/video/promo-poster.webp" aria-hidden="true">
+            <source src="{{base}}assets/video/promo-mobile.mp4" type="video/mp4" media="(max-width: 760px)">
             <source src="{{base}}assets/video/promo.mp4" type="video/mp4">
           </video>
         </div>

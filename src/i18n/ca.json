@@ -125,7 +125,10 @@
         "year": "Avui",
         "text": "50 anys d'experiència al servei de famílies, propietaris i empreses."
       }
-    ]
+    ],
+    "floor1": "1977",
+    "floor2": "1993",
+    "floor3": "Avui"
   },
   "services": {
     "eyebrow": "El nostre catàleg",
@@ -552,7 +555,8 @@
       "openPhoto": "Veure la foto",
       "map": "Veure al mapa",
       "salePrice": "Preu de venda",
-      "rentPrice": "Preu de lloguer"
+      "rentPrice": "Preu de lloguer",
+      "similar": "També et pot interessar"
     },
     "states": {
       "Buen estado": "Bon estat",
@@ -585,6 +589,10 @@
     "cookies": {
       "title": "Política de cookies | Inllobsa",
       "description": "Informació sobre les cookies i la configuració de privacitat d'aquesta web."
+    },
+    "404": {
+      "title": "Pàgina no trobada | Inllobsa",
+      "description": "La pàgina que busques no existeix o ha canviat de lloc. Et portem de tornada."
     }
   },
   "home": {
@@ -597,7 +605,16 @@
       "Valorar",
       "Manresa",
       "Des de 1977"
-    ]
+    ],
+    "h1": "Inllobsa, immobiliària a Manresa des de 1977",
+    "planLabel": "Plànol de la web: cada estança porta a un apartat",
+    "planDim": "des de 1977",
+    "planHint": "Entra per on et convingui",
+    "planBuy": "Immobles en venda",
+    "planRent": "Immobles de lloguer",
+    "planBuyN": "{n} en venda",
+    "planRentN": "{n} de lloguer",
+    "planSell": "Vendre"
   },
   "cookies": {
     "title": "Cookies",
@@ -669,5 +686,9 @@
         "text": "T'acompanyem en la negociació, la documentació, l'assessorament fiscal i els tràmits fins a la signatura."
       }
     ]
+  },
+  "lost": {
+    "title": "Aquesta casa no té adreça",
+    "text": "La pàgina que busques no existeix o ha canviat de lloc. Et portem de tornada."
   }
 }

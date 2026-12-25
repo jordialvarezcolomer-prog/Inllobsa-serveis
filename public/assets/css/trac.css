@@ -1,0 +1,178 @@
+/* El traç d'Inllobsa: tot el que es «dibuixa» a la web (teulada, plànol, edifici, cotes) i els retocs d'ús tàctil.
+   Regla general: l'estat normal de cada dibuix és ACABAT; l'animació només explica com s'hi arriba. */
+
+/* ===== Teulada del logotip ======================================================================================== */
+.dir-hero, .roof-stage { background: linear-gradient(180deg, var(--navy-900) 0, var(--navy) 360px, #24518f 720px, var(--blue) 1000px); }
+.dir-hero { padding-top: clamp(64px, 8vw, 120px); }
+.dir-roof { width: min(100%, 860px); margin: 0 auto clamp(18px, 2.4vw, 34px); }
+.roof { display: block; width: 100%; height: auto; overflow: visible; --t: var(--roof-t, 0ms); }
+.roof-guides path { fill: none; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; opacity: .2; }
+.roof-ink { fill: none; stroke: var(--orange); stroke-width: 74; stroke-dasharray: 1 1.1; }
+.roof-nib { fill: #fff; opacity: 0; offset-path: path("M8 193 500 47 992 193"); offset-rotate: 0deg; }
+@media (prefers-reduced-motion: no-preference) {
+  .js .roof-guides path { animation: roof-guide .65s cubic-bezier(.5, 0, .2, 1) calc(120ms - var(--t)) both; }
+  .js .roof-ink { animation: roof-ink 1.9s calc(480ms - var(--t)) both; }
+  .js .roof-nib { animation: roof-nib 1.9s calc(480ms - var(--t)) both; }
+  .js .dir-hero .eyebrow, .js .dir-hero .dir-title { transition-delay: max(0ms, calc(1500ms - var(--roof-t, 0ms))) !important; }
+}
+@keyframes roof-guide { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+/* La mà arrenca a poc a poc, frena al carener, i baixa més decidida */
+@keyframes roof-ink {
+  0% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.55, .05, .3, 1); }
+  52% { stroke-dashoffset: .5; animation-timing-function: linear; }
+  57% { stroke-dashoffset: .496; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  100% { stroke-dashoffset: 0; }
+}
+@keyframes roof-nib {
+  0% { offset-distance: 0%; opacity: 0; animation-timing-function: cubic-bezier(.55, .05, .3, 1); }
+  4% { opacity: 1; }
+  52% { offset-distance: 50%; opacity: 1; animation-timing-function: linear; }
+  57% { offset-distance: 50.4%; opacity: 1; animation-timing-function: cubic-bezier(.5, 0, .2, 1); }
+  94% { opacity: 1; }
+  100% { offset-distance: 100%; opacity: 0; }
+}
+/* Escenari que surt en clicar «Serveis»: mateix fons i mateixa posició que la portada de la pàgina on s'arriba */
+.roof-stage { position: fixed; inset: 0; z-index: 60; overflow: hidden; animation: stage-in .2s ease-out both; }
+.roof-stage .container { padding-top: clamp(64px, 8vw, 120px); }
+@keyframes stage-in { from { opacity: 0; } }
+.from-roof main#main { animation: none; }
+
+/* Sota els títols, el filet taronja passa a ser la teulada */
+:root { --roof-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 72 16'%3E%3Cpath d='M0 11.600 34.500 1q1.500-.4 3 0L72 11.600V15.400L37.500 4.900q-1.500-.4-3 0L0 15.400z'/%3E%3C/svg%3E"); }
+.section-head .section-title::after, .featured-title::after, .teaser-title::after, .map-title::after, .legal-title::after {
+  content: ""; display: block; width: 72px; height: 16px; margin-top: 16px; border-radius: 0; background: var(--orange); animation: none;
+  -webkit-mask: var(--roof-mask) 0 0 / 100% 100% no-repeat; mask: var(--roof-mask) 0 0 / 100% 100% no-repeat;
+}
+.featured-title::after, .section-head--center .section-title::after { margin-inline: auto; }
+.js [data-draw] .section-title::after { clip-path: inset(0 100% 0 0); transition: clip-path .9s cubic-bezier(.6, 0, .2, 1) .25s; }
+.js [data-draw].is-drawn .section-title::after { clip-path: inset(0); }
+
+/* Peu: la línia de terra s'aixeca en teulada */
+.site-footer::before { content: none; }
+.roofline { display: flex; align-items: flex-end; height: 40px; margin-top: -1px; }
+.roofline i { flex: 1; height: 2px; margin-bottom: 2px; background: var(--orange); transition: transform .8s cubic-bezier(.6, 0, .2, 1); }
+.roofline i:first-child { transform-origin: left; } .roofline i:last-child { transform-origin: left; transition-delay: 1.1s; }
+.roofline svg { flex: none; width: 240px; height: 40px; }
+.roofline path { fill: none; stroke: var(--orange); stroke-width: 2; stroke-dasharray: 1; transition: stroke-dashoffset .7s ease-in-out .6s; }
+.js .roofline:not(.is-drawn) i { transform: scaleX(0); }
+.js .roofline:not(.is-drawn) path { stroke-dashoffset: 1; }
+
+/* ===== Plànol navegable de la portada ============================================================================= */
+@media (min-width: 1000px) {
+  .teaser-grid { display: grid; grid-template-columns: 1fr 1.08fr; gap: clamp(48px, 6vw, 96px); align-items: center; text-align: left; }
+  .teaser-grid .teaser-actions { justify-content: flex-start; } .teaser-grid .teaser-title::after { margin-inline: 0; }
+}
+@media (max-width: 999px) { .teaser-title::after { margin-inline: auto; } .teaser-plan { max-width: 640px; margin-inline: auto; } }
+.teaser-plan { margin-block: 0; }
+@media (max-width: 999px) { .teaser-plan { margin-top: 48px; } }
+.teaser-plan figcaption { margin-top: 14px; text-align: center; color: var(--muted); font-size: .9375rem; }
+.plan { display: block; width: 100%; height: auto; font-family: inherit; }
+.plan-dim path { fill: none; stroke: var(--muted); stroke-width: 1.2; }
+.plan-dim rect { fill: #fff; } .plan-dim text { text-anchor: middle; font-size: 18px; fill: var(--muted); }
+.plan-walls path { fill: none; stroke: var(--navy); stroke-width: 6; }
+.plan-walls .w-out { stroke-width: 10; } .plan-walls .w-win { stroke-width: 1.5; }
+.plan-doors path { fill: none; stroke: var(--muted); stroke-width: 1.5; } .plan-doors .is-main { stroke: var(--orange); stroke-width: 3; }
+.room-floor { fill: #fff; transition: fill .3s; }
+.room-stuff { fill: none; stroke: #b7c4d6; stroke-width: 1.5; transition: stroke .3s; }
+.room-name { font-family: var(--font-serif); font-size: 34px; font-weight: 600; fill: var(--navy); transition: fill .3s; }
+.room-sub { font-size: 19px; fill: var(--muted); transition: fill .3s; }
+.room { outline: none; }
+.room:focus-visible .room-floor, .room:active .room-floor { fill: var(--blue); }
+.room:focus-visible text, .room:active text { fill: #fff; } .room:focus-visible .room-stuff { stroke: rgb(255 255 255 / .45); }
+@media (hover: hover) { .room:hover .room-floor { fill: var(--blue); } .room:hover text { fill: #fff; } .room:hover .room-stuff { stroke: rgb(255 255 255 / .45); } }
+.plan-walls path[pathLength], .plan-dim path[pathLength] { stroke-dasharray: 1; transition: stroke-dashoffset 1.6s cubic-bezier(.6, 0, .2, 1); }
+.room text, .room-stuff, .plan-doors path, .w-win, .plan-dim text { transition: opacity .6s ease calc(1s + var(--r, 0) * 110ms), fill .3s, stroke .3s; }
+.js .plan:not(.is-drawn) path[pathLength] { stroke-dashoffset: 1; }
+.js .plan:not(.is-drawn) :is(.room text, .room-stuff, .plan-doors path, .w-win, .plan-dim text) { opacity: 0; }
+
+/* ===== Edifici de la història (Nosaltres): una planta per etapa =================================================== */
+.building { display: block; width: min(100%, 420px); height: auto; margin-top: 40px; }
+.building path { fill: none; stroke: var(--navy); stroke-width: 2; }
+.building .b-line { stroke: #9fb0c6; stroke-width: 1.5; } .building .b-dim { stroke: var(--orange); stroke-width: 1.5; }
+.building .b-roof { fill: var(--orange); stroke: none; }
+.building text { font-family: var(--font-serif); font-size: 25px; font-weight: 600; fill: var(--navy); }
+.b-ground, .b-wall { stroke-dasharray: 1; transition: stroke-dashoffset .8s ease-in-out calc(.3s + var(--f, -1) * .55s); }
+.b-line, .b-dim, .building text { transition: opacity .5s ease calc(.8s + var(--f, 0) * .55s); }
+.b-roof { transition: opacity .4s ease 2.1s, transform .7s cubic-bezier(.2, .8, .2, 1) 2.1s; }
+.js .building:not(.is-drawn) :is(.b-ground, .b-wall) { stroke-dashoffset: 1; }
+.js .building:not(.is-drawn) :is(.b-line, .b-dim, text) { opacity: 0; }
+.js .building:not(.is-drawn) .b-roof { opacity: 0; transform: translateY(-34px); }
+
+/* ===== Targetes d'immoble ========================================================================================= */
+.prop-photo { background-size: cover; background-position: center; }
+.prop-arrow .icon { width: 18px; height: 18px; }
+.prop-zone { display: block; margin-top: 4px; color: var(--muted); font-size: .9375rem; }
+/* Cota de plànol: en passar-hi per sobre, la foto s'acota amb la superfície */
+.cota { position: absolute; z-index: 3; left: 16px; right: 72px; top: 35px; height: 1px; color: #fff; opacity: 0; transition: opacity .25s; }
+.cota::before { content: ""; position: absolute; inset: -5px 0; border: solid #fff; border-width: 0 1px; background: linear-gradient(#fff, #fff) 0 50% / 100% 1px no-repeat; transform: scaleX(0); transform-origin: left; transition: transform .55s cubic-bezier(.6, 0, .2, 1); }
+.cota b { position: absolute; left: 50%; top: 0; transform: translate(-50%, -50%); padding: 3px 10px; background: var(--navy); font-size: .8125rem; line-height: 1.3; white-space: nowrap; }
+@media (hover: hover) { .prop-link:hover .cota { opacity: 1; } .prop-link:hover .cota::before { transform: none; } }
+.prop-link:focus-visible .cota { opacity: 1; } .prop-link:focus-visible .cota::before { transform: none; }
+.similar { margin-top: clamp(56px, 7vw, 96px); } .similar h2 { margin-bottom: 28px; font-size: clamp(1.9rem, 3vw, 2.5rem); }
+@media (min-width: 1000px) { .detail-desc { columns: 2; column-gap: 56px; } .detail-desc p { break-inside: avoid; } }
+
+/* ===== Botons: el filet de teulada creix a sobre en passar-hi ===================================================== */
+@media (hover: hover) {
+  .btn-primary, .btn-outline { position: relative; }
+  .btn-primary::before, .btn-outline::before {
+    content: ""; position: absolute; left: 50%; bottom: calc(100% + 5px); width: 72px; height: 16px; margin-left: -36px; background: var(--orange); pointer-events: none;
+    -webkit-mask: var(--roof-mask) 0 0 / 100% 100% no-repeat; mask: var(--roof-mask) 0 0 / 100% 100% no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .45s cubic-bezier(.6, 0, .2, 1);
+  }
+  .btn-primary:hover::before, .btn-outline:hover::before { clip-path: inset(0); }
+}
+
+/* ===== Pàgina 404 ================================================================================================= */
+.lost { text-align: center; }
+.lost-house svg { width: min(100%, 360px); height: auto; }
+.lost-house path { fill: none; stroke: var(--navy); stroke-width: 3; } .lost-house .lost-door { stroke: var(--blue); stroke-dasharray: 1; }
+.lost-house .lost-roof { fill: var(--orange); stroke: none; transition: transform .8s cubic-bezier(.2, .8, .2, 1) .7s, opacity .4s .7s; }
+.lost-wall { stroke-dasharray: 1; transition: stroke-dashoffset 1s ease-in-out; }
+.js .lost-house:not(.is-drawn) .lost-wall { stroke-dashoffset: 1; } .js .lost-house:not(.is-drawn) .lost-roof { opacity: 0; transform: translateY(-30px); }
+.lost-code { margin: 20px 0 0; font-size: 1.5rem; color: var(--muted); }
+.lost-title { margin: 0 0 14px; font-size: clamp(2.25rem, 5vw, 3.75rem); font-weight: 500; line-height: 1.05; text-wrap: balance; }
+.lost-text { max-width: 46ch; margin: 0 auto 32px; } .lost-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; }
+
+/* ===== Repòs: res no es mou fora de pantalla ni bateja sense parar ================================================ */
+.is-resting, .is-resting *, .is-resting *::before, .is-resting *::after { animation-play-state: paused !important; }
+.wa-float::before { animation-iteration-count: 3; }
+.solvia-cta .btn .icon { animation-iteration-count: 3; }
+
+/* ===== Ús tàctil i lectura ======================================================================================== */
+::selection { background: var(--blue); color: #fff; }
+.text-link { min-height: 44px; display: inline-flex; align-items: center; }
+.person-link { min-height: 44px; }
+.op-switch::before { content: ""; position: absolute; inset: -12px -6px; }
+.wa-float { transition: transform .35s cubic-bezier(.2, .7, .2, 1), opacity .25s; }
+.p-immoble .wa-float { display: none; }   /* la fitxa ja té les tres icones de contacte */
+@media (max-width: 1024px), (pointer: coarse) { .footer-list { gap: 0; } .footer-list a { display: inline-flex; align-items: center; min-height: 44px; line-height: 1.25; } }
+@media (max-width: 760px) {
+  .wa-float { width: 52px; height: 52px; }
+  .wa-float.is-away { transform: translateY(90px); opacity: 0; pointer-events: none; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 28px 20px; padding-block: 40px 28px; }
+  .footer-brand, .footer-grid > :last-child { grid-column: 1 / -1; }
+  .footer-bottom-links { flex-wrap: wrap; gap: 0 24px; } .footer-bottom-links > * { display: inline-flex; align-items: center; min-height: 44px; }
+  .footer-bottom { padding-bottom: 84px; }
+  /* Serveis: icona i títol en una sola línia; la pàgina s'escurça sense treure res */
+  .service-card { display: grid; grid-template-columns: 52px 1fr; column-gap: 16px; align-items: center; padding: 22px 20px 12px; }
+  .service-card > * { grid-column: 1 / -1; } .service-card > .service-top { grid-column: 1; margin: 0 0 12px; } .service-card > .service-title { grid-column: 2; margin: 0 0 12px; }
+  .service-icon { width: 52px; height: 52px; border-radius: 14px; } .service-icon .mask-icon { width: 34px; height: 34px; }
+  .service-card .checks { margin-bottom: 6px; } .service-bignum { display: none; }
+}
+@media (max-width: 380px) { .promo-cta.promo-cta { width: 100%; letter-spacing: .1em; padding-inline: 18px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .roofline i, .roofline path, .plan *, .building *, .lost-house *, .cota, .cota::before, .btn::before, .section-title::after { transition: none !important; }
+}
+
+/* Menú obert a ordinador: el logotip es queda centrat i no toca l'idioma */
+@media (min-width: 901px) and (max-width: 1700px) { .menu-open .menu-text { display: none; } .menu-open .nav-list { gap: 18px; } }
+.building text, .plan text { font-variant-numeric: lining-nums; }
+.lost-house svg { display: block; margin-inline: auto; }
+.plan-walls .w-win { stroke: #fff; }
+.lang-other { position: relative; } .lang-other::before { content: ""; position: absolute; inset: -7px -4px; }
+.review-source { color: #047857; }
+.results-clear { margin: -22px 0 32px; text-align: center; } .results-clear .link-btn { min-height: 44px; }
+main a[href^="tel"]:not(.btn, .icon-btn) { display: inline-flex; align-items: center; min-height: 44px; }
+@media (max-width: 760px) { .gallery-main .carousel-arrow { display: grid; width: 44px; height: 44px; } }
+@media (min-width: 900px) and (max-width: 1040px) { .rating { grid-template-columns: auto 1fr; gap: 32px; } .rating-verified { padding-left: 32px; } .rating-cta { grid-column: 1 / -1; } }
+@media (max-width: 1024px) { .footer-bottom-links { flex-wrap: wrap; gap: 0 24px; } .footer-bottom-links > * { display: inline-flex; align-items: center; min-height: 44px; } }

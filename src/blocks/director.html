@@ -2,13 +2,7 @@
     <section class="section dir-hero" aria-labelledby="dir-title">
       <div class="dir-giant" aria-hidden="true" data-reveal data-parallax><span data-count="50" data-count-delay="500" data-count-duration="2600">50</span></div>
       <div class="container dir-hero-inner">
-        <div class="dir-roof" data-reveal aria-hidden="true">
-          <svg viewBox="0 0 1000 190">
-            <path class="dir-roof-line" d="M 30 176 L 500 26 L 970 176" pathLength="1"/>
-            <path class="dir-roof-shine" d="M 30 176 L 500 26 L 970 176" pathLength="1"/>
-            <circle class="dir-roof-dot" cx="500" cy="26" r="11"/>
-          </svg>
-        </div>
+        <div class="dir-roof">{{{roof}}}</div>
         <p class="eyebrow eyebrow--light" data-reveal>{{director.eyebrow}}</p>
         <h1 class="serif dir-title" id="dir-title" data-reveal>{{director.title}} <em>{{director.titleEm}}</em></h1>
       </div>
@@ -43,11 +37,12 @@
 
     <section class="section section--tint rounded-top dir-steps" aria-labelledby="steps-title">
       <div class="container">
+        <div class="roof-scroller" data-roof-scroller>
+          <div class="roof-pin">
         <div class="section-head section-head--center" data-reveal>
           <p class="eyebrow">{{director.stepsEyebrow}}</p>
           <h2 class="section-title" id="steps-title">{{director.stepsTitle}}</h2>
         </div>
-        <div class="roof-scroller" data-roof-scroller>
           <div class="roof-steps" data-roof>
             <svg class="roof-house" viewBox="0 0 104 52" aria-hidden="true">
               <path class="rh-wall" d="M10 52 V8 M94 52 V8" pathLength="1"/>
@@ -69,6 +64,7 @@
               </li>
               {{/each}}
             </ol>
+          </div>
           </div>
         </div>
       </div>

@@ -1,6 +1,7 @@
     <!-- SOM INLLOBSA (resum a la portada) -->
     <section class="section teaser" aria-labelledby="teaser-title">
       <div class="container">
+        <div class="teaser-grid">
         <div class="teaser-box">
           <h2 class="serif teaser-title" id="teaser-title">{{home.teaserTitle}}</h2>
           <p class="teaser-text">{{home.teaserText}}</p>
@@ -8,6 +9,11 @@
             <a class="btn btn-primary" href="{{u.nosaltres}}">{{nav.about}}</a>
             <a class="btn btn-outline" href="{{u.serveis}}#valoracio">{{nav.valuation}}</a>
           </p>
+        </div>
+        <figure class="teaser-plan" data-sell="{{home.planBuyN}}" data-rent="{{home.planRentN}}">
+          {{{plan}}}
+          <figcaption>{{home.planHint}}</figcaption>
+        </figure>
         </div>
       </div>
       <div class="word-marquee" aria-hidden="true" data-swipe-marquee="55">

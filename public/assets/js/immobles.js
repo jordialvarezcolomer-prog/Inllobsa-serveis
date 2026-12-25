@@ -70,27 +70,29 @@
   const title = (p) => `${typeName(p)} – ${p.ciutat}`;
   const detailHref = (p) => `${urls.detail}?ref=${encodeURIComponent(p.ref)}${p._op ? '' : ''}`;
   const num = (n) => (n ? nf.format(n) : '0');
+  // Inmovilla en serveix una versió petita (400 px) de cada foto: «29-1.jpg» → «29-1s.jpg»
+  const small = (u) => String(u).replace(/(\d)(\.\w+)$/, '$1s$2');
 
-  const specs = (p) => `
-    <dl class="prop-specs">
-      <div><dt>${esc(T.ref)}</dt><dd>${esc(p.ref)}</dd></div>
-      <div><dt>${esc(T.m2).replace('M²', 'M<sup>2</sup>')}</dt><dd>${num(p.m2)}</dd></div>
-      <div><dt>${esc(T.hab)}</dt><dd>${num(p.hab)}</dd></div>
-      <div><dt>${esc(T.wc)}</dt><dd>${num(p.banys)}</dd></div>
-    </dl>`;
+  // Només les dades que tenen sentit: un pàrquing no ensenya «Hab. 0»
+  const specs = (p) => {
+    const rows = [[esc(T.ref), esc(p.ref)], [esc(T.m2).replace('M²', 'M<sup>2</sup>'), p.m2 && num(p.m2)], [esc(T.hab), p.hab && num(p.hab)], [esc(T.wc), p.banys && num(p.banys)]];
+    return `<dl class="prop-specs">${rows.filter(([, v]) => v).map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>`;
+  };
 
   const card = (p, op, tag = 'li') => `
     <${tag} class="prop">
-      <a class="prop-link" href="${detailHref(p)}" aria-label="${esc(title(p))} · ${esc(T.ref)} ${esc(p.ref)}">
+      <a class="prop-link" href="${detailHref(p)}" aria-label="${esc(title(p))}${p.zona ? `, ${esc(p.zona)}` : ''} · ${esc(T.ref)} ${esc(p.ref)}">
         <span class="prop-media">
-          <span class="prop-photo">
+          <span class="prop-photo" style="background-image:url('${esc(small(p.fotos[0]))}')">
             <img class="ph1" src="${esc(p.fotos[0])}" alt="" loading="lazy" decoding="async" width="640" height="480">
             ${p.fotos[1] ? `<img class="ph2" data-src="${esc(p.fotos[1])}" alt="" decoding="async" width="640" height="480">` : ''}
-            <span class="prop-arrow" aria-hidden="true">↗</span>
+            ${p.m2 ? `<span class="cota" aria-hidden="true"><b>${num(p.m2)} m²</b></span>` : ''}
+            <span class="prop-arrow" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span>
           </span>
           <span class="prop-more">${esc(T.moreInfo)}</span>
         </span>
         <span class="prop-title serif">${esc(title(p))}</span>
+        ${p.zona && !/^catalu/i.test(p.zona) ? `<span class="prop-zone">${esc(p.zona.replace(/´/g, "'"))}</span>` : ''}
         <span class="prop-price serif" data-n="${priceNum(p, op)}">${price(p, op)}</span>
       </a>
       ${specs(p)}
@@ -144,13 +146,30 @@
     });
   }
 
+  // En tornar enrere amb el navegador, els camps buits del cercador es tornen a activar
+  addEventListener('pageshow', () => { if (finder) $$('select, input', finder).forEach((el) => { el.disabled = false; }); });
+
+  /* ---- Plànol de la portada: cada estança diu quants immobles hi ha ara mateix ------------------------------ */
+  const plan = $('.plan');
+  if (plan) {
+    load().then((items) => {
+      [['[data-plan-buy]', 'sell'], ['[data-plan-rent]', 'rent']].forEach(([sel, key]) => {
+        const el = $(sel, plan);
+        const tpl = plan.parentElement.dataset[key];
+        const n = items.filter((p) => p[key]).length;
+        if (el && tpl && n) el.textContent = fill(tpl, { n });
+      });
+    }).catch(() => {});
+  }
+
   /* ---- Promoció: banner a pantalla completa. Fotos de l'immoble cada 3 s, preu i dades en directe;
           s'amaga sol si l'immoble ja no és a Inmovilla ------------------------------------------------- */
   const promo = $('[data-promo]');
   if (promo) {
     load().then((items) => {
       const p = items.find((x) => String(x.ref) === promo.dataset.ref);
-      if (!p) { promo.hidden = true; return; }
+      // Sense promoció no hi ha vídeo a sota: la capçalera torna a ser blanca i fixa
+      if (!p) { promo.hidden = true; document.body.classList.remove('is-home'); return; }
       // La promoció té diversos pisos: s'ensenya «A partir de» el preu més baix de tots els de la mateixa promoció
       const group = p.promo ? items.filter((x) => x.promo === p.promo && x.sell && x.preuV) : [];
       const low = group.length ? Math.min(...group.map((x) => x.preuV)) : 0;
@@ -164,8 +183,8 @@
       // El vídeo de la promoció es reprodueix en bucle; si el navegador n'impedeix l'autoreproducció, es queda el cartell (foto)
       const vid = $('.promo-video', promo);
       if (vid) {
-        // Al mòbil (o amb estalvi de dades) es carrega la versió lleugera del vídeo
-        const lite = matchMedia('(max-width: 760px)').matches || (navigator.connection && navigator.connection.saveData);
+        // La versió lleugera del mòbil la tria el mateix HTML (<source media>); aquí només es força amb l'estalvi de dades
+        const lite = navigator.connection && navigator.connection.saveData;
         if (lite && vid.dataset.mobile) { vid.src = vid.dataset.mobile; vid.load(); }
         if (reduceMotion) vid.removeAttribute('autoplay'); else { const pl = vid.play(); if (pl && pl.catch) pl.catch(() => {}); }
         // Lleuger paral·laxi en baixar
@@ -307,6 +326,9 @@
       lastShown = Math.min(shown, result.length);
       none.hidden = result.length > 0;
       moreBtn.hidden = result.length <= shown;
+      // «Esborrar filtres» també a la vista quan hi ha resultats, no només quan no n'hi ha cap
+      const filtered = ['tipus', 'poblacio', 'ref', 'sup', 'hab', 'banys'].some((k) => state[k]) || state.car.length > 0;
+      $('[data-clear-row]', listing).hidden = !filtered || !result.length;
     };
 
     const syncUrl = () => {
@@ -327,17 +349,39 @@
     moreBtn.addEventListener('click', () => { shown += PAGE; render(); });
     const promoClear = $('[data-promo-clear]', listing);
     if (promoClear) promoClear.addEventListener('click', () => { state.promo = ''; apply(); });
-    $('[data-clear]', listing).addEventListener('click', () => {
+    $$('[data-clear]', listing).forEach((b) => b.addEventListener('click', () => {
       Object.assign(state, { tipus: '', poblacio: '', ref: '', sup: '', hab: '', banys: '', car: [], promo: '' });
       toForm(); apply();
-    });
+    }));
 
     load().then((data) => {
       items = data;
       fillCities(form.poblacio, items, state.poblacio);
+      // En tornar d'una fitxa: mateixos immobles carregats i mateix punt de la pàgina
+      let saved;
+      const nav = performance.getEntriesByType('navigation')[0];
+      try { if (nav && nav.type === 'back_forward') saved = JSON.parse(sessionStorage.getItem('il-list') || 'null'); } catch { /* sense emmagatzematge */ }
+      if (saved && saved.q === location.search) shown = saved.shown; else saved = null;
       toForm(); render();
+      if (saved) {
+        [...grid.children].forEach((el) => el.classList.add('is-shown'));
+        const at = () => scrollTo({ top: saved.y, behavior: 'instant' });
+        at(); requestAnimationFrame(at);
+      }
+      addEventListener('pagehide', () => {
+        try { sessionStorage.setItem('il-list', JSON.stringify({ q: location.search, y: Math.round(scrollY), shown })); } catch { /* sense emmagatzematge */ }
+      });
     }).catch(() => { countEl.textContent = T.error; });
   }
+
+  /* ---- «Tornar als immobles»: si es ve del llistat, hi torna amb els mateixos filtres i al mateix punt -------- */
+  const back = $('.detail-back a');
+  if (back) back.addEventListener('click', (e) => {
+    try {
+      const from = new URL(document.referrer);
+      if (from.origin === location.origin && from.pathname === urls.list && history.length > 1) { e.preventDefault(); history.back(); }
+    } catch { /* sense referent: enllaç normal */ }
+  });
 
   /* ---- Fitxa ------------------------------------------------------------------ */
   const detail = $('[data-detail]');
@@ -367,6 +411,10 @@
       const map = p.lat && p.lng ? `https://www.google.com/maps/search/?api=1&query=${p.lat},${p.lng}` : '';
       // La descripció s'ensenya en català quan la web és en català (si Inmovilla no la té, en castellà)
       const desc = ((lang === 'ca' && p.descCa) || p.desc || '').split(/\n+/).filter(Boolean).map((l) => `<p>${esc(l)}</p>`).join('');
+      // Altres immobles semblants: mateixa operació i tipus, primer la mateixa població i el preu més proper
+      const val = (x) => (op === 'llogar' ? x.preuA : x.preuV) || 0;
+      const similar = items.filter((x) => x !== p && x.tipus === p.tipus && val(x))
+        .sort((x, y) => ((y.ciutat === p.ciutat) - (x.ciutat === p.ciutat)) || Math.abs(val(x) - val(p)) - Math.abs(val(y) - val(p))).slice(0, 3);
       body.innerHTML = `
         <div class="detail-grid">
           <div class="gallery" data-gallery>
@@ -376,7 +424,7 @@
               <button class="carousel-arrow carousel-next" type="button" aria-label="${esc(T.next)}" data-gnext></button>
               <span class="gallery-count" data-gcount></span>
             </div>
-            <ul class="gallery-thumbs">${p.fotos.map((f, i) => `<li><button type="button" data-i="${i}" aria-label="${esc(T.detail.openPhoto)} ${i + 1}"><img src="${esc(f)}" alt="" loading="lazy"></button></li>`).join('')}</ul>
+            <ul class="gallery-thumbs">${p.fotos.map((f, i) => `<li><button type="button" data-i="${i}" aria-label="${esc(T.detail.openPhoto)} ${i + 1}"><img src="${esc(small(f))}" alt="" loading="lazy" width="96" height="72"></button></li>`).join('')}</ul>
           </div>
           <aside class="detail-side">
             <p class="kicker">${esc(p.zona)}${p.zona ? ' · ' : ''}${esc(p.ciutat)}</p>
@@ -399,7 +447,9 @@
           ${p.features.length ? `<section><h2 class="serif">${esc(T.features)}</h2><ul class="tags">${p.features.map((f) => `<li class="tag">${esc(T.featureNames[f] || f)}</li>`).join('')}</ul></section>` : ''}
           ${desc ? `<section><h2 class="serif">${esc(T.detail.description)}</h2><div class="detail-desc">${desc}</div></section>` : ''}
           ${map ? `<p><a class="text-link" href="${map}" target="_blank" rel="noopener">${esc(T.detail.map)}</a></p>` : ''}
-        </div>`;
+        </div>
+        ${similar.length ? `<section class="similar"><h2 class="serif">${esc(T.detail.similar)}</h2><ul class="prop-grid">${similar.map((x) => card(x, op)).join('')}</ul></section>` : ''}`;
+      revealCards($$('.similar .prop', body));
 
       // Galeria
       let i = 0;
@@ -412,7 +462,9 @@
         main.src = p.fotos[i];
         count.textContent = `${i + 1} / ${p.fotos.length}`;
         thumbs.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
-        thumbs[i]?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: 'smooth' });
+        // Es desplaça només la tira de miniatures, mai la pàgina
+        const li = thumbs[i] && thumbs[i].parentElement;
+        if (li) li.parentElement.scrollTo({ left: li.offsetLeft - (li.parentElement.clientWidth - li.offsetWidth) / 2, behavior: reduceMotion ? 'auto' : 'smooth' });
       };
       $('[data-gprev]', body).addEventListener('click', () => go(i - 1));
       $('[data-gnext]', body).addEventListener('click', () => go(i + 1));

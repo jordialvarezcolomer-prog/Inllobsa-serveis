@@ -306,6 +306,7 @@
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const easeOutBack = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
     const WALL = 52;   // alçada de les parets de la casa (px)
+    const pinned = $('.roof-pin', roofScroller);
     const track = $('.roof-track', roof);
     const house = $('.roof-house', roof);
     // Posa la teulada petita i la casa segons el progrés del final f (0–1): la teulada puja, creix i cau sobre les parets
@@ -346,8 +347,8 @@
       marker.style.top = ''; house.style.top = '';
       if (reduceMotion) { steps.forEach((el) => el.classList.add('is-on')); return; }
       const sr = roofScroller.getBoundingClientRect();
-      const pin = parseFloat(getComputedStyle(roof).top) || 0;
-      const run = (sr.height - roof.offsetHeight) * 0.96;
+      const pin = parseFloat(getComputedStyle(pinned).top) || 0;
+      const run = (sr.height - pinned.offsetHeight) * 0.96;
       const p = clamp((pin - sr.top) / Math.max(1, run));
       const t = clamp(p / 0.5);                 // 0–50 %: la teulada recorre el camí
       const f = clamp((p - 0.5) / 0.5);         // 50–100 %: la casa es construeix

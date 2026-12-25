@@ -125,7 +125,10 @@
         "year": "Hoy",
         "text": "50 años de experiencia al servicio de familias, propietarios y empresas."
       }
-    ]
+    ],
+    "floor1": "1977",
+    "floor2": "1993",
+    "floor3": "Hoy"
   },
   "services": {
     "eyebrow": "Nuestro catálogo",
@@ -552,7 +555,8 @@
       "openPhoto": "Ver la foto",
       "map": "Ver en el mapa",
       "salePrice": "Precio de venta",
-      "rentPrice": "Precio de alquiler"
+      "rentPrice": "Precio de alquiler",
+      "similar": "También te puede interesar"
     },
     "states": {
       "Buen estado": "Buen estado",
@@ -585,6 +589,10 @@
     "cookies": {
       "title": "Política de cookies | Inllobsa",
       "description": "Información sobre las cookies y la configuración de privacidad de esta web."
+    },
+    "404": {
+      "title": "Página no encontrada | Inllobsa",
+      "description": "La página que buscas no existe o ha cambiado de sitio. Te llevamos de vuelta."
     }
   },
   "home": {
@@ -597,7 +605,16 @@
       "Valorar",
       "Manresa",
       "Desde 1977"
-    ]
+    ],
+    "h1": "Inllobsa, inmobiliaria en Manresa desde 1977",
+    "planLabel": "Plano de la web: cada estancia lleva a un apartado",
+    "planDim": "desde 1977",
+    "planHint": "Entra por donde te convenga",
+    "planBuy": "Inmuebles en venta",
+    "planRent": "Inmuebles de alquiler",
+    "planBuyN": "{n} en venta",
+    "planRentN": "{n} de alquiler",
+    "planSell": "Vender"
   },
   "cookies": {
     "title": "Cookies",
@@ -669,5 +686,9 @@
         "text": "Te acompañamos en la negociación, la documentación, el asesoramiento fiscal y los trámites hasta la firma."
       }
     ]
+  },
+  "lost": {
+    "title": "Esta casa no tiene dirección",
+    "text": "La página que buscas no existe o ha cambiado de sitio. Te llevamos de vuelta."
   }
 }

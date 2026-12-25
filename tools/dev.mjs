@@ -23,7 +23,10 @@ createServer(async (req, res) => {
   }
   let file = join(pub, decodeURIComponent(url.pathname));
   if (existsSync(file) && statSync(file).isDirectory()) file = join(file, 'index.html');
-  if (!existsSync(file)) { res.writeHead(404); return res.end('404'); }
+  if (!existsSync(file)) {
+    res.writeHead(404, { 'content-type': types['.html'] });
+    return res.end(readFileSync(join(pub, url.pathname.startsWith('/es/') ? 'es/404.html' : '404.html')));
+  }
   res.writeHead(200, { 'content-type': types[extname(file)] || 'application/octet-stream' });
   res.end(readFileSync(file));
 }).listen(port, () => console.log(`http://localhost:${port}`));

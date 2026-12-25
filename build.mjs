@@ -1,6 +1,7 @@
 // Genera les versions en català (/) i castellà (/es/) a partir de src/template.html
 // i dels fitxers de dades de src/. Sense dependències: `node build.mjs`.
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from 'node:fs';
+import { createHash } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -22,6 +23,12 @@ const digits = (s) => String(s).replace(/\D/g, '');
 // Icona en mapa de bits que s'acoloreix amb CSS (color actual)
 const maskStyle = (url) => `-webkit-mask-image:url(${url});mask-image:url(${url})`;
 const waLink = (number, text) => `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
+
+const stamps = new Map();
+const stamp = (file) => {
+  if (!stamps.has(file)) stamps.set(file, createHash('sha1').update(readFileSync(join(out, file))).digest('hex').slice(0, 8));
+  return stamps.get(file);
+};
 
 function lookup(path, scopes, optional = false) {
   for (const scope of scopes) {
@@ -105,7 +112,7 @@ for (const [code, dict] of Object.entries(langs)) {
       lang: code,
       p: dict.props,
       site: { whatsapp: site.whatsapp, phone: site.phone, phoneHref: site.phoneHref, email: site.email },
-      urls: { list: isDefault ? '/immobles/' : '/es/immobles/', detail: isDefault ? '/immoble/' : '/es/immoble/' },
+      urls: { list: isDefault ? '/immobles/' : '/es/immobles/', detail: isDefault ? '/immoble/' : '/es/immoble/', services: isDefault ? '/serveis/' : '/es/serveis/' },
     }).replace(/</g, '\\u003c'),
     base: isDefault ? '' : '../',
     otherLang: isDefault ? 'es' : 'ca',
@@ -153,6 +160,7 @@ for (const [code, dict] of Object.entries(langs)) {
     { slug: 'immobles', file: 'immobles' },
     { slug: 'immoble', file: 'immoble' },
     { slug: 'cookies', file: 'cookies' },
+    { slug: '404', file: '404' },
   ];
   for (const pg of pages) {
     const home = pg.slug === '';
@@ -164,8 +172,12 @@ for (const [code, dict] of Object.entries(langs)) {
       otherHref: home ? (isDefault ? '/es/' : '/') : `${isDefault ? '/es' : ''}/${pg.slug}/`,
       meta: home ? dict.meta : { ...dict.meta, ...(dict.pages?.[pg.slug] || {}), ...(pg.slug.startsWith('immobl') ? { title: dict.props.metaTitle, description: dict.props.metaDescription } : {}) },
       pageTitle: dict.props.pageTitle,
-      bodyClass: home ? 'is-home' : '',
+      bodyClass: home ? 'is-home' : `p-${pg.slug}`,
     };
+    // Dibuixos compartits (src/partials): teulada del logotip, línia del peu, plànol navegable i edifici de la història
+    for (const [k, f] of [['roof', 'roof'], ['footerRoof', 'footer-roof'], ['plan', 'plan'], ['building', 'building']]) {
+      pageCtx[k] = render(read(`src/partials/${f}.html`), [pageCtx]).trim();
+    }
     const main = pg.file
       ? render(read(`src/pages/${pg.file}.html`), [pageCtx])
       : pg.blocks.map((n) => render(read(`src/blocks/${n}.html`), [pageCtx])).join('\n');
@@ -175,6 +187,16 @@ for (const [code, dict] of Object.entries(langs)) {
       .replace(/<link rel="alternate" hreflang="ca" href="[^"]*">/, `<link rel="alternate" hreflang="ca" href="${site.url}${caPath}">`)
       .replace(/<link rel="alternate" hreflang="es" href="[^"]*">/, `<link rel="alternate" hreflang="es" href="${site.url}/es${caPath}">`)
       .replace(/<link rel="alternate" hreflang="x-default" href="[^"]*">/, `<link rel="alternate" hreflang="x-default" href="${site.url}${caPath}">`);
+    // Cada CSS/JS porta l'empremta del seu contingut (?v=…): els canvis es veuen sempre, encara que el navegador en guardi còpia
+    html = html.replace(/((?:src|href)=")((?:\.\.\/)*)(assets\/(?:css|js)\/[\w.-]+)"/g, (_, attr, up, file) => `${attr}${up}${file}?v=${stamp(file)}"`);
+    if (pg.slug === '404') {
+      // Pàgina d'error: Cloudflare serveix la 404.html més propera; se serveix des de qualsevol adreça, així que els recursos van des de l'arrel
+      html = html.replace(/((?:src|href)="|url\()(?:\.\.\/)+assets\//g, '$1/assets/').replace('</title>', '</title>\n  <meta name="robots" content="noindex">');
+      const d404 = isDefault ? out : join(out, code);
+      writeFileSync(join(d404, '404.html'), html);
+      console.log(`✓ ${join(d404, '404.html').replace(root + '/', '')}`);
+      continue;
+    }
     const dir = home ? (isDefault ? out : join(out, code)) : join(isDefault ? out : join(out, code), pg.slug);
     mkdirSync(dir, { recursive: true });
     writeFileSync(join(dir, 'index.html'), html);
