@@ -9,7 +9,7 @@
 .roof-ink { fill: none; stroke: var(--orange); stroke-width: 74; stroke-dasharray: 1 1.1; }
 .roof-nib { fill: #f0785c; opacity: 0; offset-path: path("M8 184 500 38 992 184"); offset-rotate: 0deg; }
 @media (prefers-reduced-motion: no-preference) {
-  .js   .js .roof-ink { animation: roof-ink 1.9s calc(480ms - var(--t)) both; }
+  .js .roof-ink { animation: roof-ink 1.9s calc(480ms - var(--t)) both; }
   .js .roof-nib { animation: roof-nib 1.9s calc(480ms - var(--t)) both; }
   .js .dir-hero .eyebrow, .js .dir-hero .dir-title { transition-delay: max(0ms, calc(1500ms - var(--roof-t, 0ms))) !important; }
 }
