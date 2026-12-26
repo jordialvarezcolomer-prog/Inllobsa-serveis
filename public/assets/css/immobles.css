@@ -941,17 +941,26 @@ body.is-leaving main#main, body.is-leaving .site-footer { opacity: 0; transform:
 .roof-track { position: relative; height: 3px; margin: 8px 12.5% 0; background: rgb(48 66 95 / .18); border-radius: 3px; }
 .roof-fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--orange); border-radius: 3px; }
 .roof-marker { position: absolute; left: 0; top: -17px; width: 40px; margin-left: -20px; transform-origin: 50% 100%; }
-.roof-marker svg { display: block; width: 100%; height: auto; fill: none; stroke: var(--orange); stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; filter: drop-shadow(0 4px 6px rgb(201 72 47 / .35)); }
+.roof-marker svg { display: block; width: 100%; height: auto; overflow: visible; fill: var(--orange); filter: drop-shadow(0 4px 6px rgb(201 72 47 / .35)); }
 /* La casa que es construeix sobre el pas 04 */
-.roof-house { position: absolute; left: 87.5%; top: -44px; width: 104px; height: 52px; margin-left: -52px; overflow: visible; pointer-events: none; }
-.roof-house path, .roof-house rect { fill: none; stroke-linecap: round; stroke-linejoin: round; }
-.rh-wall { stroke: var(--navy); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--w, 0)); }
-.rh-door { stroke: var(--orange); stroke-width: 3; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--d, 0)); }
-.rh-win { stroke: var(--navy); stroke-width: 2.5; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--d, 0)); }
-.rh-light { fill: rgb(201 72 47 / 0); transition: fill .5s ease; }
-.roof-steps.is-built .rh-light { fill: rgb(255 196 130 / .95); }
+.roof-house { position: absolute; left: 87.5%; top: -117px; width: 200px; height: 125px; margin-left: -100px; overflow: visible; pointer-events: none; stroke-linejoin: round; stroke-linecap: round; }
+@media (min-width: 901px) { .roof-steps { margin-top: 48px; } }
+/* Primer el terra i les parets, després els detalls; en acabar s'encenen els llums */
+.rh-ground { fill: none; stroke: var(--navy); stroke-width: 2; opacity: var(--w, 0); }
+.rh-shell { fill: #fff; fill-opacity: var(--w, 0); stroke: var(--navy); stroke-width: 2; stroke-dasharray: 1; stroke-dashoffset: calc(1 - var(--w, 0)); opacity: min(1, var(--w, 0) * 20); }
+.rh-details { opacity: var(--d, 0); transform: translateY(calc((1 - var(--d, 0)) * 6px)); }
+.rh-shade { fill: var(--tint-2, #dbe6f3); }
+.rh-chimney { fill: var(--navy); }
+.rh-glass { fill: var(--tint-2, #dbe6f3); stroke: var(--navy); stroke-width: 2; transition: fill .6s ease; }
+.rh-bar { fill: none; stroke: var(--navy); stroke-width: 1.2; }
+.rh-sill { fill: var(--navy); }
+.rh-door { fill: var(--blue); stroke: var(--navy); stroke-width: 2; }
+.rh-panel { fill: none; stroke: #9cc0ea; stroke-width: 1; }
+.rh-knob { fill: var(--orange); }
+.rh-bush { fill: #9fb0c6; }
+.roof-steps.is-built .rh-glass { fill: #ffd29a; }
 .rh-smoke circle { fill: rgb(48 66 95 / .22); opacity: 0; }
-.roof-steps.is-built .rh-smoke circle { animation: rh-smoke 2.6s ease-out infinite; }
+.roof-steps.is-built .rh-smoke circle { animation: rh-smoke 2.6s ease-out 3 both; }
 .roof-steps.is-built .rh-smoke circle:nth-child(2) { animation-delay: .9s; } .roof-steps.is-built .rh-smoke circle:nth-child(3) { animation-delay: 1.8s; }
 @keyframes rh-smoke { 0% { opacity: .7; transform: translate(0, 0) scale(.5); } 100% { opacity: 0; transform: translate(10px, -34px) scale(1.7); } }
 .roof-steps.is-built .roof-marker svg { filter: drop-shadow(0 6px 10px rgb(201 72 47 / .5)); }
@@ -975,9 +984,9 @@ body.is-leaving main#main, body.is-leaving .site-footer { opacity: 0; transform:
   .roof-steps.is-vertical .roof-track { display: block; position: absolute; left: 50%; top: 0; width: 3px; height: 0; margin: 0 0 0 -1.5px; }
   .roof-steps.is-vertical .roof-fill { top: 0; bottom: auto; width: 100%; height: 0; }
   .roof-steps.is-vertical .roof-marker { display: block; left: 50%; margin-left: -20px; top: 0; }
-  .roof-steps.is-vertical .roof-house { display: block; left: 50%; margin-left: -52px; top: 0; }
+  .roof-steps.is-vertical .roof-house { display: block; left: 50%; margin-left: -100px; top: 0; }
   .roof-steps .roof-step::before, .roof-steps .roof-step.is-on::before { display: none !important; }
-  .roof-steps.is-vertical .roof-step:nth-child(4) { margin-top: 112px; }   /* lloc per a la casa */
+  .roof-steps.is-vertical .roof-step:nth-child(4) { margin-top: 178px; }   /* lloc per a la casa */
 }
 @media (prefers-reduced-motion: reduce) {
   .roof-scroller { height: auto; } .roof-pin { position: static; }
@@ -1061,7 +1070,7 @@ body.is-leaving main#main, body.is-leaving .site-footer { opacity: 0; transform:
 /* Equip: cada nom porta el seu subratllat taronja, com el de la Sita a Serveis */
 .person-name { display: block; width: fit-content; padding-bottom: 8px; background: linear-gradient(var(--orange), var(--orange)) no-repeat 0 100% / 70% 2px; }
 .person:nth-child(even) .person-name { margin-left: auto; background-position: 100% 100%; }
-@media (max-width: 1079px) {
+@media (max-width: 859px) {
   .person .person-name, .person:nth-child(even) .person-name { margin-inline: auto; background-position: 50% 100%; background-size: 70% 2px; }
 }
 .person:hover .person-name { background-size: 100% 2px; }
@@ -1080,7 +1089,7 @@ body.is-leaving main#main, body.is-leaving .site-footer { opacity: 0; transform:
 /* Evita qualsevol moviment lateral de la pàgina al mòbil (decoracions que sobresurten, animacions d'entrada…) */
 html, body { overflow-x: clip; }
 /* Equip a ordinador: el nom s'alinea amb el costat del text de cada persona */
-@media (min-width: 1080px) {
+@media (min-width: 900px) {
   .person:nth-child(odd) .person-name { margin-left: auto; background-position: 100% 100%; }
   .person:nth-child(even) .person-name { margin-left: 0; background-position: 0 100%; }
 }

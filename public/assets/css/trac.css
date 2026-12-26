@@ -6,16 +6,13 @@
 .dir-hero { padding-top: clamp(64px, 8vw, 120px); }
 .dir-roof { width: min(100%, 860px); margin: 0 auto clamp(18px, 2.4vw, 34px); }
 .roof { display: block; width: 100%; height: auto; overflow: visible; --t: var(--roof-t, 0ms); }
-.roof-guides path { fill: none; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-dasharray: 1; opacity: .2; }
 .roof-ink { fill: none; stroke: var(--orange); stroke-width: 74; stroke-dasharray: 1 1.1; }
-.roof-nib { fill: #fff; opacity: 0; offset-path: path("M8 193 500 47 992 193"); offset-rotate: 0deg; }
+.roof-nib { fill: #f0785c; opacity: 0; offset-path: path("M8 184 500 38 992 184"); offset-rotate: 0deg; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .roof-guides path { animation: roof-guide .65s cubic-bezier(.5, 0, .2, 1) calc(120ms - var(--t)) both; }
-  .js .roof-ink { animation: roof-ink 1.9s calc(480ms - var(--t)) both; }
+  .js   .js .roof-ink { animation: roof-ink 1.9s calc(480ms - var(--t)) both; }
   .js .roof-nib { animation: roof-nib 1.9s calc(480ms - var(--t)) both; }
   .js .dir-hero .eyebrow, .js .dir-hero .dir-title { transition-delay: max(0ms, calc(1500ms - var(--roof-t, 0ms))) !important; }
 }
-@keyframes roof-guide { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
 /* La mà arrenca a poc a poc, frena al carener, i baixa més decidida */
 @keyframes roof-ink {
   0% { stroke-dashoffset: 1; animation-timing-function: cubic-bezier(.55, .05, .3, 1); }
@@ -86,17 +83,24 @@
 .js .plan:not(.is-drawn) :is(.room text, .room-stuff, .plan-doors path, .w-win, .plan-dim text) { opacity: 0; }
 
 /* ===== Edifici de la història (Nosaltres): una planta per etapa =================================================== */
-.building { display: block; width: min(100%, 420px); height: auto; margin-top: 40px; }
-.building path { fill: none; stroke: var(--navy); stroke-width: 2; }
-.building .b-line { stroke: #9fb0c6; stroke-width: 1.5; } .building .b-dim { stroke: var(--orange); stroke-width: 1.5; }
-.building .b-roof { fill: var(--orange); stroke: none; }
+.building { display: block; width: min(100%, 440px); height: auto; margin-top: 40px; overflow: visible; stroke-linejoin: round; stroke-linecap: round; }
+.building .b-ground { fill: none; stroke: var(--navy); stroke-width: 2; }
+.building .b-face { fill: #fff; stroke: var(--navy); stroke-width: 2; }
+.building .b-shade { fill: var(--tint-2, #dbe6f3); }
+.building .b-slab { fill: var(--navy); }
+.building .b-glass { fill: #cfe0f4; stroke: var(--navy); stroke-width: 1.6; }
+.building .b-bar { fill: none; stroke: var(--navy); stroke-width: 1; }
+.building .b-rail { fill: none; stroke: var(--navy); stroke-width: 1.4; }
+.building .b-door { fill: var(--blue); stroke: var(--navy); stroke-width: 1.6; }
+.building .b-awning { fill: var(--orange); } .building .b-stripe { fill: #fff; opacity: .85; }
+.building .b-leaf { fill: #9fb0c6; }
+.building .b-dim { fill: none; stroke: var(--orange); stroke-width: 1.5; }
+.building .b-roof { fill: var(--orange); }
 .building text { font-family: var(--font-serif); font-size: 25px; font-weight: 600; fill: var(--navy); }
-.b-ground, .b-wall { stroke-dasharray: 1; transition: stroke-dashoffset .8s ease-in-out calc(.3s + var(--f, -1) * .55s); }
-.b-line, .b-dim, .building text { transition: opacity .5s ease calc(.8s + var(--f, 0) * .55s); }
-.b-roof { transition: opacity .4s ease 2.1s, transform .7s cubic-bezier(.2, .8, .2, 1) 2.1s; }
-.js .building:not(.is-drawn) :is(.b-ground, .b-wall) { stroke-dashoffset: 1; }
-.js .building:not(.is-drawn) :is(.b-line, .b-dim, text) { opacity: 0; }
-.js .building:not(.is-drawn) .b-roof { opacity: 0; transform: translateY(-34px); }
+/* Es construeix de baix a dalt: cada planta baixa al seu lloc, i al final la teulada */
+.b-floor { transition: opacity .5s ease calc(.3s + var(--f, 0) * .45s), transform .7s cubic-bezier(.2, .8, .2, 1) calc(.3s + var(--f, 0) * .45s); }
+.b-top { transition: opacity .4s ease 1.7s, transform .7s cubic-bezier(.2, .8, .2, 1) 1.7s; }
+.js .building:not(.is-drawn) :is(.b-floor, .b-top) { opacity: 0; transform: translateY(-28px); }
 
 /* ===== Targetes d'immoble ========================================================================================= */
 .prop-photo { background-size: cover; background-position: center; }
@@ -161,7 +165,7 @@
 @media (max-width: 380px) { .promo-cta.promo-cta { width: 100%; letter-spacing: .1em; padding-inline: 18px; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .roofline i, .roofline path, .plan *, .building *, .lost-house *, .cota, .cota::before, .btn::before, .section-title::after { transition: none !important; }
+  .roofline i, .roofline path, .plan *, .b-floor, .b-top, .lost-house *, .cota, .cota::before, .btn::before, .section-title::after { transition: none !important; }
 }
 
 /* Menú obert a ordinador: el logotip es queda centrat i no toca l'idioma */

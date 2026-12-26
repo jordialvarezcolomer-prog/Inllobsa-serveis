@@ -409,7 +409,7 @@ figure { margin: 0; }
 .person:nth-child(even) .person-photo { order: 2; }
 .person:nth-child(even) .person-body { text-align: right; }
 .person:nth-child(even) .person-actions { justify-items: end; }
-@media (min-width: 1080px) {
+@media (min-width: 900px) {
   .team-zigzag { grid-template-columns: 1fr 1fr; column-gap: 96px; row-gap: 56px; padding-bottom: 140px; }
   .team-zigzag::before { content: ""; position: absolute; top: 0; bottom: 140px; left: 50%; width: 1px; background: var(--line); }
   .person { grid-template-columns: 220px 1fr; gap: 28px; }
@@ -834,8 +834,8 @@ figure { margin: 0; }
 }
 
 /* Equip al mòbil: foto a dalt i text a sota, centrat; així el text no es talla ni es tapa amb la foto */
-@media (max-width: 1079px) {
-  .team-zigzag { gap: 44px 28px; }
+@media (max-width: 859px) {
+  .team-zigzag { gap: 44px; }
   .person, .person:nth-child(even) { grid-template-columns: 1fr; justify-items: center; gap: 18px; text-align: center; }
   .person-photo, .person:nth-child(even) .person-photo { order: 0; width: min(240px, 70%); }
   .person-body, .person:nth-child(even) .person-body { text-align: center; width: 100%; }
@@ -849,4 +849,10 @@ figure { margin: 0; }
   .verified-title { white-space: normal; font-size: 1rem; }
   .verified-badge { width: 56px; height: 56px; }
 }
-@media (min-width: 600px) and (max-width: 1079px) { .team-zigzag { grid-template-columns: 1fr 1fr; } }
+/* Entre 900 i 1080 px: mateix ziga-zaga, amb fotos més estretes perquè els textos hi càpiguen */
+@media (min-width: 900px) and (max-width: 1079px) {
+  .team-zigzag .person:nth-child(odd) { grid-template-columns: 1fr 150px; gap: 18px; }
+  .team-zigzag .person:nth-child(even) { grid-template-columns: 150px 1fr; gap: 18px; }
+  .team-zigzag .person-body { min-width: 0; overflow-wrap: anywhere; }
+  .team-zigzag .person-link { font-size: .75rem; }
+}

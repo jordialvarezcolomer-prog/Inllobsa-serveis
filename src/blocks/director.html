@@ -44,16 +44,25 @@
           <h2 class="section-title" id="steps-title">{{director.stepsTitle}}</h2>
         </div>
           <div class="roof-steps" data-roof>
-            <svg class="roof-house" viewBox="0 0 104 52" aria-hidden="true">
-              <path class="rh-wall" d="M10 52 V8 M94 52 V8" pathLength="1"/>
-              <path class="rh-door" d="M44 52 V30 H60 V52" pathLength="1"/>
-              <rect class="rh-light" x="70" y="22" width="16" height="14" rx="1"/>
-              <path class="rh-win" d="M70 22 H86 V36 H70 Z M78 22 V36" pathLength="1"/>
-              <g class="rh-smoke"><circle cx="84" cy="-26" r="5"/><circle cx="84" cy="-26" r="5"/><circle cx="84" cy="-26" r="5"/></g>
+            <svg class="roof-house" viewBox="0 0 160 100" aria-hidden="true">
+              <path class="rh-ground" d="M6 99H154"/>
+              <g class="rh-details"><path class="rh-chimney" d="M107 14h13v30h-13zM105 12h17v4h-17z"/></g>
+              <path class="rh-shell" pathLength="1" d="M30 99V52L80 20 130 52V99Z"/>
+              <g class="rh-details">
+                <path class="rh-shade" d="M119 46.500 129 53V98H119z"/>
+                <path class="rh-shade" d="M31 92H129V98H31z"/>
+                <circle class="rh-glass" cx="80" cy="42" r="8"/><path class="rh-bar" d="M80 34v16M72 42h16"/>
+                <path class="rh-glass" d="M39 62h22v19H39zM99 62h22v19H99z"/><path class="rh-bar" d="M50 62v19M39 70h22M110 62v19M99 70h22"/>
+                <path class="rh-sill" d="M36 81h28v3.500H36zM96 81h28v3.500H96z"/>
+                <path class="rh-door" d="M70 98V71a10 9 0 0 1 20 0V98Z"/><path class="rh-panel" d="M74 74h12v8H74zM74 86h12v8H74z"/><circle class="rh-knob" cx="86" cy="84" r="1.800"/>
+                <path class="rh-sill" d="M66 98h28v2.500H66z"/>
+                <path class="rh-bush" d="M10 98a7 7 0 0 1 7-9 8 8 0 0 1 12 9zM132 98a8 8 0 0 1 11-9 7 7 0 0 1 8 9z"/>
+              </g>
+              <g class="rh-smoke"><circle cx="114" cy="4" r="5"/><circle cx="114" cy="4" r="5"/><circle cx="114" cy="4" r="5"/></g>
             </svg>
             <div class="roof-track" aria-hidden="true">
               <i class="roof-fill"></i>
-              <span class="roof-marker"><svg viewBox="0 0 40 24"><path d="M3 21 20 4l17 17"/></svg></span>
+              <span class="roof-marker"><svg viewBox="0 0 40 24"><path d="M0 19 18.8 7.25q1.2-.75 2.4 0L40 19v3L21.2 10.25q-1.2-.75-2.4 0L0 22z"/></svg></span>
             </div>
             <ol class="roof-list">
               {{#each director.steps}}

@@ -1,19 +1,30 @@
 <svg class="building" viewBox="0 0 420 430" data-draw aria-hidden="true" focusable="false">
-  <path class="b-ground" pathLength="1" d="M0 400H420"/>
   <g class="b-floor" style="--f:0">
-    <path class="b-wall" pathLength="1" d="M90 400V300H330V400"/>
-    <path class="b-line" d="M112 400V326H164V400M112 344H164M186 326H308V378H186ZM247 326V378"/>
+    <path class="b-face" d="M90 300H330V400H90Z"/><path class="b-shade" d="M302 302H329V398H302Z"/>
+    <path class="b-door" d="M110 400V342a20 18 0 0 1 40 0v58Z"/><path class="b-bar" d="M130 325v75M117 352h8M135 352h8"/>
+    <path class="b-glass" d="M180 332h132v54H180z"/><path class="b-bar" d="M224 332v54M268 332v54"/><path class="b-slab" d="M176 386h140v6H176z"/>
+    <path class="b-awning" d="M178 312H314L322 334H170Z"/><path class="b-stripe" d="M197 312h13l-3 22h-13zM223 312h13l-3 22h-13zM249 312h13l-3 22h-13zM275 312h13l-3 22h-13zM301 312h13l-3 22h-13z"/>
     <path class="b-dim" d="M90 350H64M58 344 70 356"/><text x="0" y="357">{{about.floor1}}</text>
   </g>
   <g class="b-floor" style="--f:1">
-    <path class="b-wall" pathLength="1" d="M90 300V200H330V300"/>
-    <path class="b-line" d="M114 224H158V276H114ZM136 224V276M188 224H232V276H188ZM210 224V276M262 224H306V276H262ZM284 224V276"/>
+    <path class="b-face" d="M90 200H330V300H90Z"/><path class="b-shade" d="M302 202H329V298H302Z"/>
+    <path class="b-glass" d="M110 226h40v52h-40z"/><path class="b-bar" d="M130 226v52M110 243h40"/><path class="b-slab" d="M106 278h48v4h-48z"/>
+    <path class="b-glass" d="M188 222h52v66h-52z"/><path class="b-bar" d="M214 222v66M188 240h52"/>
+    <path class="b-slab" d="M170 288h88v5h-88z"/><path class="b-rail" d="M174 268h80M180 268v20M188 268v20M196 268v20M204 268v20M212 268v20M220 268v20M228 268v20M236 268v20M244 268v20M174 268v20M254 268v20"/>
+    <path class="b-glass" d="M272 226h40v52h-40z"/><path class="b-bar" d="M292 226v52M272 243h40"/><path class="b-slab" d="M268 278h48v4h-48z"/>
+    <path class="b-slab" d="M84 197H336V204H84Z"/>
     <path class="b-dim" d="M90 250H64M58 244 70 256"/><text x="0" y="257">{{about.floor2}}</text>
   </g>
   <g class="b-floor" style="--f:2">
-    <path class="b-wall" pathLength="1" d="M90 200V100H330V200"/>
-    <path class="b-line" d="M114 124H158V176H114ZM136 124V176M184 124H236V200M184 124V200M210 124V200M180 176H240M262 124H306V176H262ZM284 124V176"/>
+    <path class="b-face" d="M90 100H330V200H90Z"/><path class="b-shade" d="M302 102H329V198H302Z"/>
+    <path class="b-glass" d="M110 126h40v52h-40z"/><path class="b-bar" d="M130 126v52M110 143h40"/><path class="b-slab" d="M106 178h48v4h-48z"/>
+    <path class="b-glass" d="M188 122h52v66h-52z"/><path class="b-bar" d="M214 122v66M188 140h52"/>
+    <path class="b-slab" d="M170 188h88v5h-88z"/><path class="b-rail" d="M174 168h80M180 168v20M188 168v20M196 168v20M204 168v20M212 168v20M220 168v20M228 168v20M236 168v20M244 168v20M174 168v20M254 168v20"/>
+    <path class="b-glass" d="M272 126h40v52h-40z"/><path class="b-bar" d="M292 126v52M272 143h40"/><path class="b-slab" d="M268 178h48v4h-48z"/>
+    <path class="b-slab" d="M84 97H336V104H84Z"/>
     <path class="b-dim" d="M90 150H64M58 144 70 156"/><text x="0" y="157">{{about.floor3}}</text>
   </g>
-  <path class="b-roof" d="M62 88 202 47q8-2 16 0L358 88V101L218 60q-8-2-16 0L62 101z"/>
+  <g class="b-top"><path class="b-roof" d="M62 88 202 47q8-2 16 0L358 88v9L218 56q-8-2-16 0L62 97z"/><path class="b-face" d="M90 99V88L204 55q6-1.500 12 0L330 88v11Z"/><circle class="b-glass" cx="210" cy="78" r="9"/></g>
+  <path class="b-ground" d="M0 400H420"/>
+  <path class="b-bar" d="M376 400v-34"/><circle class="b-leaf" cx="376" cy="354" r="20"/><circle class="b-leaf" cx="363" cy="366" r="12"/><circle class="b-leaf" cx="389" cy="366" r="12"/>
 </svg>

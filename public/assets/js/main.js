@@ -305,15 +305,17 @@
     const fill = $('.roof-fill', roof);
     const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
     const easeOutBack = (t) => 1 + 2.2 * Math.pow(t - 1, 3) + 1.2 * Math.pow(t - 1, 2);
-    const WALL = 52;   // alçada de les parets de la casa (px)
+    const HOUSE = 125;   // alçada del dibuix de la casa (px)
     const pinned = $('.roof-pin', roofScroller);
     const track = $('.roof-track', roof);
     const house = $('.roof-house', roof);
     // Posa la teulada petita i la casa segons el progrés del final f (0–1): la teulada puja, creix i cau sobre les parets
     const finale = (f, hop) => {
       let ty = 0; let sc = 1;
-      if (f > 0.3 && f <= 0.6) { const u = (f - 0.3) / 0.3; const e = u * u * (3 - 2 * u); ty = 150 * e; sc = 1 + 1.6 * e; }
-      else if (f > 0.6) { const u = (f - 0.6) / 0.4; ty = 150 - (150 - WALL) * easeOutBack(u); sc = 2.6; }
+      // quant ha de pujar la teulada respecte del camí perquè quedi exactament sobre les parets
+      const LAND = track.offsetTop + marker.offsetTop - parseFloat(getComputedStyle(house).top) - 61;
+      if (f > 0.3 && f <= 0.6) { const u = (f - 0.3) / 0.3; const e = u * u * (3 - 2 * u); ty = 150 * e; sc = 1 + 3 * e; }
+      else if (f > 0.6) { const u = (f - 0.6) / 0.4; ty = 150 - (150 - LAND) * easeOutBack(u); sc = 4; }
       marker.style.transform = `translateY(${(-(ty + hop)).toFixed(1)}px) scale(${sc.toFixed(3)})`;
       roof.style.setProperty('--w', clamp(f / 0.22).toFixed(3));
       roof.style.setProperty('--d', clamp((f - 0.2) / 0.16).toFixed(3));
@@ -332,8 +334,8 @@
       track.style.top = `${y1}px`;
       track.style.height = `${yEnd - y1}px`;
       fill.style.height = `${my - y1}px`;
-      marker.style.top = `${my - 17}px`;
-      house.style.top = `${yEnd - WALL}px`;
+      marker.style.top = `${my - y1 - 17}px`;   // la teulada és dins la pista, que comença a y1
+      house.style.top = `${yEnd - HOUSE}px`;
       const f = reduceMotion ? 1 : clamp((ref - yEnd) / 300);
       fill.style.opacity = (1 - clamp(f / 0.2)).toFixed(2);   // la línia s'esvaeix quan comença la casa (la teulada és dins la pista: no es toca la pista)
       const moving = ref > y1 && ref < yEnd;
