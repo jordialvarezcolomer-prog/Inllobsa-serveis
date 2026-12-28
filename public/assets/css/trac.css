@@ -216,3 +216,39 @@ main a[href^="tel"]:not(.btn, .icon-btn) { display: inline-flex; align-items: ce
 .cover-cta { font-size: .8125rem; margin-top: 14px; }
 @media (max-width: 760px) { .cover-roof { width: 150px; } .cover .cover-title { font-size: clamp(2.5rem, 12vw, 3.25rem); } .cover-line { font-size: 1.0625rem; margin-top: 14px; } .is-home .promo-content.cover { padding-bottom: 66px; } }
 @media (max-width: 760px) { .cover-title em { display: block; } }
+
+/* ===== Entrada: la grua posa la teulada sobre el logotip i el teló puja ========================================== */
+.intro { display: none; }
+.has-intro .intro { display: grid; place-items: center; position: fixed; inset: 0; z-index: 200; overflow: hidden; background: #fff; cursor: pointer; animation: intro-out .6s cubic-bezier(.75, 0, .2, 1) 2.45s forwards; }
+.intro-stage { --w: min(360px, 74vw); --g: min(250px, 27vh); --h: calc(var(--g) + var(--w) * 10 / 518 - 8px); position: relative; width: var(--w); aspect-ratio: 518 / 234; }
+/* Braç de la grua: dos perfils i la gelosia, entrant des de la dreta */
+.intro-jib { position: absolute; left: calc(50% - 26px); width: 100vw; top: calc(var(--g) * -1 - 16px); height: 16px; border-block: 2px solid var(--navy);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='12'%3E%3Cpath d='M0 12 8 0l8 12' fill='none' stroke='%2330425f' stroke-width='1.4'/%3E%3C/svg%3E") repeat-x; }
+.intro-jib::after { content: ""; position: absolute; left: 14px; top: 100%; width: 24px; height: 8px; background: var(--navy); border-radius: 0 0 3px 3px; }
+.intro-load { position: absolute; left: 0; right: 0; top: calc(var(--g) * -1); height: calc(var(--g) + 100%); transform-origin: 50.2% 0; animation: intro-swing 1.7s ease-in-out both; }
+.intro-cable { position: absolute; left: calc(50.2% - 1px); top: 0; width: 2px; height: var(--h); background: var(--navy); transform-origin: top;
+  animation: intro-pay 1.2s cubic-bezier(.3, .7, .3, 1) .1s both, intro-wind .45s ease-in 1.45s forwards; }
+.intro-roof { position: absolute; left: 0; top: var(--g); width: 100%; height: auto; overflow: visible; animation: intro-lower 1.2s cubic-bezier(.3, .7, .3, 1) .1s both; }
+.intro-hook { fill: var(--navy); animation: intro-unhook .45s ease-in 1.45s forwards; }
+.intro-word { display: block; width: 100%; height: auto; animation: intro-write .7s cubic-bezier(.6, 0, .3, 1) 1.35s both; }
+@keyframes intro-pay { from { transform: scaleY(0); } to { transform: scaleY(1); } }
+@keyframes intro-lower { from { transform: translateY(calc(var(--h) * -1.05)); } to { transform: none; } }
+@keyframes intro-swing { 0% { transform: rotate(5deg); } 35% { transform: rotate(-3deg); } 65% { transform: rotate(1.4deg); } 100% { transform: rotate(0); } }
+@keyframes intro-wind { to { transform: scaleY(0); } }
+@keyframes intro-unhook { to { transform: translateY(calc(var(--h) * -1)); opacity: 0; } }
+@keyframes intro-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes intro-out { to { transform: translateY(-101%); visibility: hidden; } }
+/* La portada espera que el teló s'aixequi per començar la seva animació */
+.has-intro .cover-title { animation-delay: 2.75s !important; } .has-intro .cover-line { animation-delay: 2.95s !important; } .has-intro .cover-cta { animation-delay: 3.1s !important; }
+.has-intro .cover .roof-ink, .has-intro .cover .roof-nib { animation-delay: 2.65s !important; }
+
+/* ===== Menú: en passar-hi el cursor, la teulada es dibuixa sobre l'apartat ======================================= */
+@media (min-width: 901px) {
+  .nav-list a { position: relative; }
+  .nav-list a::after { content: ""; display: block; position: absolute; left: -4px; right: -4px; top: -10px; bottom: auto; width: auto; height: 13px; border-radius: 0; background: var(--orange); transform: none; opacity: 1;
+    -webkit-mask: var(--nav-roof) 0 0 / 100% 100% no-repeat; mask: var(--nav-roof) 0 0 / 100% 100% no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path .45s cubic-bezier(.6, 0, .2, 1); }
+  .nav-list a:hover::after, .nav-list a:focus-visible::after, .nav-list a.is-active::after { transform: none; clip-path: inset(0); }
+}
+@media (prefers-reduced-motion: reduce) { .nav-list a::after { transition: none !important; } }
+:root { --nav-roof: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 16 48 1q2-.8 4 0L100 16v4L52 5q-2-.8-4 0L0 20z'/%3E%3C/svg%3E"); }
+@media (min-width: 901px) { .main-nav { padding: 14px 6px 4px; margin: -14px -6px -4px; } }

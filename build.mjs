@@ -178,6 +178,8 @@ for (const [code, dict] of Object.entries(langs)) {
     for (const [k, f] of [['roof', 'roof'], ['footerRoof', 'footer-roof'], ['plan', 'plan'], ['building', 'building']]) {
       pageCtx[k] = render(read(`src/partials/${f}.html`), [pageCtx]).trim();
     }
+    // Entrada amb la grua: només a la portada
+    pageCtx.intro = home ? render(read('src/partials/intro.html'), [pageCtx]).trim() : '';
     const main = pg.file
       ? render(read(`src/pages/${pg.file}.html`), [pageCtx])
       : pg.blocks.map((n) => render(read(`src/blocks/${n}.html`), [pageCtx])).join('\n');

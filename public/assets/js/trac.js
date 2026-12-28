@@ -5,6 +5,19 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
 
+  /* ---- Entrada amb la grua: es pot saltar amb un clic o una tecla, i desapareix en acabar ---------------------- */
+  const intro = document.querySelector('.intro');
+  if (intro) {
+    const done = () => { intro.remove(); };
+    if (!root.classList.contains('has-intro')) done();
+    else {
+      const skip = () => { root.classList.remove('has-intro'); done(); };
+      intro.addEventListener('click', skip);
+      addEventListener('keydown', skip, { once: true });
+      intro.addEventListener('animationend', (e) => { if (e.target === intro) done(); });
+    }
+  }
+
   /* ---- Dibuixos que s'acaben un cop i es queden ------------------------------------------------------------- */
   $$('.section-head').forEach((el) => el.setAttribute('data-draw', ''));
   const drawings = $$('[data-draw]');

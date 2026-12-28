@@ -6,6 +6,8 @@
     // Abans de pintar: marca que hi ha JS i, si es ve d'un clic a «Serveis», reprèn la teulada on s'havia quedat el traç
     (function (d) {
       d.className = 'js';
+      // Entrada amb la grua: un sol cop per visita, només a la portada i si no es demana menys moviment
+      try { if (/^\/(es\/)?(index\.html)?$/.test(location.pathname) && !sessionStorage.getItem('il-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { sessionStorage.setItem('il-intro', '1'); d.classList.add('has-intro'); } } catch (e) {}
       try { var t = sessionStorage.getItem('il-roof'); if (t) { sessionStorage.removeItem('il-roof'); d.style.setProperty('--roof-t', t + 'ms'); d.classList.add('from-roof'); } } catch (e) {}
     })(document.documentElement);
   </script>
@@ -71,6 +73,7 @@
   </script>
 </head>
 <body class="{{bodyClass}}">
+  {{{intro}}}
   <svg width="0" height="0" class="sr-only" aria-hidden="true" focusable="false">
     <defs>
       <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="4.5"/><path d="M10.7 12.3 20 3M17 6l3 3M14.5 8.5 17 11"/></symbol>
