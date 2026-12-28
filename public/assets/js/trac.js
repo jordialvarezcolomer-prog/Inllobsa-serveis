@@ -5,7 +5,7 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const root = document.documentElement;
 
-  /* ---- Entrada amb la grua: es pot saltar amb un clic o una tecla, i desapareix en acabar ---------------------- */
+  /* ---- Entrada amb la clau: es pot saltar amb un clic o una tecla, i desapareix en acabar ---------------------- */
   const intro = document.querySelector('.intro');
   if (intro) {
     const done = () => { intro.remove(); };

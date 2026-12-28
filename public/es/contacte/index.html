@@ -6,7 +6,7 @@
     // Abans de pintar: marca que hi ha JS i, si es ve d'un clic a «Serveis», reprèn la teulada on s'havia quedat el traç
     (function (d) {
       d.className = 'js';
-      // Entrada amb la grua: un sol cop per visita, només a la portada i si no es demana menys moviment
+      // Entrada amb la clau: un sol cop per visita, només a la portada i si no es demana menys moviment
       try { if (/^\/(es\/)?(index\.html)?$/.test(location.pathname) && !sessionStorage.getItem('il-intro') && !matchMedia('(prefers-reduced-motion: reduce)').matches) { sessionStorage.setItem('il-intro', '1'); d.classList.add('has-intro'); } } catch (e) {}
       try { var t = sessionStorage.getItem('il-roof'); if (t) { sessionStorage.removeItem('il-roof'); d.style.setProperty('--roof-t', t + 'ms'); d.classList.add('from-roof'); } } catch (e) {}
     })(document.documentElement);
@@ -34,10 +34,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500&display=swap">
   <link rel="stylesheet" href="../../assets/css/styles.css?v=f0d61c06">
   <link rel="stylesheet" href="../../assets/css/immobles.css?v=d6bca166">
-  <link rel="stylesheet" href="../../assets/css/trac.css?v=c4c3c3fa">
+  <link rel="stylesheet" href="../../assets/css/trac.css?v=8f1e22a3">
   <script src="../../assets/js/main.js?v=b1d1fe38" defer></script>
   <script src="../../assets/js/immobles.js?v=7c8b40a8" defer></script>
-  <script src="../../assets/js/trac.js?v=c7db65ae" defer></script>
+  <script src="../../assets/js/trac.js?v=67051e5f" defer></script>
   <script src="../../assets/js/cookies.js?v=440d3681" defer></script>
   <script src="../../assets/js/map.js?v=8b2c675f" defer></script>
 
