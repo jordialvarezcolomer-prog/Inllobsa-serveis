@@ -178,12 +178,6 @@ for (const [code, dict] of Object.entries(langs)) {
     for (const [k, f] of [['roof', 'roof'], ['footerRoof', 'footer-roof'], ['plan', 'plan'], ['building', 'building']]) {
       pageCtx[k] = render(read(`src/partials/${f}.html`), [pageCtx]).trim();
     }
-    // Portada: cada lletra de «obra nova» s'aixeca per separat; la teulada del logotip cobreix l'última paraula
-    if (pageCtx.promo) {
-      let n = 0;
-      const words = pageCtx.promo.big.split(' ');
-      pageCtx.promoLetters = words.map((word, w) => `<span class="obra-word">${[...word].map((c) => `<span class="obra-letter"><b style="--i:${n++}">${c}</b></span>`).join('')}${w === words.length - 1 ? `<span class="obra-roof">${pageCtx.roof}</span>` : ''}</span>`).join(' ');
-    }
     const main = pg.file
       ? render(read(`src/pages/${pg.file}.html`), [pageCtx])
       : pg.blocks.map((n) => render(read(`src/blocks/${n}.html`), [pageCtx])).join('\n');

@@ -12,15 +12,11 @@
         <span class="promo-shade" aria-hidden="true"></span>
         <a class="promo-stretch" href="{{promo.href}}" aria-label="{{promo.title}} {{promo.titleEm}} · {{promo.cta}}"></a>
 
-        <div class="promo-content obra container container--wide">
-          <h2 class="obra-title"><span class="sr-only">{{promo.title}} {{promo.titleEm}}</span>
-            <span class="obra-pre serif" aria-hidden="true">{{promo.pre}}</span>
-            <span class="obra-big" aria-hidden="true">{{{promoLetters}}}</span></h2>
-          <div class="obra-meta">
-            <p class="obra-place">{{promo.kicker}}</p>
-            <p class="obra-price"><span data-promo-label></span> <strong data-promo-price></strong></p>
-            <a class="obra-cta" href="{{promo.href}}">{{promo.cta}}<i aria-hidden="true"></i></a>
-          </div>
+        <div class="promo-content cover container container--wide">
+          <div class="cover-roof" aria-hidden="true">{{{roof}}}</div>
+          <h2 class="cover-title serif">{{promo.title}} <em>{{promo.titleEm}}</em></h2>
+          <p class="cover-line">{{promo.kicker}}<span aria-hidden="true"></span><span class="cover-price"><span data-promo-label></span> <strong data-promo-price></strong></span></p>
+          <a class="cover-cta" href="{{promo.href}}">{{promo.cta}}<i aria-hidden="true"></i></a>
         </div>
       </div>
     </section>

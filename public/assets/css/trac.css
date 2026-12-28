@@ -181,50 +181,30 @@ main a[href^="tel"]:not(.btn, .icon-btn) { display: inline-flex; align-items: ce
 @media (min-width: 900px) and (max-width: 1040px) { .rating { grid-template-columns: auto 1fr; gap: 32px; } .rating-verified { padding-left: 32px; } .rating-cta { grid-column: 1 / -1; } }
 @media (max-width: 1024px) { .footer-bottom-links { flex-wrap: wrap; gap: 0 24px; } .footer-bottom-links > * { display: inline-flex; align-items: center; min-height: 44px; } }
 
-/* ===== Portada: «OBRA NOVA» com un edifici ======================================================================= */
-@font-face { font-family: "Big Shoulders"; font-weight: 600; font-display: swap; src: url("../fonts/big-shoulders-600.woff2") format("woff2"); }
-@font-face { font-family: "Big Shoulders"; font-weight: 900; font-display: swap; src: url("../fonts/big-shoulders-900.woff2") format("woff2"); }
-.is-home .promo-content.obra { display: flex; flex-direction: column; justify-content: flex-end; gap: 0; padding-block: 110px 62px; color: #fff; text-align: left; }
-.is-home .promo-shade { background: linear-gradient(180deg, rgb(15 24 39 / .42) 0, rgb(15 24 39 / 0) 24%), linear-gradient(0deg, rgb(15 24 39 / .9) 0%, rgb(15 24 39 / .55) 34%, rgb(15 24 39 / 0) 66%); }
-.obra-title { margin: 0; font-weight: 400; }
-.obra-pre { display: block; font-size: clamp(1.6rem, 3vw, 2.75rem); font-style: italic; font-weight: 500; line-height: 1; margin-bottom: clamp(4px, 1vw, 12px); text-shadow: 0 2px 18px rgb(15 24 39 / .6); }
-.obra-big { display: flex; flex-wrap: nowrap; gap: .2em; font-family: "Big Shoulders", "Arial Narrow", sans-serif; font-weight: 900; font-size: min(19.5vw, 36svh, 20rem); line-height: .82; letter-spacing: -.005em; text-transform: uppercase; white-space: nowrap; }
-.obra-word { position: relative; display: flex; }
-.obra-letter { display: block; overflow: hidden; padding-block: .1em .02em; margin-top: -.1em; }
-.obra-letter b { display: block; font-weight: inherit; }
-.obra-roof { position: absolute; left: 0; right: 0; bottom: calc(100% - .03em); pointer-events: none; }
-.obra-roof .roof { margin-bottom: -.04em; }
-.obra-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px clamp(24px, 4vw, 56px); margin-top: clamp(18px, 2.4vw, 30px); padding-top: clamp(16px, 2vw, 22px); border-top: 2px solid var(--orange); }
-.obra-meta p { margin: 0; }
-.obra-place { font-size: 1rem; font-weight: 700; }
-.obra-price { display: flex; align-items: baseline; gap: 10px; font-size: .9375rem; }
-.obra-price strong { font-family: "Big Shoulders", "Arial Narrow", sans-serif; font-weight: 600; font-size: clamp(2.1rem, 3.4vw, 3rem); line-height: 1; letter-spacing: .01em; }
-.obra-price strong:empty { min-width: 5.5em; }
-.obra-cta { display: inline-flex; align-items: center; gap: 16px; min-height: 48px; margin-left: auto; color: #fff; font-size: .875rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; text-decoration: none; pointer-events: auto; }
-.obra-cta i { position: relative; width: 64px; height: 2px; background: currentColor; transition: width .45s cubic-bezier(.7, 0, .2, 1); }
-.obra-cta i::after { content: ""; position: absolute; right: 0; top: -4px; width: 10px; height: 10px; border: solid currentColor; border-width: 2px 2px 0 0; box-sizing: border-box; transform: rotate(45deg); }
-.promo-banner:hover .obra-cta i, .obra-cta:hover i { width: 96px; }
+/* ===== Portada: poc text, mida continguda, el vídeo mana ========================================================= */
+.is-home .promo-shade { background: linear-gradient(180deg, rgb(15 24 39 / .38) 0, rgb(15 24 39 / 0) 22%), linear-gradient(0deg, rgb(15 24 39 / .82) 0%, rgb(15 24 39 / .4) 24%, rgb(15 24 39 / 0) 48%); }
+.is-home .promo-content.cover { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; gap: 0; padding-block: 110px 76px; color: #fff; text-align: center; }
+.cover-roof { width: 132px; margin-bottom: 10px; }
+.cover .cover-title { margin: 0; color: #fff; font-size: clamp(2rem, 3.4vw, 3rem); font-weight: 500; line-height: 1.05; letter-spacing: .005em; text-shadow: 0 2px 20px rgb(15 24 39 / .55); }
+.cover-title em { font-weight: 500; }
+.cover-line { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; margin: 12px 0 0; font-size: .9375rem; text-shadow: 0 1px 12px rgb(15 24 39 / .7); }
+.cover-line > span[aria-hidden] { width: 4px; height: 4px; border-radius: 50%; background: var(--orange); }
+.cover-price strong { font-weight: 800; font-size: 1.0625rem; }
+.cover-cta { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; margin-top: 8px; color: #fff; font-size: .75rem; font-weight: 800; letter-spacing: .2em; text-transform: uppercase; text-decoration: none; pointer-events: auto; }
+.cover-cta i { position: relative; width: 30px; height: 1px; background: currentColor; transition: width .45s cubic-bezier(.7, 0, .2, 1); }
+.cover-cta i::after { content: ""; position: absolute; right: 0; top: -3px; width: 7px; height: 7px; border: solid currentColor; border-width: 1px 1px 0 0; box-sizing: border-box; transform: rotate(45deg); }
+.promo-banner:hover .cover-cta i, .cover-cta:hover i { width: 52px; }
 @media (prefers-reduced-motion: no-preference) {
-  .js .obra-letter b { animation: obra-up .8s cubic-bezier(.2, .8, .2, 1) calc(.15s + var(--i) * 70ms) both; }
-  .js .obra-pre, .js .obra-meta { animation: obra-in .8s ease .1s both; }
-  .js .obra-meta { animation-delay: .8s; }
-  .js .obra .roof-ink, .js .obra .roof-nib { animation-delay: 1s; animation-duration: 1.4s; }
+  .js .cover-title, .js .cover-line, .js .cover-cta { animation: cover-in .9s cubic-bezier(.2, .7, .2, 1) .5s both; }
+  .js .cover-line { animation-delay: .7s; } .js .cover-cta { animation-delay: .85s; }
+  .js .cover .roof-ink, .js .cover .roof-nib { animation-delay: .2s; animation-duration: 1.3s; }
 }
-@keyframes obra-up { from { transform: translateY(108%); } to { transform: none; } }
-@keyframes obra-in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes cover-in { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 @media (max-width: 760px) {
-  .is-home .promo-content.obra { padding-block: 100px 50px; }
-  /* Al mòbil les dues paraules s'apilen i la teulada les cobreix totes dues */
-  .obra-big { position: relative; flex-direction: column; gap: 0; font-size: min(44vw, 24svh); line-height: .84; width: max-content; }
-  .obra-word:last-child { position: static; }
-  .obra-letter { margin-top: -.06em; padding-top: .06em; }
-  .obra-meta { gap: 4px 20px; margin-top: 16px; padding-top: 14px; }
-  .obra-place { width: 100%; }
-  .obra-price { width: 100%; }
-  .obra-cta { margin-left: 0; }
+  .is-home .promo-content.cover { padding-block: 100px 62px; align-items: flex-start; text-align: left; }
+  .cover-roof { width: 100px; }
+  .cover .cover-title { font-size: 2rem; }
+  .cover-line { justify-content: flex-start; }
+  .cover-line > span[aria-hidden] { display: none; }
+  .cover-price { width: 100%; }
 }
-.obra .obra-title, .obra .obra-big, .obra .obra-pre { color: #fff; }
-.obra-big { filter: drop-shadow(0 6px 30px rgb(15 24 39 / .45)); }
-@media (max-width: 760px) { .obra-big { --fs: min(44vw, 24svh); margin-top: calc(var(--fs) * .36); } }
-@media (max-width: 760px) { .obra-big { --fs: min(44vw, 24svh, calc((100vw - 32px) / 2.45)); font-size: var(--fs); } }
-@media (min-width: 761px) { .obra-meta { padding-right: 76px; } }
