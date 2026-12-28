@@ -208,3 +208,11 @@ main a[href^="tel"]:not(.btn, .icon-btn) { display: inline-flex; align-items: ce
   .cover-line > span[aria-hidden] { display: none; }
   .cover-price { width: 100%; }
 }
+/* mida mitjana de la portada */
+.cover-roof { width: 200px; margin-bottom: 14px; }
+.cover .cover-title { font-size: clamp(2.75rem, 5.6vw, 5rem); line-height: 1; }
+.cover-line { font-size: 1.125rem; margin-top: 18px; }
+.cover-price strong { font-size: 1.375rem; }
+.cover-cta { font-size: .8125rem; margin-top: 14px; }
+@media (max-width: 760px) { .cover-roof { width: 150px; } .cover .cover-title { font-size: clamp(2.5rem, 12vw, 3.25rem); } .cover-line { font-size: 1.0625rem; margin-top: 14px; } .is-home .promo-content.cover { padding-bottom: 66px; } }
+@media (max-width: 760px) { .cover-title em { display: block; } }
