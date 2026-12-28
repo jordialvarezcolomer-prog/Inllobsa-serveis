@@ -12,27 +12,15 @@
         <span class="promo-shade" aria-hidden="true"></span>
         <a class="promo-stretch" href="{{promo.href}}" aria-label="{{promo.title}} {{promo.titleEm}} · {{promo.cta}}"></a>
 
-        <div class="promo-content container container--wide">
-          <div class="promo-top">
-            <p class="promo-badge"><span aria-hidden="true"></span>{{promo.badge}}</p>
-            <p class="promo-kicker">{{promo.kicker}}</p>
+        <div class="promo-content obra container container--wide">
+          <h2 class="obra-title"><span class="sr-only">{{promo.title}} {{promo.titleEm}}</span>
+            <span class="obra-pre serif" aria-hidden="true">{{promo.pre}}</span>
+            <span class="obra-big" aria-hidden="true">{{{promoLetters}}}</span></h2>
+          <div class="obra-meta">
+            <p class="obra-place">{{promo.kicker}}</p>
+            <p class="obra-price"><span data-promo-label></span> <strong data-promo-price></strong></p>
+            <a class="obra-cta" href="{{promo.href}}">{{promo.cta}}<i aria-hidden="true"></i></a>
           </div>
-          <div class="promo-bottom">
-            <h2 class="promo-title serif"><span class="pt-1">{{promo.title}}</span> <em class="pt-2">{{promo.titleEm}}</em></h2>
-            <div class="promo-row">
-              <div class="promo-price-block">
-                <span class="promo-price-label" data-promo-label></span>
-                <span class="promo-price serif" data-promo-price></span>
-              </div>
-              <a class="promo-cta" href="{{promo.href}}">{{promo.cta}}<span class="promo-cta-dot" aria-hidden="true"><svg class="icon"><use href="#i-arrow"/></svg></span></a>
-            </div>
-          </div>
-        </div>
-        <div class="promo-ticker" aria-hidden="true" data-swipe-marquee="40">
-          <ul class="promo-ticker-track">
-            {{#each promo.ticker}}<li>{{this}}</li>{{/each}}
-            {{#each promo.ticker}}<li>{{this}}</li>{{/each}}
-          </ul>
         </div>
       </div>
     </section>
