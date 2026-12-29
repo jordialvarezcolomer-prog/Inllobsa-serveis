@@ -1,1 +1,5 @@
-[]
+[
+  { "file": "promo-facana", "title": { "ca": "Obra nova a Manresa · façana", "es": "Obra nueva en Manresa · fachada" } },
+  { "file": "promo-cantonada", "title": { "ca": "Obra nova a Manresa · l'edifici", "es": "Obra nueva en Manresa · el edificio" } },
+  { "file": "promo-terrassa", "title": { "ca": "Obra nova a Manresa · terrassa", "es": "Obra nueva en Manresa · terraza" } }
+]
