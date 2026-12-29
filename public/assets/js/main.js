@@ -229,11 +229,12 @@
   const people = $$('.person');
   people.forEach((person) => {
     const photo = $('[data-person-photo]', person);
+    if (!photo) return; // sense frase no hi ha res per obrir
     const toggle = () => {
       const open = !person.classList.contains('is-open');
       people.forEach((p) => {
         p.classList.remove('is-open');
-        $('[data-person-photo]', p).setAttribute('aria-pressed', 'false');
+        $('[data-person-photo]', p)?.setAttribute('aria-pressed', 'false');
       });
       person.classList.toggle('is-open', open);
       photo.setAttribute('aria-pressed', String(open));

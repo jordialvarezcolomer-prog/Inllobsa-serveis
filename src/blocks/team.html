@@ -13,7 +13,7 @@
         <ol class="team-zigzag">
           {{#each members}}
           <li class="person" data-reveal>
-            <div class="person-photo" tabindex="0" role="button" aria-pressed="false" aria-controls="person-quote-{{@num}}" aria-label="{{this.name}}" data-person-photo>
+            <div class="person-photo"{{#if this.quote}} tabindex="0" role="button" aria-pressed="false" aria-controls="person-quote-{{@num}}" aria-label="{{this.name}}" data-person-photo{{/if}}>
               <picture>
                 <source type="image/webp" srcset="{{base}}assets/img/team/{{this.photo}}-480.webp">
                 <img src="{{base}}assets/img/team/{{this.photo}}-480.jpg" alt="{{this.alt}}" width="480" height="640" loading="lazy">
