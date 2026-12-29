@@ -1,15 +1,9 @@
     <!-- VÍDEOS -->
     {{#if reelItems}}
     <section class="section reels" id="videos" aria-labelledby="reels-title" data-reels>
-      <div class="reels-pin">
-      <div class="container reels-wrap">
+      <div class="container">
         <h2 class="reels-title serif" id="reels-title">{{reels.title}}</h2>
         <p class="reels-lead">{{reels.lead}}</p>
-        <ol class="reels-steps">
-          {{#each reels.steps}}
-          <li class="reels-step"><span class="reels-num">{{@num}}</span><strong class="serif">{{this.title}}</strong><span class="reels-text">{{this.text}}</span></li>
-          {{/each}}
-        </ol>
         <div class="reels-stage">
           <div class="reels-roof" data-reels-roof aria-hidden="true">{{{roof}}}</div>
           <ul class="reels-deck">
@@ -17,7 +11,6 @@
             <li class="reel">
               <div class="reel-phone">
                 <video muted loop playsinline preload="none" poster="{{base}}assets/video/reels/{{this.file}}.webp" data-src="{{base}}assets/video/reels/{{this.file}}.mp4" aria-label="{{this.title}}"></video>
-                <span class="reel-rec" aria-hidden="true"><b></b><b></b><b></b><b></b><em>REC</em><time>00:00</time></span>
                 <span class="reel-bar" aria-hidden="true"><i></i></span>
                 <p class="reel-caption"><strong>immobiliaria_inllobsa</strong>{{this.title}}</p>
                 <button class="reel-like" type="button" aria-label="{{reels.like}}"><i aria-hidden="true"></i></button>
@@ -30,11 +23,7 @@
           <button class="reels-arrow reels-prev" type="button" aria-label="{{props.prev}}" data-reels-prev></button>
           <button class="reels-arrow reels-next" type="button" aria-label="{{props.next}}" data-reels-next></button>
         </div>
-        <div class="reels-foot">
-        <div class="reels-edit" aria-hidden="true">{{#each reelItems}}<img src="{{base}}assets/video/reels/{{this.file}}.webp" alt="" loading="lazy">{{/each}}{{#each reelItems}}<img src="{{base}}assets/video/reels/{{this.file}}.webp" alt="" loading="lazy">{{/each}}<i></i></div>
         <p class="reels-actions"><a class="btn reels-cta" href="{{u.contacte}}">{{reels.cta}}</a><a class="reels-follow" href="{{instagram}}" target="_blank" rel="noopener">{{reels.follow}}</a></p>
-        </div>
-      </div>
       </div>
     </section>
     {{/if}}
