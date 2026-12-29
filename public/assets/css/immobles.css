@@ -208,7 +208,8 @@
 @media (max-width: 620px) {
   .prop-grid { grid-template-columns: minmax(0, 1fr); }
   .prop-grid .prop:nth-child(n)::before { content: none; }
-  .carousel-track > li { flex-basis: 82%; }
+  .carousel-track { padding-inline: 7%; }
+  .carousel-track > li { flex-basis: 100%; scroll-snap-align: center; }
   .carousel-arrow { display: none; }
 }
 
