@@ -691,5 +691,6 @@
     "title": "Aquesta casa no té adreça",
     "text": "La pàgina que busques no existeix o ha canviat de lloc. Et portem de tornada."
   },
-  "slogan": "La llar dels teus somnis"
+  "slogan": "La llar dels teus somnis",
+  "reels": {"title": "Així ensenyaríem el teu pis", "lead": "Vídeos fets per Inllobsa, tal com els publiquem a Instagram.", "cta": "Vull un vídeo així del meu pis", "follow": "Veure'n més a Instagram", "like": "M'agrada"}
 }

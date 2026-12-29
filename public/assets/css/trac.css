@@ -259,3 +259,33 @@ main a[href^="tel"]:not(.btn, .icon-btn) { display: inline-flex; align-items: ce
 @media (prefers-reduced-motion: reduce) { .nav-list a::after { transition: none !important; } }
 :root { --nav-roof: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 16 48 1q2-.8 4 0L100 16v4L52 5q-2-.8-4 0L0 20z'/%3E%3C/svg%3E"); }
 @media (min-width: 901px) { .main-nav { padding: 14px 6px 4px; margin: -14px -6px -4px; } }
+
+/* ===== Vídeos en format mòbil, amb cors ========================================================================= */
+.reels { margin-top: clamp(64px, 8vw, 112px); text-align: center; }
+.reels-title { text-wrap: balance; margin: 0; color: var(--navy); font-size: clamp(2.25rem, 4.4vw, 3.5rem); font-weight: 600; line-height: 1.05; }
+.reels-lead { margin: 10px 0 0; }
+.reels-row { display: flex; justify-content: center; align-items: center; margin: 0; padding: 48px 0 40px; list-style: none; }
+.reel { --off: 0; position: relative; flex: 0 1 230px; min-width: 0; margin-inline: -8px; transform: translateY(calc(var(--off) * var(--off) * 11px)) rotate(calc(var(--off) * 4.5deg)); z-index: calc(10 - var(--off) * var(--off)); transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.reel:hover, .reel:focus-within { transform: translateY(-14px) scale(1.06); z-index: 20; }
+.reel-phone { position: relative; aspect-ratio: 9 / 18.5; border: 7px solid var(--navy); border-radius: 34px; background: var(--navy); box-shadow: 0 24px 40px -22px rgb(27 38 56 / .6); }
+.reel video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 27px; }
+.reel-notch { position: absolute; left: 50%; top: 8px; width: 34%; height: 16px; border-radius: 10px; background: var(--navy); transform: translateX(-50%); }
+.reel-caption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 40px 50px 16px 14px; border-radius: 0 0 27px 27px; background: linear-gradient(transparent, rgb(15 24 39 / .75)); color: #fff; font-size: .75rem; line-height: 1.35; text-align: left; overflow-wrap: anywhere; }
+.reel-caption strong { display: block; font-size: .6875rem; }
+.reel-like { position: absolute; right: 6px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; cursor: pointer; }
+.reel-like i, .reel-heart { --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 22C5 16.6 0 12.3 0 6.8 0 3 2.9 0 6.5 0c2.3 0 4.3 1.200 5.500 3 1.200-1.800 3.200-3 5.500-3C21.1 0 24 3 24 6.800c0 5.500-5 9.800-12 15.200z'/%3E%3C/svg%3E"); -webkit-mask: var(--heart) center / contain no-repeat; mask: var(--heart) center / contain no-repeat; }
+.reel-like i { width: 24px; height: 22px; background: #fff; transition: background .2s, transform .2s; }
+.reel-like:active i { transform: scale(1.3); }
+.reel-like.is-liked i { background: var(--orange); }
+.reel-hearts { position: absolute; right: 16px; bottom: 56px; width: 0; height: 0; pointer-events: none; }
+.reel-heart { position: absolute; left: -10px; bottom: 0; width: 20px; height: 18px; background: var(--orange); animation: reel-rise 2.4s cubic-bezier(.3, .6, .6, 1) forwards; }
+@keyframes reel-rise { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 15% { opacity: 1; transform: translate(calc(var(--dx) * .2), -30px) scale(var(--s)); } 100% { opacity: 0; transform: translate(var(--dx), -190px) scale(var(--s)) rotate(var(--r)); } }
+.reels-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 28px; margin: 0; }
+.reels-cta { background: var(--navy); color: #fff; }
+.reels-follow { color: var(--blue); font-weight: 700; }
+@media (max-width: 900px) {
+  .reels-row { justify-content: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 32px calc(50% - min(31vw, 120px)) 32px; }
+  .reels-row::-webkit-scrollbar { display: none; }
+  .reel, .reel:hover, .reel:focus-within { flex: 0 0 min(62vw, 240px); margin: 0; transform: none; scroll-snap-align: center; }
+}
+@media (prefers-reduced-motion: reduce) { .reel { transition: none; } .reel-heart { display: none; } }

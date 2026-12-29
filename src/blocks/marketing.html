@@ -28,5 +28,26 @@
           {{/each}}
         </ul>
         </div>
+
+        {{#if reelItems}}
+        <div class="reels" data-reels>
+          <h3 class="reels-title serif">{{reels.title}}</h3>
+          <p class="reels-lead">{{reels.lead}}</p>
+          <ul class="reels-row">
+            {{#each reelItems}}
+            <li class="reel">
+              <div class="reel-phone">
+                <video muted loop playsinline preload="none" poster="{{base}}assets/video/reels/{{this.file}}.webp" data-src="{{base}}assets/video/reels/{{this.file}}.mp4" aria-label="{{this.title}}"></video>
+                <span class="reel-notch" aria-hidden="true"></span>
+                <p class="reel-caption"><strong>immobiliaria_inllobsa</strong>{{this.title}}</p>
+                <button class="reel-like" type="button" aria-label="{{reels.like}}"><i aria-hidden="true"></i></button>
+                <span class="reel-hearts" aria-hidden="true"></span>
+              </div>
+            </li>
+            {{/each}}
+          </ul>
+          <p class="reels-actions"><a class="btn reels-cta" href="{{u.contacte}}">{{reels.cta}}</a><a class="reels-follow" href="{{instagram}}" target="_blank" rel="noopener">{{reels.follow}}</a></p>
+        </div>
+        {{/if}}
       </div>
     </section>

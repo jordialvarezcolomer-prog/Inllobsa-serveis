@@ -18,6 +18,36 @@
     }
   }
 
+  /* ---- Vídeos en mòbil: 6 segons de cadascun, només mentre es veuen, i cors que pugen -------------------------- */
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll('.reel').forEach((reel, i, all) => {
+    const video = reel.querySelector('video');
+    const like = reel.querySelector('.reel-like');
+    const hearts = reel.querySelector('.reel-hearts');
+    reel.style.setProperty('--off', i - (all.length - 1) / 2);
+    const heart = () => {
+      if (calm) return;
+      const h = document.createElement('i');
+      h.className = 'reel-heart';
+      h.style.setProperty('--dx', `${Math.round(Math.random() * 60 - 40)}px`);
+      h.style.setProperty('--s', (0.7 + Math.random() * 0.7).toFixed(2));
+      h.style.setProperty('--r', `${Math.round(Math.random() * 40 - 20)}deg`);
+      h.addEventListener('animationend', () => h.remove());
+      hearts.append(h);
+    };
+    like.addEventListener('click', () => { like.classList.add('is-liked'); for (let k = 0; k < 7; k += 1) setTimeout(heart, k * 90); });
+    video.addEventListener('timeupdate', () => { if (video.currentTime >= 6) video.currentTime = 0; });
+    let timer = 0;
+    new IntersectionObserver(([entry]) => {
+      clearInterval(timer);
+      if (!entry.isIntersecting || calm) { video.pause(); return; }
+      if (!video.src) video.src = video.dataset.src;
+      video.muted = true;
+      video.play().catch(() => {});
+      timer = setInterval(() => { if (!document.hidden) heart(); }, 800 + (i % 3) * 170);
+    }, { threshold: 0.5 }).observe(reel);
+  });
+
   /* ---- Dibuixos que s'acaben un cop i es queden ------------------------------------------------------------- */
   $$('.section-head').forEach((el) => el.setAttribute('data-draw', ''));
   const drawings = $$('[data-draw]');

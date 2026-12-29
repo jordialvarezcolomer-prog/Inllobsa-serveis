@@ -13,6 +13,7 @@ const json = (p) => JSON.parse(read(p));
 const template = read('src/template.html');
 const site = json('src/site.json');
 const team = json('src/team.json');
+const reelList = json('src/reels.json');
 const reviews = json('src/reviews.json');
 const promo = json('src/promo.json');
 const langs = { ca: json('src/i18n/ca.json'), es: json('src/i18n/es.json') };
@@ -121,6 +122,9 @@ for (const [code, dict] of Object.entries(langs)) {
       waGeneral: waLink(site.whatsapp, dict.wa.general),
       waValuation: waLink(site.whatsapp, dict.wa.valuation),
     },
+    // Vídeos verticals de l'apartat de màrqueting: public/assets/video/reels/<file>.mp4 i .webp
+    reelItems: reelList.map((r) => ({ file: r.file, title: r.title?.[code] || '' })),
+    instagram: site.instagram,
     members: team.map((m) => {
       const role = m.role?.[code] || '';
       return {

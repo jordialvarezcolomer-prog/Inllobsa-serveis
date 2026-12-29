@@ -691,5 +691,6 @@
     "title": "Esta casa no tiene dirección",
     "text": "La página que buscas no existe o ha cambiado de sitio. Te llevamos de vuelta."
   },
-  "slogan": "El hogar de tus sueños"
+  "slogan": "El hogar de tus sueños",
+  "reels": {"title": "Así enseñaríamos tu piso", "lead": "Vídeos hechos por Inllobsa, tal como los publicamos en Instagram.", "cta": "Quiero un vídeo así de mi piso", "follow": "Ver más en Instagram", "like": "Me gusta"}
 }
