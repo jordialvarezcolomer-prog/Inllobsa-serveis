@@ -265,7 +265,7 @@ main a[href^="tel"]:not(.btn, .icon-btn) { display: inline-flex; align-items: ce
 .reels-title { text-wrap: balance; margin: 0; color: var(--navy); font-size: clamp(2.25rem, 4.4vw, 3.5rem); font-weight: 600; line-height: 1.05; }
 .reels-lead { margin: 10px 0 0; }
 .reels-row { display: flex; justify-content: center; align-items: center; margin: 0; padding: 48px 0 40px; list-style: none; }
-.reel { --off: 0; position: relative; flex: 0 1 230px; min-width: 0; margin-inline: -8px; transform: translateY(calc(var(--off) * var(--off) * 11px)) rotate(calc(var(--off) * 4.5deg)); z-index: calc(10 - var(--off) * var(--off)); transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.reel { --off: 0; position: relative; flex: 0 1 230px; min-width: 0; margin-inline: 6px; transform: translateY(calc(var(--off) * var(--off) * 11px)) rotate(calc(var(--off) * 4.5deg)); z-index: calc(10 - var(--off) * var(--off)); transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
 .reel:hover, .reel:focus-within { transform: translateY(-14px) scale(1.06); z-index: 20; }
 .reel-phone { position: relative; aspect-ratio: 9 / 18.5; border: 7px solid var(--navy); border-radius: 34px; background: var(--navy); box-shadow: 0 24px 40px -22px rgb(27 38 56 / .6); }
 .reel video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 27px; }
