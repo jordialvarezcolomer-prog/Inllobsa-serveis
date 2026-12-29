@@ -692,5 +692,5 @@
     "text": "La pàgina que busques no existeix o ha canviat de lloc. Et portem de tornada."
   },
   "slogan": "La llar dels teus somnis",
-  "reels": {"title": "Així ensenyaríem el teu pis", "lead": "Vídeos curts, pensats per al mòbil, que ensenyen l'immoble en pocs segons.", "cta": "Vull un vídeo així del meu pis", "follow": "Veure'n més a Instagram", "like": "M'agrada"}
+  "reels": {"title": "Així ensenyaríem el teu pis", "lead": "Vídeos curts, pensats per al mòbil, que ensenyen l'immoble en pocs segons.", "cta": "Vull un vídeo així del meu pis", "follow": "Veure'n més a Instagram", "like": "M'agrada", "steps": ["El gravem", "El muntem", "El publiquem"], "pause": "Atura l'animació", "play": "Reprèn l'animació"}
 }

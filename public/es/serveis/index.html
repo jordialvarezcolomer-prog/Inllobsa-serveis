@@ -34,10 +34,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mulish:ital,wght@0,300;0,400;0,600;0,700;0,800;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,500;0,600;0,700;1,300;1,500&display=swap">
   <link rel="stylesheet" href="../../assets/css/styles.css?v=f0d61c06">
   <link rel="stylesheet" href="../../assets/css/immobles.css?v=f9f712b8">
-  <link rel="stylesheet" href="../../assets/css/trac.css?v=2d4de08d">
+  <link rel="stylesheet" href="../../assets/css/trac.css?v=8f284d20">
   <script src="../../assets/js/main.js?v=1a8eecd3" defer></script>
   <script src="../../assets/js/immobles.js?v=7c8b40a8" defer></script>
-  <script src="../../assets/js/trac.js?v=ef5b7699" defer></script>
+  <script src="../../assets/js/trac.js?v=ee12bff1" defer></script>
   <script src="../../assets/js/cookies.js?v=440d3681" defer></script>
   <script src="../../assets/js/map.js?v=8b2c675f" defer></script>
 
@@ -520,7 +520,17 @@
     <section class="section reels" id="videos" aria-labelledby="reels-title" data-reels>
       <div class="container">
         <h2 class="reels-title serif" id="reels-title">Así enseñaríamos tu piso</h2>
-        <p class="reels-lead">Vídeos cortos, pensados para el móvil, que enseñan el inmueble en pocos segundos.</p>
+        <p class="sr-only">Vídeos cortos, pensados para el móvil, que enseñan el inmueble en pocos segundos.</p>
+        <div class="reels-steps">
+          
+          <button class="reels-step" type="button" data-step="0"><span>Lo grabamos</span><i aria-hidden="true"><b></b></i></button>
+          
+          <button class="reels-step" type="button" data-step="1"><span>Lo montamos</span><i aria-hidden="true"><b></b></i></button>
+          
+          <button class="reels-step" type="button" data-step="2"><span>Lo publicamos</span><i aria-hidden="true"><b></b></i></button>
+          
+          <button class="reels-pause" type="button" aria-pressed="false" aria-label="Detener la animación" data-pause="Detener la animación" data-play="Reanudar la animación"></button>
+        </div>
         <div class="reels-stage">
           <div class="reels-roof" data-reels-roof aria-hidden="true"><svg class="roof" viewBox="0 0 1000 226" aria-hidden="true" focusable="false">
   <defs><clipPath id="roof-cut"><path d="M20 172 484 34q16-5 32 0L980 172v17L516 51q-16-5-32 0L20 189z"/></clipPath></defs>
@@ -532,6 +542,7 @@
             <li class="reel">
               <div class="reel-phone">
                 <video muted loop playsinline preload="none" poster="../../assets/video/reels/promo-facana.webp" data-src="../../assets/video/reels/promo-facana.mp4" aria-label="Obra nueva en Manresa · fachada"></video>
+                <span class="reel-rec" aria-hidden="true"><b></b><b></b><b></b><b></b><em>REC</em><time>00:00</time></span>
                 <span class="reel-bar" aria-hidden="true"><i></i></span>
                 <p class="reel-caption"><strong>immobiliaria_inllobsa</strong>Obra nueva en Manresa · fachada</p>
                 <button class="reel-like" type="button" aria-label="Me gusta"><i aria-hidden="true"></i></button>
@@ -543,6 +554,7 @@
             <li class="reel">
               <div class="reel-phone">
                 <video muted loop playsinline preload="none" poster="../../assets/video/reels/promo-cantonada.webp" data-src="../../assets/video/reels/promo-cantonada.mp4" aria-label="Obra nueva en Manresa · el edificio"></video>
+                <span class="reel-rec" aria-hidden="true"><b></b><b></b><b></b><b></b><em>REC</em><time>00:00</time></span>
                 <span class="reel-bar" aria-hidden="true"><i></i></span>
                 <p class="reel-caption"><strong>immobiliaria_inllobsa</strong>Obra nueva en Manresa · el edificio</p>
                 <button class="reel-like" type="button" aria-label="Me gusta"><i aria-hidden="true"></i></button>
@@ -554,6 +566,7 @@
             <li class="reel">
               <div class="reel-phone">
                 <video muted loop playsinline preload="none" poster="../../assets/video/reels/promo-terrassa.webp" data-src="../../assets/video/reels/promo-terrassa.mp4" aria-label="Obra nueva en Manresa · terraza"></video>
+                <span class="reel-rec" aria-hidden="true"><b></b><b></b><b></b><b></b><em>REC</em><time>00:00</time></span>
                 <span class="reel-bar" aria-hidden="true"><i></i></span>
                 <p class="reel-caption"><strong>immobiliaria_inllobsa</strong>Obra nueva en Manresa · terraza</p>
                 <button class="reel-like" type="button" aria-label="Me gusta"><i aria-hidden="true"></i></button>
@@ -563,6 +576,8 @@
             </li>
             
           </ul>
+          <div class="reels-edit" aria-hidden="true"><img src="../../assets/video/reels/promo-facana.webp" alt="" loading="lazy"><img src="../../assets/video/reels/promo-cantonada.webp" alt="" loading="lazy"><img src="../../assets/video/reels/promo-terrassa.webp" alt="" loading="lazy"><img src="../../assets/video/reels/promo-facana.webp" alt="" loading="lazy"><img src="../../assets/video/reels/promo-cantonada.webp" alt="" loading="lazy"><img src="../../assets/video/reels/promo-terrassa.webp" alt="" loading="lazy"><i></i></div>
+          <span class="reels-flash" aria-hidden="true"></span>
           <button class="reels-arrow reels-prev" type="button" aria-label="Anterior" data-reels-prev></button>
           <button class="reels-arrow reels-next" type="button" aria-label="Siguiente" data-reels-next></button>
         </div>

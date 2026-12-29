@@ -3,7 +3,13 @@
     <section class="section reels" id="videos" aria-labelledby="reels-title" data-reels>
       <div class="container">
         <h2 class="reels-title serif" id="reels-title">{{reels.title}}</h2>
-        <p class="reels-lead">{{reels.lead}}</p>
+        <p class="sr-only">{{reels.lead}}</p>
+        <div class="reels-steps">
+          {{#each reels.steps}}
+          <button class="reels-step" type="button" data-step="{{@i}}"><span>{{this}}</span><i aria-hidden="true"><b></b></i></button>
+          {{/each}}
+          <button class="reels-pause" type="button" aria-pressed="false" aria-label="{{reels.pause}}" data-pause="{{reels.pause}}" data-play="{{reels.play}}"></button>
+        </div>
         <div class="reels-stage">
           <div class="reels-roof" data-reels-roof aria-hidden="true">{{{roof}}}</div>
           <ul class="reels-deck">
@@ -11,6 +17,7 @@
             <li class="reel">
               <div class="reel-phone">
                 <video muted loop playsinline preload="none" poster="{{base}}assets/video/reels/{{this.file}}.webp" data-src="{{base}}assets/video/reels/{{this.file}}.mp4" aria-label="{{this.title}}"></video>
+                <span class="reel-rec" aria-hidden="true"><b></b><b></b><b></b><b></b><em>REC</em><time>00:00</time></span>
                 <span class="reel-bar" aria-hidden="true"><i></i></span>
                 <p class="reel-caption"><strong>immobiliaria_inllobsa</strong>{{this.title}}</p>
                 <button class="reel-like" type="button" aria-label="{{reels.like}}"><i aria-hidden="true"></i></button>
@@ -20,6 +27,8 @@
             </li>
             {{/each}}
           </ul>
+          <div class="reels-edit" aria-hidden="true">{{#each reelItems}}<img src="{{base}}assets/video/reels/{{this.file}}.webp" alt="" loading="lazy">{{/each}}{{#each reelItems}}<img src="{{base}}assets/video/reels/{{this.file}}.webp" alt="" loading="lazy">{{/each}}<i></i></div>
+          <span class="reels-flash" aria-hidden="true"></span>
           <button class="reels-arrow reels-prev" type="button" aria-label="{{props.prev}}" data-reels-prev></button>
           <button class="reels-arrow reels-next" type="button" aria-label="{{props.next}}" data-reels-next></button>
         </div>

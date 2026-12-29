@@ -692,5 +692,5 @@
     "text": "La página que buscas no existe o ha cambiado de sitio. Te llevamos de vuelta."
   },
   "slogan": "El hogar de tus sueños",
-  "reels": {"title": "Así enseñaríamos tu piso", "lead": "Vídeos cortos, pensados para el móvil, que enseñan el inmueble en pocos segundos.", "cta": "Quiero un vídeo así de mi piso", "follow": "Ver más en Instagram", "like": "Me gusta"}
+  "reels": {"title": "Así enseñaríamos tu piso", "lead": "Vídeos cortos, pensados para el móvil, que enseñan el inmueble en pocos segundos.", "cta": "Quiero un vídeo así de mi piso", "follow": "Ver más en Instagram", "like": "Me gusta", "steps": ["Lo grabamos", "Lo montamos", "Lo publicamos"], "pause": "Detener la animación", "play": "Reanudar la animación"}
 }
