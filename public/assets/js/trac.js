@@ -18,35 +18,82 @@
     }
   }
 
-  /* ---- Vídeos en mòbil: 6 segons de cadascun, només mentre es veuen, i cors que pugen -------------------------- */
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  document.querySelectorAll('.reel').forEach((reel, i, all) => {
-    const video = reel.querySelector('video');
-    const like = reel.querySelector('.reel-like');
-    const hearts = reel.querySelector('.reel-hearts');
-    reel.style.setProperty('--off', i - (all.length - 1) / 2);
-    const heart = () => {
+  /* ---- Vídeos: el del davant sona 6 segons (sense so), amb cors, i passa el següent ---------------------------- */
+  const reelStage = document.querySelector('[data-reels]');
+  if (reelStage) {
+    const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const reels = [...reelStage.querySelectorAll('.reel')];
+    const roof = reelStage.querySelector('[data-reels-roof]');
+    const n = reels.length;
+    let front = 0;
+    let visible = false;
+    let hearts = 0;
+    const heart = (reel) => {
       if (calm) return;
       const h = document.createElement('i');
       h.className = 'reel-heart';
-      h.style.setProperty('--dx', `${Math.round(Math.random() * 60 - 40)}px`);
-      h.style.setProperty('--s', (0.7 + Math.random() * 0.7).toFixed(2));
+      h.style.setProperty('--dx', `${Math.round(Math.random() * 70 - 48)}px`);
+      h.style.setProperty('--s', (0.7 + Math.random() * 0.8).toFixed(2));
       h.style.setProperty('--r', `${Math.round(Math.random() * 40 - 20)}deg`);
       h.addEventListener('animationend', () => h.remove());
-      hearts.append(h);
+      reel.querySelector('.reel-hearts').append(h);
     };
-    like.addEventListener('click', () => { like.classList.add('is-liked'); for (let k = 0; k < 7; k += 1) setTimeout(heart, k * 90); });
-    video.addEventListener('timeupdate', () => { if (video.currentTime >= 6) video.currentTime = 0; });
-    let timer = 0;
-    new IntersectionObserver(([entry]) => {
-      clearInterval(timer);
-      if (!entry.isIntersecting || calm) { video.pause(); return; }
-      if (!video.src) video.src = video.dataset.src;
-      video.muted = true;
-      video.play().catch(() => {});
-      timer = setInterval(() => { if (!document.hidden) heart(); }, 800 + (i % 3) * 170);
-    }, { threshold: 0.5 }).observe(reel);
-  });
+    const play = () => {
+      clearInterval(hearts);
+      reels.forEach((reel, i) => {
+        const video = reel.querySelector('video');
+        if (i !== front || !visible || calm) { video.pause(); return; }
+        if (!video.src) video.src = video.dataset.src;
+        video.muted = true;
+        video.play().catch(() => {});
+        hearts = setInterval(() => { if (!document.hidden) heart(reel); }, 750);
+      });
+    };
+    const show = (k) => {
+      front = (k + n) % n;
+      reels.forEach((reel, i) => {
+        let p = (i - front + n) % n;
+        if (p > n / 2) p -= n;
+        reel.style.setProperty('--p', p);
+        reel.classList.toggle('is-front', p === 0);
+        reel.classList.toggle('is-far', Math.abs(p) > 1);
+        reel.querySelector('.reel-like').tabIndex = p === 0 ? 0 : -1;
+        reel.querySelector('.reel-bar i').style.transform = '';
+        if (p !== 0) return;
+        const video = reel.querySelector('video');
+        if (video.src) video.currentTime = 0;
+      });
+      // La teulada es torna a dibuixar sobre cada pis
+      if (roof && !calm) roof.querySelectorAll('.roof-ink, .roof-nib').forEach((el) => el.getAnimations().forEach((a) => { a.currentTime = 0; a.play(); }));
+      play();
+    };
+    reels.forEach((reel, i) => {
+      const video = reel.querySelector('video');
+      const bar = reel.querySelector('.reel-bar i');
+      const like = reel.querySelector('.reel-like');
+      let last = 0;
+      video.addEventListener('timeupdate', () => {
+        if (i !== front) return;
+        const length = Math.min(6, video.duration || 6);
+        const t = video.currentTime;
+        bar.style.transform = `scaleX(${Math.min(1, t / length)})`;
+        // 6 segons (o el final, si és més curt: en fer la volta el temps torna enrere)
+        if (t >= 6 || t + 1 < last) { last = 0; if (n > 1) show(front + 1); else video.currentTime = 0; return; }
+        last = t;
+      });
+      like.addEventListener('click', () => { like.classList.add('is-liked'); for (let k = 0; k < 7; k += 1) setTimeout(() => heart(reel), k * 90); });
+      reel.querySelector('.reel-pick').addEventListener('click', () => show(i));
+    });
+    reelStage.querySelector('[data-reels-prev]').addEventListener('click', () => show(front - 1));
+    reelStage.querySelector('[data-reels-next]').addEventListener('click', () => show(front + 1));
+    // Al mòbil, lliscant amb el dit
+    const deck = reelStage.querySelector('.reels-stage');
+    let x = null;
+    deck.addEventListener('pointerdown', (e) => { x = e.clientX; });
+    deck.addEventListener('pointerup', (e) => { if (x !== null && Math.abs(e.clientX - x) > 40) show(front + (e.clientX < x ? 1 : -1)); x = null; });
+    show(0);
+    new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; play(); }, { threshold: 0.35 }).observe(deck);
+  }
 
   /* ---- Dibuixos que s'acaben un cop i es queden ------------------------------------------------------------- */
   $$('.section-head').forEach((el) => el.setAttribute('data-draw', ''));

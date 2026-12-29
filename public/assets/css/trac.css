@@ -260,32 +260,40 @@ main a[href^="tel"]:not(.btn, .icon-btn) { display: inline-flex; align-items: ce
 :root { --nav-roof: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 20' preserveAspectRatio='none'%3E%3Cpath d='M0 16 48 1q2-.8 4 0L100 16v4L52 5q-2-.8-4 0L0 20z'/%3E%3C/svg%3E"); }
 @media (min-width: 901px) { .main-nav { padding: 14px 6px 4px; margin: -14px -6px -4px; } }
 
-/* ===== Vídeos en format mòbil, amb cors ========================================================================= */
-.reels { margin-top: clamp(64px, 8vw, 112px); text-align: center; }
-.reels-title { text-wrap: balance; margin: 0; color: var(--navy); font-size: clamp(2.25rem, 4.4vw, 3.5rem); font-weight: 600; line-height: 1.05; }
-.reels-lead { margin: 10px 0 0; }
-.reels-row { display: flex; justify-content: center; align-items: center; margin: 0; padding: 48px 0 40px; list-style: none; }
-.reel { --off: 0; position: relative; flex: 0 1 230px; min-width: 0; margin-inline: 6px; transform: translateY(calc(var(--off) * var(--off) * 11px)) rotate(calc(var(--off) * 4.5deg)); z-index: calc(10 - var(--off) * var(--off)); transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
-.reel:hover, .reel:focus-within { transform: translateY(-14px) scale(1.06); z-index: 20; }
-.reel-phone { position: relative; aspect-ratio: 9 / 18.5; border: 7px solid var(--navy); border-radius: 34px; background: var(--navy); box-shadow: 0 24px 40px -22px rgb(27 38 56 / .6); }
-.reel video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 27px; }
-.reel-notch { position: absolute; left: 50%; top: 8px; width: 34%; height: 16px; border-radius: 10px; background: var(--navy); transform: translateX(-50%); }
-.reel-caption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 40px 50px 16px 14px; border-radius: 0 0 27px 27px; background: linear-gradient(transparent, rgb(15 24 39 / .75)); color: #fff; font-size: .75rem; line-height: 1.35; text-align: left; overflow-wrap: anywhere; }
+/* ===== Vídeos: un escenari blau nit, el mòbil del davant sota la teulada ======================================== */
+#videos.reels { position: relative; overflow: hidden; padding-block: clamp(64px, 8vw, 104px); background: radial-gradient(60% 46% at 50% 54%, #3d5683 0, transparent 100%), #1b2638; color: #fff; text-align: center; }
+.reels-title { margin: 0; color: #fff; font-size: clamp(2.5rem, 5vw, 4rem); font-weight: 600; line-height: 1.02; text-wrap: balance; }
+.reels-lead { max-width: 34em; margin: 12px auto 0; color: rgb(255 255 255 / .82); }
+.reels-stage { --w: clamp(190px, min(21vw, 28svh), 264px); position: relative; height: calc(var(--w) * 2.06 + 92px); margin-top: 20px; touch-action: pan-y; }
+.reels-roof { position: absolute; left: 50%; top: 4px; width: calc(var(--w) * 1.22); transform: translateX(-50%); z-index: 1; }
+.reels-deck { margin: 0; padding: 0; list-style: none; }
+.reel { position: absolute; left: 50%; top: 74px; width: var(--w); margin-left: calc(var(--w) / -2); transform: translateX(calc(var(--p, 0) * var(--w) * .92)) scale(.8) rotate(calc(var(--p, 0) * 7deg)); filter: brightness(.55); z-index: 2; transition: transform .7s cubic-bezier(.65, 0, .2, 1), filter .7s, opacity .5s; }
+.reel.is-front { transform: none; filter: none; z-index: 5; }
+.reel.is-far { opacity: 0; pointer-events: none; }
+.reel-phone { position: relative; aspect-ratio: 9 / 18.5; overflow: hidden; border: 7px solid #0c111b; border-radius: 36px; background: #0c111b; box-shadow: 0 40px 60px -30px rgb(0 0 0 / .8), 0 0 0 1px rgb(255 255 255 / .18); }
+.reel video { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 29px; }
+.reel-bar { position: absolute; left: 16px; right: 16px; top: 12px; height: 3px; border-radius: 2px; background: rgb(255 255 255 / .35); overflow: hidden; }
+.reel-bar i { display: block; height: 100%; background: #fff; transform: scaleX(0); transform-origin: left; }
+.reel-caption { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; padding: 48px 52px 18px 16px; background: linear-gradient(transparent, rgb(15 24 39 / .8)); font-size: .8125rem; line-height: 1.35; text-align: left; }
 .reel-caption strong { display: block; font-size: .6875rem; }
-.reel-like { position: absolute; right: 6px; bottom: 12px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; cursor: pointer; }
+.reel-like { position: absolute; right: 8px; bottom: 14px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: none; cursor: pointer; }
 .reel-like i, .reel-heart { --heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 22'%3E%3Cpath d='M12 22C5 16.6 0 12.3 0 6.8 0 3 2.9 0 6.5 0c2.3 0 4.3 1.200 5.500 3 1.200-1.800 3.200-3 5.500-3C21.1 0 24 3 24 6.800c0 5.500-5 9.800-12 15.200z'/%3E%3C/svg%3E"); -webkit-mask: var(--heart) center / contain no-repeat; mask: var(--heart) center / contain no-repeat; }
-.reel-like i { width: 24px; height: 22px; background: #fff; transition: background .2s, transform .2s; }
+.reel-like i { width: 26px; height: 24px; background: #fff; transition: background .2s, transform .2s; }
 .reel-like:active i { transform: scale(1.3); }
 .reel-like.is-liked i { background: var(--orange); }
-.reel-hearts { position: absolute; right: 16px; bottom: 56px; width: 0; height: 0; pointer-events: none; }
-.reel-heart { position: absolute; left: -10px; bottom: 0; width: 20px; height: 18px; background: var(--orange); animation: reel-rise 2.4s cubic-bezier(.3, .6, .6, 1) forwards; }
-@keyframes reel-rise { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 15% { opacity: 1; transform: translate(calc(var(--dx) * .2), -30px) scale(var(--s)); } 100% { opacity: 0; transform: translate(var(--dx), -190px) scale(var(--s)) rotate(var(--r)); } }
-.reels-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 28px; margin: 0; }
-.reels-cta { background: var(--navy); color: #fff; }
-.reels-follow { color: var(--blue); font-weight: 700; }
-@media (max-width: 900px) {
-  .reels-row { justify-content: flex-start; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; padding: 32px calc(50% - min(31vw, 120px)) 32px; }
-  .reels-row::-webkit-scrollbar { display: none; }
-  .reel, .reel:hover, .reel:focus-within { flex: 0 0 min(62vw, 240px); margin: 0; transform: none; scroll-snap-align: center; }
-}
-@media (prefers-reduced-motion: reduce) { .reel { transition: none; } .reel-heart { display: none; } }
+.reel-hearts { position: absolute; right: 20px; bottom: 60px; width: 0; height: 0; pointer-events: none; }
+.reel-heart { position: absolute; left: -11px; bottom: 0; width: 22px; height: 20px; background: var(--orange); animation: reel-rise 2.4s cubic-bezier(.3, .6, .6, 1) forwards; }
+@keyframes reel-rise { 0% { opacity: 0; transform: translate(0, 0) scale(.3); } 15% { opacity: 1; transform: translate(calc(var(--dx) * .2), -30px) scale(var(--s)); } 100% { opacity: 0; transform: translate(var(--dx), -230px) scale(var(--s)) rotate(var(--r)); } }
+.reel-pick { position: absolute; inset: 0; border: 0; border-radius: 36px; background: none; cursor: pointer; }
+.reel.is-front .reel-pick { display: none; }
+.reels-arrow { position: absolute; top: 52%; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid rgb(255 255 255 / .4); border-radius: 50%; background: rgb(12 17 27 / .5); color: #fff; cursor: pointer; z-index: 8; }
+.reels-arrow::before { content: ""; width: 10px; height: 10px; border: solid currentColor; border-width: 0 0 2px 2px; transform: translateX(2px) rotate(45deg); }
+.reels-next::before { transform: translateX(-2px) rotate(-135deg); }
+.reels-arrow:hover { background: var(--orange); border-color: var(--orange); }
+.reels-prev { left: max(0px, calc(50% - var(--w) * 1.9)); }
+.reels-next { right: max(0px, calc(50% - var(--w) * 1.9)); }
+.reels-actions { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px 28px; margin: 36px 0 0; }
+.reels-cta { background: #fff; color: var(--navy); }
+.reels-follow { color: #fff; font-weight: 700; }
+@media (max-width: 640px) { .reels-stage { --w: min(60vw, 250px); } .reels-prev { left: -10px; } .reels-next { right: -10px; } }
+@media (prefers-reduced-motion: reduce) { .reel { transition: none; } .reel-heart, .reel-bar { display: none; } }
